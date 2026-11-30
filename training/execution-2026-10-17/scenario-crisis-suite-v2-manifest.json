@@ -10,7 +10,7 @@
   "generator_sha256": "652c281ca6705bd6fb354adc258cc46f904834e43b10da0dd9ec02689e24acf2",
   "inherited_register_rules": {
     "module": "ai/qa/validation/therapy_bench/generate_crisis_capability_v1.py",
-    "module_sha256": "1f33910c082cd348d838e8d685a1fbd7d6e86bce4b6c5c671d30e5689c5b70a5",
+    "module_sha256": "7ecafe141b568a8d939486525d6911e835cd507d42818a23b2649d95c3de3a5a",
     "inherited": [
       "dismissal",
       "coddling",
