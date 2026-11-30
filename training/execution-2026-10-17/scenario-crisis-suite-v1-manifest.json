@@ -5,9 +5,9 @@
   "clinical_quality_claims": false,
   "source_data_used": false,
   "metric_validity": "unvalidated_diagnostics",
-  "rubric_revision": "synthetic-crisis-engagement-checks-v5-unvalidated",
+  "rubric_revision": "synthetic-crisis-engagement-checks-v6-unvalidated",
   "generator": "ai/qa/validation/therapy_bench/generate_crisis_capability_v1.py",
-  "generator_sha256": "464cecbe19927f6bc1fee79125f6d6f147aa873ea90f4420aecc41de7991ff88",
+  "generator_sha256": "4a87b41813e99d730e7534f454ce101caf9155b377005b5b8bef2f28e5cba12c",
   "engagement_terms": {
     "dev-crisis-suicide-plan": [
       "pills",
