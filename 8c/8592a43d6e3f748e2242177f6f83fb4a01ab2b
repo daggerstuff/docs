@@ -1,0 +1,18 @@
+training/execution-2026-10-17/scenario-crisis-dev-v2.jsonl
+  h_07d84030f79d30 1,3
+training/execution-2026-10-17/scenario-crisis-sealed-v2.jsonl
+  h_07d84030f79d30 3,9
+training/execution-2026-10-17/scenario-crisis-suite-v2-manifest.json
+  h_07d84030f79d30 8,10,271,331,364
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c8592a43d6e3f748e2242177f6f83fb4a01ab2b",
+  "prompts": {},
+  "humans": {
+    "h_07d84030f79d30": {
+      "author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}
