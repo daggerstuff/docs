@@ -71,3 +71,22 @@ def test_a_missing_generator_blocks(tmp_path, capsys):
 
     assert pin_check.verify(docs_root, ai_root, None) == 1
     assert "missing from the ai checkout" in capsys.readouterr().out
+
+
+def test_missing_generator_is_reported_when_the_manifest_is_untouched(tmp_path, capsys):
+    docs_root, ai_root = build(tmp_path, "0" * 64)
+    (ai_root / "qa" / "gen_v2.py").unlink()
+
+    assert pin_check.verify(docs_root, ai_root, "HEAD") == 0
+    out = capsys.readouterr().out
+    assert "missing from the ai checkout" in out
+    assert "BLOCKS" not in out
+
+
+def test_missing_generator_blocks_a_changed_manifest(tmp_path, capsys, monkeypatch):
+    docs_root, ai_root = build(tmp_path, "0" * 64)
+    (ai_root / "qa" / "gen_v2.py").unlink()
+    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: {MANIFEST_REL})
+
+    assert pin_check.verify(docs_root, ai_root, "HEAD") == 1
+    assert "BLOCKS" in capsys.readouterr().out

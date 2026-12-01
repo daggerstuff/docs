@@ -75,18 +75,19 @@ def verify(docs_root: Path, ai_root: Path, base: str | None) -> int:
         rel = manifest_path.relative_to(docs_root).as_posix()
         for pin, expected in pins(manifest):
             target = ai_root / ai_relative(pin)
-            if not target.is_file():
-                print(f"BLOCKS: {rel} pins {pin}, which is missing from the ai checkout")
-                blocking += 1
-                continue
-            actual = sha256(target)
+            actual = sha256(target) if target.is_file() else None
             if actual == expected:
                 continue
-            if rel in touched or base is None:
-                print(f"BLOCKS: {rel} pins {pin} at {expected[:16]}, ai staging has {actual[:16]}")
+            gating = rel in touched or base is None
+            detail = (
+                "which is missing from the ai checkout"
+                if actual is None
+                else f"at {expected[:16]}, ai staging has {actual[:16]}"
+            )
+            print(f"{'BLOCKS' if gating else 'stale'}: {rel} pins {pin} {detail}")
+            if gating:
                 blocking += 1
             else:
-                print(f"stale: {rel} pins {pin} at {expected[:16]}, ai staging has {actual[:16]}")
                 stale += 1
 
     if blocking:
