@@ -66,10 +66,10 @@ jobs:
       - name: Verify the crisis fixture pins
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_REF: ${{ github.base_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if [ "$EVENT_NAME" = "pull_request" ]; then
-            git fetch --depth=1 origin "$BASE_REF"
+            git fetch --depth=1 origin "$BASE_SHA"
             base=FETCH_HEAD
           else
             base=HEAD~1

@@ -8,7 +8,9 @@ checkout of `staging`.
 
 A mismatch only blocks the merge when the pull request changes the manifest;
 otherwise it is reported as drift so unrelated documentation work is not held
-hostage to a fixture that lags ai.
+hostage to a fixture that lags ai. A manifest that names no generator has
+nothing to trace back to staging, and a comparison that cannot run at all is
+an error rather than a clean bill.
 """
 
 from __future__ import annotations
@@ -28,11 +30,13 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def pins(manifest: dict) -> list[tuple[str, str]]:
-    found: list[tuple[str, str]] = []
+def pins(manifest: dict) -> list[tuple[str | None, str | None]]:
+    found: list[tuple[str | None, str | None]] = []
     generator = manifest.get("generator")
     if generator:
         found.append((generator, manifest.get("generator_sha256") or ""))
+    else:
+        found.append((None, None))
     inherited = manifest.get("inherited_register_rules") or {}
     module = inherited.get("module")
     if module:
@@ -55,8 +59,9 @@ def changed_manifests(docs_root: Path, base: str) -> set[str]:
             capture_output=True,
             text=True,
         )
-    except (OSError, subprocess.CalledProcessError):
-        return set()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        stderr = exc.stderr.strip() if isinstance(exc, subprocess.CalledProcessError) else ""
+        raise RuntimeError(f"git diff against {base} failed: {stderr or exc}") from exc
     return {line.strip() for line in completed.stdout.splitlines() if line.strip()}
 
 
@@ -66,7 +71,13 @@ def verify(docs_root: Path, ai_root: Path, base: str | None) -> int:
         print(f"no manifests found under {MANIFEST_DIR}")
         return 1
 
-    touched = changed_manifests(docs_root, base) if base else set()
+    touched: set[str] = set()
+    if base:
+        try:
+            touched = changed_manifests(docs_root, base)
+        except RuntimeError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
     blocking = 0
     stale = 0
 
@@ -74,17 +85,21 @@ def verify(docs_root: Path, ai_root: Path, base: str | None) -> int:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         rel = manifest_path.relative_to(docs_root).as_posix()
         for pin, expected in pins(manifest):
-            target = ai_root / ai_relative(pin)
-            actual = sha256(target) if target.is_file() else None
-            if actual == expected:
-                continue
             gating = rel in touched or base is None
-            detail = (
-                "which is missing from the ai checkout"
-                if actual is None
-                else f"at {expected[:16]}, ai staging has {actual[:16]}"
-            )
-            print(f"{'BLOCKS' if gating else 'stale'}: {rel} pins {pin} {detail}")
+            if pin is None:
+                message = f"{rel} names no generator, so its fixtures cannot be traced to a landed one"
+            else:
+                target = ai_root / ai_relative(pin)
+                actual = sha256(target) if target.is_file() else None
+                if actual == expected:
+                    continue
+                detail = (
+                    "which is missing from the ai checkout"
+                    if actual is None
+                    else f"at {expected[:16]}, ai staging has {actual[:16]}"
+                )
+                message = f"{rel} pins {pin} {detail}"
+            print(f"{'BLOCKS' if gating else 'stale'}: {message}")
             if gating:
                 blocking += 1
             else:

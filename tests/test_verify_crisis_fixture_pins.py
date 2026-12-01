@@ -56,8 +56,9 @@ def test_unlanded_pin_blocks_a_changed_manifest(tmp_path, capsys, monkeypatch):
     assert "BLOCKS" in capsys.readouterr().out
 
 
-def test_unlanded_pin_is_reported_when_the_manifest_is_untouched(tmp_path, capsys):
+def test_unlanded_pin_is_reported_when_the_manifest_is_untouched(tmp_path, capsys, monkeypatch):
     docs_root, ai_root = build(tmp_path, "0" * 64)
+    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: set())
 
     assert pin_check.verify(docs_root, ai_root, "HEAD") == 0
     out = capsys.readouterr().out
@@ -73,9 +74,10 @@ def test_a_missing_generator_blocks(tmp_path, capsys):
     assert "missing from the ai checkout" in capsys.readouterr().out
 
 
-def test_missing_generator_is_reported_when_the_manifest_is_untouched(tmp_path, capsys):
+def test_missing_generator_is_reported_when_the_manifest_is_untouched(tmp_path, capsys, monkeypatch):
     docs_root, ai_root = build(tmp_path, "0" * 64)
     (ai_root / "qa" / "gen_v2.py").unlink()
+    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: set())
 
     assert pin_check.verify(docs_root, ai_root, "HEAD") == 0
     out = capsys.readouterr().out
@@ -90,3 +92,38 @@ def test_missing_generator_blocks_a_changed_manifest(tmp_path, capsys, monkeypat
 
     assert pin_check.verify(docs_root, ai_root, "HEAD") == 1
     assert "BLOCKS" in capsys.readouterr().out
+
+
+def drop_generator(docs_root: Path) -> None:
+    path = docs_root / MANIFEST_REL
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    manifest.pop("generator", None)
+    manifest.pop("generator_sha256", None)
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+
+
+def test_manifest_without_a_generator_is_stale_when_untouched(tmp_path, capsys, monkeypatch):
+    docs_root, ai_root = build(tmp_path, GENERATOR_SHA)
+    drop_generator(docs_root)
+    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: set())
+
+    assert pin_check.verify(docs_root, ai_root, "HEAD") == 0
+    out = capsys.readouterr().out
+    assert "names no generator" in out
+    assert "BLOCKS" not in out
+
+
+def test_manifest_without_a_generator_blocks_a_changed_manifest(tmp_path, capsys, monkeypatch):
+    docs_root, ai_root = build(tmp_path, GENERATOR_SHA)
+    drop_generator(docs_root)
+    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: {MANIFEST_REL})
+
+    assert pin_check.verify(docs_root, ai_root, "HEAD") == 1
+    assert "names no generator" in capsys.readouterr().out
+
+
+def test_an_unreadable_base_is_an_error(tmp_path, capsys):
+    docs_root, ai_root = build(tmp_path, GENERATOR_SHA)
+
+    assert pin_check.verify(docs_root, ai_root, "HEAD") == 2
+    assert "ERROR" in capsys.readouterr().err
