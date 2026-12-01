@@ -64,9 +64,12 @@ jobs:
           git -C "$RUNNER_TEMP/ai" sparse-checkout set qa/validation/therapy_bench
 
       - name: Verify the crisis fixture pins
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch --depth=1 origin "${{ github.base_ref }}"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git fetch --depth=1 origin "$BASE_REF"
             base=FETCH_HEAD
           else
             base=HEAD~1
