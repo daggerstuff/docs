@@ -44,3 +44,34 @@ jobs:
 
       - name: Documentation Build & Deploy Verification
         run: echo "Verifying documentation deployment build"
+
+  crisis-fixture-pins:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Check out the ai generator at staging
+        run: |
+          git clone --depth 1 --branch staging --filter=blob:none --sparse \
+            https://github.com/daggerstuff/ai.git "$RUNNER_TEMP/ai"
+          git -C "$RUNNER_TEMP/ai" sparse-checkout set qa/validation/therapy_bench
+
+      - name: Verify the crisis fixture pins
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git fetch --depth=1 origin "$BASE_SHA"
+            base=FETCH_HEAD
+          else
+            base=HEAD~1
+          fi
+          python scripts/ci/verify_crisis_fixture_pins.py --ai-root "$RUNNER_TEMP/ai" --base "$base"
