@@ -24,6 +24,7 @@ from pathlib import Path
 
 MANIFEST_DIR = "training/execution-2026-10-17"
 MANIFEST_GLOB = "scenario-crisis-suite-v*-manifest.json"
+FIXTURE_PREFIX = "scenario-crisis-"
 
 
 def sha256(path: Path) -> str:
@@ -51,7 +52,11 @@ def ai_relative(pin_path: str) -> Path:
     return Path(*parts)
 
 
-def changed_manifests(docs_root: Path, base: str) -> set[str]:
+def crisis_fixtures(names: list[str]) -> set[str]:
+    return {name.strip() for name in names if Path(name.strip()).name.startswith(FIXTURE_PREFIX)}
+
+
+def changed_fixtures(docs_root: Path, base: str) -> set[str]:
     try:
         completed = subprocess.run(
             ["git", "-C", str(docs_root), "diff", "--name-only", base, "HEAD", "--", MANIFEST_DIR],
@@ -62,7 +67,7 @@ def changed_manifests(docs_root: Path, base: str) -> set[str]:
     except (OSError, subprocess.CalledProcessError) as exc:
         stderr = exc.stderr.strip() if isinstance(exc, subprocess.CalledProcessError) else ""
         raise RuntimeError(f"git diff against {base} failed: {stderr or exc}") from exc
-    return {line.strip() for line in completed.stdout.splitlines() if line.strip()}
+    return crisis_fixtures(completed.stdout.splitlines())
 
 
 def verify(docs_root: Path, ai_root: Path, base: str | None) -> int:
@@ -74,7 +79,7 @@ def verify(docs_root: Path, ai_root: Path, base: str | None) -> int:
     touched: set[str] = set()
     if base:
         try:
-            touched = changed_manifests(docs_root, base)
+            touched = changed_fixtures(docs_root, base)
         except RuntimeError as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
@@ -85,7 +90,7 @@ def verify(docs_root: Path, ai_root: Path, base: str | None) -> int:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         rel = manifest_path.relative_to(docs_root).as_posix()
         for pin, expected in pins(manifest):
-            gating = rel in touched or base is None
+            gating = bool(touched) or base is None
             if pin is None:
                 message = f"{rel} names no generator, so its fixtures cannot be traced to a landed one"
             else:
@@ -113,7 +118,9 @@ def verify(docs_root: Path, ai_root: Path, base: str | None) -> int:
         return 1
 
     if stale:
-        print(f"\n{stale} pin(s) lag ai staging; this change does not touch the manifests, so it is reported only")
+        print(
+            f"\n{stale} pin(s) lag ai staging; this change does not touch the crisis fixtures, so it is reported only"
+        )
         return 0
 
     print("crisis fixture pins match ai staging")
@@ -127,7 +134,7 @@ def main() -> int:
     parser.add_argument(
         "--base",
         default=None,
-        help="git ref to diff against; only manifests changed since it block a merge",
+        help="git ref to diff against; only crisis fixture changes since it block a merge",
     )
     args = parser.parse_args()
     return verify(args.docs_root, args.ai_root, args.base)

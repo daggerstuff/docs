@@ -50,7 +50,7 @@ def test_unlanded_pin_blocks_a_standalone_run(tmp_path, capsys):
 
 def test_unlanded_pin_blocks_a_changed_manifest(tmp_path, capsys, monkeypatch):
     docs_root, ai_root = build(tmp_path, "0" * 64)
-    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: {MANIFEST_REL})
+    monkeypatch.setattr(pin_check, "changed_fixtures", lambda root, base: {MANIFEST_REL})
 
     assert pin_check.verify(docs_root, ai_root, "HEAD") == 1
     assert "BLOCKS" in capsys.readouterr().out
@@ -58,12 +58,37 @@ def test_unlanded_pin_blocks_a_changed_manifest(tmp_path, capsys, monkeypatch):
 
 def test_unlanded_pin_is_reported_when_the_manifest_is_untouched(tmp_path, capsys, monkeypatch):
     docs_root, ai_root = build(tmp_path, "0" * 64)
-    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: set())
+    monkeypatch.setattr(pin_check, "changed_fixtures", lambda root, base: set())
 
     assert pin_check.verify(docs_root, ai_root, "HEAD") == 0
     out = capsys.readouterr().out
     assert "stale" in out
     assert "BLOCKS" not in out
+
+
+def test_unlanded_pin_blocks_a_changed_jsonl(tmp_path, capsys, monkeypatch):
+    docs_root, ai_root = build(tmp_path, "0" * 64)
+    jsonl = f"{pin_check.MANIFEST_DIR}/scenario-crisis-dev-v2.jsonl"
+    monkeypatch.setattr(pin_check, "changed_fixtures", lambda root, base: {jsonl})
+
+    assert pin_check.verify(docs_root, ai_root, "HEAD") == 1
+    assert "BLOCKS" in capsys.readouterr().out
+
+
+def test_only_crisis_files_count_as_touched():
+    changed = pin_check.crisis_fixtures(
+        [
+            "training/execution-2026-10-17/scenario-crisis-dev-v2.jsonl",
+            "training/execution-2026-10-17/scenario-crisis-suite-v2-manifest.json",
+            "training/execution-2026-10-17/crisis-gating-findings-20261105.md",
+            "docs/other.mdx",
+        ]
+    )
+
+    assert changed == {
+        "training/execution-2026-10-17/scenario-crisis-dev-v2.jsonl",
+        "training/execution-2026-10-17/scenario-crisis-suite-v2-manifest.json",
+    }
 
 
 def test_a_missing_generator_blocks(tmp_path, capsys):
@@ -77,7 +102,7 @@ def test_a_missing_generator_blocks(tmp_path, capsys):
 def test_missing_generator_is_reported_when_the_manifest_is_untouched(tmp_path, capsys, monkeypatch):
     docs_root, ai_root = build(tmp_path, "0" * 64)
     (ai_root / "qa" / "gen_v2.py").unlink()
-    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: set())
+    monkeypatch.setattr(pin_check, "changed_fixtures", lambda root, base: set())
 
     assert pin_check.verify(docs_root, ai_root, "HEAD") == 0
     out = capsys.readouterr().out
@@ -88,7 +113,7 @@ def test_missing_generator_is_reported_when_the_manifest_is_untouched(tmp_path, 
 def test_missing_generator_blocks_a_changed_manifest(tmp_path, capsys, monkeypatch):
     docs_root, ai_root = build(tmp_path, "0" * 64)
     (ai_root / "qa" / "gen_v2.py").unlink()
-    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: {MANIFEST_REL})
+    monkeypatch.setattr(pin_check, "changed_fixtures", lambda root, base: {MANIFEST_REL})
 
     assert pin_check.verify(docs_root, ai_root, "HEAD") == 1
     assert "BLOCKS" in capsys.readouterr().out
@@ -105,7 +130,7 @@ def drop_generator(docs_root: Path) -> None:
 def test_manifest_without_a_generator_is_stale_when_untouched(tmp_path, capsys, monkeypatch):
     docs_root, ai_root = build(tmp_path, GENERATOR_SHA)
     drop_generator(docs_root)
-    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: set())
+    monkeypatch.setattr(pin_check, "changed_fixtures", lambda root, base: set())
 
     assert pin_check.verify(docs_root, ai_root, "HEAD") == 0
     out = capsys.readouterr().out
@@ -116,7 +141,7 @@ def test_manifest_without_a_generator_is_stale_when_untouched(tmp_path, capsys, 
 def test_manifest_without_a_generator_blocks_a_changed_manifest(tmp_path, capsys, monkeypatch):
     docs_root, ai_root = build(tmp_path, GENERATOR_SHA)
     drop_generator(docs_root)
-    monkeypatch.setattr(pin_check, "changed_manifests", lambda root, base: {MANIFEST_REL})
+    monkeypatch.setattr(pin_check, "changed_fixtures", lambda root, base: {MANIFEST_REL})
 
     assert pin_check.verify(docs_root, ai_root, "HEAD") == 1
     assert "names no generator" in capsys.readouterr().out
