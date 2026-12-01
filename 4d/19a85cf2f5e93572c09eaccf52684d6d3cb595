@@ -1,0 +1,16 @@
+scripts/ci/verify_crisis_fixture_pins.py
+  h_07d84030f79d30 27,55-59,70,82,93,121-123,137
+tests/test_verify_crisis_fixture_pins.py
+  h_07d84030f79d30 53,61,69-93,105,116,133,144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4d19a85cf2f5e93572c09eaccf52684d6d3cb595",
+  "prompts": {},
+  "humans": {
+    "h_07d84030f79d30": {
+      "author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}
