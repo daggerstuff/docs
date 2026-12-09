@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "taskId": "2026-12-03-v35-human-review",
+  "requiredBaselineRefs": [
+    "planning/v35-repair/README.md",
+    "planning/v35-repair/revised-replies-review.md"
+  ],
+  "deliveredContextRefs": [],
+  "acknowledgedBeforePlanRefs": [
+    "planning/v35-repair/README.md",
+    "planning/v35-repair/revised-replies-review.md"
+  ],
+  "citedInPlanRefs": [
+    "planning/v35-repair/README.md",
+    "planning/v35-repair/revised-replies-review.md"
+  ],
+  "missingRefs": [],
+  "decision": "continue"
+}

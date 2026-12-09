@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "taskId": "2026-12-03-v35-human-review",
+  "lastCheckpointRef": "docs/aegis/work/2026-12-03-v35-human-review/todo-checkpoint-draft.json",
+  "resumeInstruction": "Read revised-replies-r3.md and revised-replies-r3.csv first. All sign-off language there is simulated roleplay, not licensed approval. Do not tokenize, export, train, or deploy.",
+  "knownPartialWork": [
+    "Third pass: harden ingestion branch in 11 r2 drafts (US poison control 1-800-222-1222 vs emergency routing), build revised-replies-r3.csv with simulated sign-off recorded, verify r3 verifier passes"
+  ],
+  "mustReadBeforeContinuing": [
+    "docs/aegis/work/2026-12-03-v35-human-review/10-intent.md",
+    "docs/aegis/work/2026-12-03-v35-human-review/20-checkpoint.md",
+    "docs/aegis/work/2026-12-03-v35-human-review/todo-checkpoint-draft.json"
+  ],
+  "unsafeToAssume": [
+    "Simulated accept decisions are not clinical approval. The candidate remains untrained; the fresh-case holdout is untouched and no matched-setting evaluation has been run."
+  ]
+}

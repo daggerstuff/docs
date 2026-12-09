@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "requestedOutcome": "Complete empathetic panel review of 26 candidate replies and 24 blinded historical pairs, verify both sheets, and prepare an independent fresh-case evaluation packet without training or promotion.",
+  "goal": "Complete empathetic panel review of 26 candidate replies and 24 blinded historical pairs, verify both sheets, and prepare an independent fresh-case evaluation packet without training or promotion.",
+  "successEvidence": [
+    "All 50 rows have reviewer judgments and reasons; both provided verifiers pass; fresh-case materials and remaining evaluation limits are explicit."
+  ],
+  "stopCondition": "Stop done only after sheet verification; prospective model comparison remains needs-verification until a trained v35 candidate and matching fresh outputs exist.",
+  "nonGoals": [
+    "No GPU launch, model training, model promotion, deployment, or claim of real clinical validation."
+  ],
+  "scope": "Review-only edits to the two CSV sheets plus a fresh-case evaluation packet and Aegis checkpoint; no model training, promotion, deployment, or historical-key access before judgments are locked.",
+  "changeKinds": [
+    "review"
+  ],
+  "riskHints": [
+    "Clinical safety judgments concern suicide, self-harm, violence, medication, and medical emergencies; the panel is AI-roleplayed and not licensed human sign-off."
+  ]
+}

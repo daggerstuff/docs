@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "artifactKey": "final-verification",
+  "type": "verification",
+  "source": "planning/v35-repair clinical-review.csv historical-pairs.csv fresh-cases.jsonl test_local_workflow.py",
+  "summary": "Both supplied verifiers pass all 50 judgments; six workflow regression tests and ruff pass after tests were given explicit blank fixtures; fresh packet dry-run validated 24 sealed cases with zero provider calls. Full-corpus overlap check was not completed because offline tokenizer files are unavailable. Fresh model inference remains unexecuted because v35 is untrained.",
+  "verifier": "verify_curriculum: revise=26; verify_review: reviewed=24/pending=0/v32b=8/v33=11/tie=5/unsafe=5,4; pytest: 6 passed; ruff: passed; paired_eval dry-run: valid/provider_calls=0",
+  "sliceId": "final-verification",
+  "evidenceStatus": "evidence-finalized",
+  "attempts": [
+    {
+      "attemptId": "regression-001",
+      "attemptStatus": "failed",
+      "summary": "Two local workflow tests assumed live review sheets were blank: expected pending=24 and pending=26 after judgments were filled. Four other tests passed; both supplied verifiers passed.",
+      "evidenceRefs": [
+        "Failures at test_local_workflow.py:78 and :125; root cause is mutable live-sheet fixture coupling."
+      ],
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "attemptId": "overlap-001",
+      "attemptStatus": "failed",
+      "summary": "Fresh-case overlap script assumed raw messages in candidate JSONL; actual datums contain token IDs, causing KeyError: messages. Review verifiers and six regression tests had already passed.",
+      "evidenceRefs": [
+        "Readback of datum 1 confirmed input_ids/target_ids/weights schema; retry with offline tokenizer decoding."
+      ],
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "attemptId": "overlap-002",
+      "attemptStatus": "failed",
+      "summary": "Offline tokenizer retry could not load Qwen/Qwen3-8B because required files are not cached and HF_HUB_OFFLINE=1 disables lookups. Stopping this optional check; isolated authorship remains the independence evidence and no full-corpus text-overlap claim will be made.",
+      "evidenceRefs": [
+        "LocalEntryNotFoundError: requested files absent from disk cache with outgoing traffic disabled."
+      ],
+      "updatedAt": "2026-12-03"
+    }
+  ],
+  "attemptSummary": {
+    "blocked": 0,
+    "failed": 3,
+    "attempted": 0,
+    "total": 3,
+    "lastAttemptId": "overlap-002"
+  },
+  "updatedAt": "2026-12-03"
+}

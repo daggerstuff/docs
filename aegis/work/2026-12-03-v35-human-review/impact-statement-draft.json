@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "affectedLayers": [],
+  "owners": [],
+  "invariants": [],
+  "compatBoundary": "Compatibility boundary not yet refined.",
+  "nonGoals": [
+    "No GPU launch, model training, model promotion, deployment, or claim of real clinical validation."
+  ]
+}
