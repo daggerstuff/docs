@@ -1,0 +1,78 @@
+aegis/work/2026-12-03-v35-human-review/task-intent-draft.json
+  s_117a4e78e5e352::t_9fd466ac717207 1-19
+aegis/work/2026-12-03-v35-human-review/evidence-bundle-draft-revision-re-review.json
+  s_f2335979425d81::t_3c0e264b44b0ce 1-11
+aegis/work/2026-12-03-v35-human-review/90-evidence.md
+  s_117a4e78e5e352::t_9fd466ac717207 1-2
+  s_f2335979425d81::t_3c0e264b44b0ce 12-22
+  s_4a198687b00ad4::t_bad03f2844f199 3-11
+aegis/INDEX.md
+  s_117a4e78e5e352::t_9fd466ac717207 1-17
+  s_f2335979425d81::t_3c0e264b44b0ce 22
+  s_4a198687b00ad4::t_f8757b30366c1c 18-21
+aegis/work/2026-12-03-v35-human-review/10-intent.md
+  s_117a4e78e5e352::t_9fd466ac717207 1-25,28-33,38-51
+  s_117a4e78e5e352::t_0644364a21b07b 26-27
+  s_117a4e78e5e352::t_a135e80fabf591 34-37
+aegis/work/2026-12-03-v35-human-review/99-reflection.md
+  s_117a4e78e5e352::t_9fd466ac717207 1-5
+aegis/README.md
+  s_117a4e78e5e352::t_9fd466ac717207 1-10
+aegis/work/2026-12-03-v35-human-review/baseline-usage-draft.json
+  s_117a4e78e5e352::t_9fd466ac717207 1-4,7-9,12,16,19
+  s_117a4e78e5e352::t_173ca86cb25048 5-6
+  s_117a4e78e5e352::t_96f90a667758f5 10-11
+  s_117a4e78e5e352::t_0d1052d27848dd 13-15
+  s_117a4e78e5e352::t_02b1651ecf736e 17-18
+aegis/work/2026-12-03-v35-human-review/20-checkpoint.md
+  s_117a4e78e5e352::t_9fd466ac717207 1-2
+  s_117a4e78e5e352::t_4e56f955e0c194 3-5
+aegis/work/2026-12-03-v35-human-review/impact-statement-draft.json
+  s_117a4e78e5e352::t_9fd466ac717207 1-10
+aegis/work/2026-12-03-v35-human-review/baseline-read-set-hint.json
+  s_117a4e78e5e352::t_9fd466ac717207 1-8
+aegis/BASELINE-GOVERNANCE.md
+  s_117a4e78e5e352::t_9fd466ac717207 1-54
+aegis/work/2026-12-03-v35-human-review/drift-check-draft.json
+  s_117a4e78e5e352::t_9fd466ac717207 1-5,8,12-14,16
+  s_117a4e78e5e352::t_0f5840429e13b1 6-7
+  s_117a4e78e5e352::t_7c10b7ec5d477d 9-11
+  s_117a4e78e5e352::t_3d01b12b1d260c 15
+aegis/work/2026-12-03-v35-human-review/todo-checkpoint-draft.json
+  s_117a4e78e5e352::t_9fd466ac717207 1-3,5-7,9-12,16
+  s_117a4e78e5e352::t_245ac41a054469 4
+  s_117a4e78e5e352::t_8c976b1982ba08 8
+  s_117a4e78e5e352::t_c7117df3ae6ada 13-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fa7e106cde64f3cca1d72f41a60f0f5a997e09f5",
+  "prompts": {},
+  "sessions": {
+    "s_117a4e78e5e352": {
+      "agent_id": {
+        "tool": "droid",
+        "id": "25717a96-1eda-467a-9eb5-99e89de64d15",
+        "model": "custom:9Router-nvidia-step-5-preview"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    },
+    "s_4a198687b00ad4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a654db6d-6619-4469-ba59-340d162a3003",
+        "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    },
+    "s_f2335979425d81": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "143b1e48-bce7-4547-acd6-6ceb4955b7f1",
+        "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}
