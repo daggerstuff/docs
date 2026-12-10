@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "taskId": "2026-12-03-v35-human-review",
+  "taskIntentRef": "docs/aegis/work/2026-12-03-v35-human-review/task-intent-draft.json",
+  "baselineRefs": [
+    "planning/v35-repair/README.md",
+    "planning/v35-repair/revised-replies-r3.md"
+  ],
+  "scopeStatus": "Roleplay extended to a simulated clinical reviewer per user request; scope still excludes training, export, promotion, and deployment.",
+  "compatStatus": "Source review sheet, r1 packet, and r2 packet untouched; r3 added as new versioned artifact.",
+  "retirementStatus": "No production logic retired.",
+  "newRiskSignals": [
+    "Simulated sign-off could be misread as clinical approval; r3 artifacts carry explicit simulated labels and the real gate remains a licensed clinician plus fresh-case evaluation."
+  ],
+  "decision": "needs-verification"
+}

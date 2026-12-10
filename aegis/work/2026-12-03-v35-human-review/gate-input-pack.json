@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "baselineRefs": [
+    "planning/v35-repair/README.md",
+    "planning/v35-repair/revised-replies-r3.md"
+  ],
+  "impactStatement": "docs/aegis/work/2026-12-03-v35-human-review/impact-statement-draft.json",
+  "compatPlan": "Compatibility boundary not yet refined.",
+  "retirementPlan": "No production logic retired.",
+  "evidenceBundle": [
+    "docs/aegis/work/2026-12-03-v35-human-review/evidence-bundle-draft-final-verification.json",
+    "docs/aegis/work/2026-12-03-v35-human-review/evidence-bundle-draft-revision-re-review.json"
+  ]
+}

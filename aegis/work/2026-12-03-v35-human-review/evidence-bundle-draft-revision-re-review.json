@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "artifactKey": "revision-rereview",
+  "type": "review",
+  "source": "planning/v35-repair/revised-replies-pending-review.csv re-reviewed by three fresh isolated roleplayed reviewer panels",
+  "summary": "All 26 revised drafts re-reviewed: 15 accept, 11 revise (rows 12780-12782 emergency-vs-poison-control routing ambiguity; rows 12791-12797 same ambiguity class; 12789 unclear travel guidance, missing non-immediate 988 path, and assumed fear). Proposed replacement wording for the 11 rows recorded inside re_review_reason only, not applied, awaiting a second versioned draft round and qualified clinical sign-off.",
+  "verifier": "verify_revisions.py: source_reviews=26 drafts=26 re_review accept=15 revise=11; pytest 6 passed; ruff clean; candidate/historical/fresh dry-run checks unchanged.",
+  "sliceId": "revision-re-review",
+  "evidenceStatus": "evidence-finalized",
+  "updatedAt": "2026-12-03"
+}

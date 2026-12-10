@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "candidateDocs": [
+    "planning/v35-repair/README.md"
+  ],
+  "whyRelevant": "Defines candidate status, review blinding, verification commands, historical-only interpretation, and prospective evaluation requirement.",
+  "missingAuthority": []
+}

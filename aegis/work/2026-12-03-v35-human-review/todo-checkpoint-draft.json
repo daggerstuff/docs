@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "taskId": "2026-12-03-v35-human-review",
+  "currentTodo": "Simulation complete; real licensed clinical sign-off and fresh-case evaluation remain, both outside this simulation",
+  "completedTodos": [
+    "Third pass: harden ingestion branch in 11 r2 drafts (US poison control 1-800-222-1222 vs emergency routing), build revised-replies-r3.csv with simulated sign-off recorded, verify r3 verifier passes"
+  ],
+  "activeSlice": "r3-simulated-clinical-pass",
+  "evidenceRefs": [
+    "verify_revisions_r3.py: rows=11, re_review accept=11, reviewer labels simulated/roleplay enforced",
+    "15 accepted first-round drafts re-scanned for ambiguous routing, 988-as-dispatch, and unqualified 988: none found"
+  ],
+  "blockedOn": null,
+  "nextStep": "If the user wants real use: licensed clinician review of all 26 rows, fresh independent cases, matched-setting evaluation of a trained candidate before any export or promotion",
+  "updatedAt": "2026-12-04"
+}
