@@ -310,11 +310,10 @@ CRITICAL vulnerabilities.**
 CycloneDX JSON SBOM. Uploaded as artifact (30-day retention). Summary posted as
 sticky PR comment.
 
-**Container image scan** (`container-image-scan` job): Matrix of 9 base images
-scanned with Trivy: `node:24-bookworm-slim`, `node:24-alpine`,
-`python:3.13-slim`, `mcr.microsoft.com/playwright:v1.60.0-jammy`,
-`debian:bookworm-slim`, `nvcr.io/nvidia/pytorch:26.07-py3`,
-`nvidia/cuda:12.8.1-runtime-ubuntu24.04`,
+**Container image scan** (`container-image-scan` job): Matrix of 7 base images
+scanned with Trivy: `node:26-bookworm-slim`, `python:3.14-slim`,
+`mcr.microsoft.com/playwright:v1.60.0-jammy`, `debian:bookworm-slim`,
+`nvcr.io/nvidia/pytorch:26.07-py3`, `nvidia/cuda:12.8.1-runtime-ubuntu24.04`,
 `nvidia/cuda:12.9.2-runtime-ubuntu24.04`. Severity CRITICAL/HIGH.
 
 **Dependabot** (`.github/dependabot.yml`, 242 lines): Three ecosystems.
