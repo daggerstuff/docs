@@ -1,0 +1,21 @@
+enterprise/vendor-inventory.md
+  s_72479793f3c10d::t_a671ca92e5396f 313-316
+reference/enterprise/vendor-inventory.md
+  s_72479793f3c10d::t_90e88070d16177 313-316
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "36ad9ea5b0cd07609293d20ceebd9983004d8eb0",
+  "prompts": {},
+  "sessions": {
+    "s_72479793f3c10d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04e763a7-70d8-4326-acbd-91aceb29cd63",
+        "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}
