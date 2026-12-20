@@ -5,6 +5,10 @@ name: churnmeon heartbeat
 # and a failed scheduled workflow is what notifies the account. It runs on a
 # hosted runner, off the machine it watches, and needs no secret: its own
 # GITHUB_TOKEN can read this repository's issues.
+#
+# The stamp is read from the issue body, never from `updatedAt`: comments -
+# including this job's own alert - move `updatedAt`, which would let a dead host
+# look healthy again on the next run.
 
 on:
   schedule:
@@ -32,18 +36,23 @@ jobs:
       - name: Fail when the heartbeat is stale
         run: |
           set -euo pipefail
-          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 \
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "$TITLE in:title" --limit 20 \
             --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
           if [ -z "$number" ]; then
-            echo "No heartbeat issue yet; nothing to judge."
-            exit 0
+            echo "No open issue titled '$TITLE': the host has never stamped, or the issue was closed."
+            exit 1
           fi
-          updated=$(gh issue view "$number" --repo "$GITHUB_REPOSITORY" \
-            --json updatedAt --jq .updatedAt)
-          age_minutes=$(( ( $(date -u +%s) - $(date -u -d "$updated" +%s) ) / 60 ))
-          echo "heartbeat updated $updated, ${age_minutes} minutes ago"
+          stamp=$(gh issue view "$number" --repo "$GITHUB_REPOSITORY" --json body --jq .body \
+            | sed -n 's/^alive \(.*\)$/\1/p' | head -1)
+          if [ -z "$stamp" ]; then
+            echo "Issue #$number carries no 'alive <timestamp>' stamp in its body."
+            exit 1
+          fi
+          age_minutes=$(( ( $(date -u +%s) - $(date -u -d "$stamp" +%s) ) / 60 ))
+          echo "heartbeat stamped $stamp, ${age_minutes} minutes ago"
           if [ "$age_minutes" -gt "$MAX_AGE_MINUTES" ]; then
             gh issue comment "$number" --repo "$GITHUB_REPOSITORY" \
-              --body "No heartbeat for ${age_minutes} minutes (last $updated): the churnmeon host or its watchdog timer is down."
+              --body "No heartbeat for ${age_minutes} minutes (last stamp $stamp): the churnmeon host or its watchdog timer is down."
             exit 1
           fi
