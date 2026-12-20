@@ -46,6 +46,8 @@ jobs:
           stamp=$(gh issue view "$number" --repo "$GITHUB_REPOSITORY" --json body --jq .body \
             | sed -n 's/^alive \(.*\)$/\1/p' | head -1)
           if [ -z "$stamp" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" \
+              --body "Issue #$number carries no 'alive <timestamp>' stamp in its body: the watchdog cannot be read."
             echo "Issue #$number carries no 'alive <timestamp>' stamp in its body."
             exit 1
           fi
