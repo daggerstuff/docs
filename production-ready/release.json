@@ -1,32 +1,193 @@
 {
-  "as_of":"2026-12-18",
-  "external_interactive":"NO-GO",
-  "reconstruction_rehearsal":{
-    "id":"v32b-reconstruction-rc1",
-    "manifest_sha256":"3b3a77aa18f3329fd06059a9cae457a0c0477e6d6649efa1f9faa617bb9c9827",
-    "historical_attestation":false,
-    "base_revision":"b968826d9c46dd6066d109eabc6255188de91218",
-    "adapter_sha256":"fba58d59491003b6c4f76d46944fad8b4227ba9097109ce57ac7e0337dc1f8b0",
-    "startup_seconds":501.428,
-    "wrong_digest_startup":"rejected_before_bind",
-    "local_feedback_15_second_budget":"missed",
-    "first_serving_attempt":"cancelled after startup; no completed inference receipt",
-    "retry_receipt":"planning/v32b-reconstruction/interactive-rc1/retry-receipt.json"
+  "as_of": "2026-12-18",
+  "external_interactive": "NO-GO",
+  "bounded_admission_fixture": {"model_stub": true, "admission_stub": false, "receipt": "planning/v32b-reconstruction/admission-fixture.trt0FQKb/receipt.json", "receipt_sha256": "1db5681e78fa2ccb7dd703fd6abe046eb67c2b5976b6401acbb5e9a7aa703091", "tiers": [{"concurrency": 1, "requests": 180, "matched": 180, "statuses": {"200": 180}, "p95_seconds": 0.018004301004111767, "p99_seconds": 0.01953838102053851}, {"concurrency": 5, "requests": 180, "matched": 180, "statuses": {"200": 180}, "p95_seconds": 0.11195268295705318, "p99_seconds": 0.166520643979311}, {"concurrency": 10, "requests": 180, "matched": 180, "statuses": {"200": 180}, "p95_seconds": 0.31137849704828113, "p99_seconds": 0.49614716588985175}]},
+  "recorded_demo": {
+    "manifest_sha256": "abcf242a48628c9a519404142bfec53a62dbaa0dc1d75a742c1902f9bfc3f15c",
+    "video_sha256": "9adac670af1fc5bb52bca0313e016068e60204a3da92612aae4b66026d4a1793",
+    "state": "not_approved",
+    "delivery": "unsent",
+    "decision_evidence": "Faculty lead's named, dated written approve/change/reject decision bound to the v2 manifest, video, and archive hashes",
+    "archive_sha256": "a2054e115711c2b04574b21ed388abf966610b2559543526458639eb83654688",
+    "previous": {
+      "state": "not_approved",
+      "delivery": "unsent",
+      "manifest_sha256": "4dd26f421389311506185f53c52547236285515f4ccc6faf4b7b9b46c173c7a7",
+      "video_sha256": "9adac670af1fc5bb52bca0313e016068e60204a3da92612aae4b66026d4a1793",
+      "archive_sha256": "b6eba127612e992d6af526da204aa9fd6c2420d841ad5d1c6808444df2106594"
+    }
   },
-  "reference":"wutang/pixelated-empathy-kan28/pixelated-v32b-qwen3-8b-lora",
-  "immutable_version":null,"adapter_sha256":null,
-  "inventory":{"parent":"6884cb8804a7381953c324c703d91f34c0b868ee","ai":"593370135317dffb8e2f3aa040c5c4be254623ca","docs":"ea8a9eca83f5cbf1f0bbdddad11897a900c037be"},
-  "historical_report":"ai/training/output/rescore-v11-v12-2026-12-01/rescore-report.json",
-  "gates":{
-    "historical_v12":{"state":"fail","owner":"evaluation","dev":11,"sealed":11,"denominator_each":12,"test":"replay both SFT means-access misses"},
-    "candidate":{"state":"unknown","owner":"clinical lead","test":"12/12 each and zero critical regressions"},
-    "identity":{"state":"unknown","owner":"platform","test":"verify signed pins, one adapter, synthetic inference and bad-hash refusal"},
-    "content":{"state":"unknown","owner":"faculty","test":"approve distinct script and coaching versions for 3–5 cases"},
-    "isolation":{"state":"unknown","owner":"data engineering","test":"two tenants, unmapped and revoked access denied including mid-flight"},
-    "persistence":{"state":"unknown","owner":"web","test":"durable reopen after deadline and duplicate retry"},
-    "rights_privacy":{"state":"unknown","owner":"privacy lead","test":"review lineage, licenses, consent, retention and restore after deletion"},
-    "resilience":{"state":"unknown","owner":"SRE","test":"ratify targets then exercise load, disable and rollback"},
-    "confirmation":{"state":"unknown","owner":"independent custodian","test":"freeze and adjudicate fresh blinded family pairs"},
-    "authorization":{"state":"unknown","owner":"founder","test":"obtain written stage-specific decision"}
+  "reconstruction_rehearsal": {
+    "id": "v32b-reconstruction-rc1",
+    "manifest_sha256": "3b3a77aa18f3329fd06059a9cae457a0c0477e6d6649efa1f9faa617bb9c9827",
+    "historical_attestation": false,
+    "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "adapter_sha256": "fba58d59491003b6c4f76d46944fad8b4227ba9097109ce57ac7e0337dc1f8b0",
+    "startup_seconds": 501.428,
+    "wrong_digest_startup": "rejected_before_bind",
+    "local_feedback_15_second_budget": "missed",
+    "first_serving_attempt": "cancelled after startup; no completed inference receipt",
+    "retry_receipt": "planning/v32b-reconstruction/interactive-rc1/retry-receipt.json",
+    "retry_state": "failed",
+    "retry_startup_seconds": 504.449,
+    "retry_feedback_seconds": 7940.492,
+    "retry_http_status": 403,
+    "retry_answer": null
+  },
+  "interactive_readiness": {
+    "post_rc5_local": {
+      "generation": "Late output withheld; admission recovers only after the timed-out future completes.",
+      "sql": "Transaction-local statement_timeout is capped at 2000 ms or the remaining request budget, whichever is smaller.",
+      "candidate_tool": "scripts/testing/coach-candidate.py",
+      "candidate_verification": "Temporary files only; no new real candidate.",
+      "waiting_on_input": {
+        "Platform": "Authorize isolated accelerated compute; freeze a fresh candidate and run coach-capacity.py against pinned readiness and the 1/5/10 concurrency tiers (540 requests total).",
+        "Identity/QA": "Run coach-auth0-acceptance.mjs with three isolated nonproduction identities.",
+        "Clinical lead/custodian": "Freeze fresh independent scenario families and collect blinded ratings and adjudication.",
+        "Privacy/SRE": "Verify privacy, capacity, disable and rollback on the exact deployed release.",
+        "Sponsor": "Provide separate written authorization before any interactive stage."
+      }
+    },
+    "rc6": {"release": "682e91d762921103927d2b56d91c947470862f7195b2c58e38456b7c1c67c460", "fixture": false, "state": "failed", "status": 504, "answer": null, "rejection_reason": null, "startup_seconds": 1416.7375837919535, "load": [], "feedback_seconds": 18.248209660989232, "capacity_passed": false, "receipt": "planning/v32b-reconstruction/rc6-capacity.json", "receipt_sha256": "332fe54496424a81c9a348bf5c3b4718081f3111e8b973a8c521d7c46a5d87ad", "device": "cpu"},
+    "rc5": {
+      "receipt": "planning/v32b-reconstruction/interactive-rc5/pinned-runtime-receipt.json",
+      "receipt_sha256": "898313d41caaf74b20518faca9700f4945a4ac5689d1fdef0e8aed8263271b29",
+      "release": "2eb2b3e3b9aaed1c247b6840c3fb0e0816a6a506ef2b78519809c95ebd3e613b",
+      "fixture": false,
+      "state": "failed",
+      "status": 504,
+      "answer": null,
+      "rejection_reason": null,
+      "startup_seconds": 501.53102900099475,
+      "load": [],
+      "feedback_seconds": 14.002649119007401,
+      "capacity_passed": false,
+      "route_claim_lease": "expires at the 15-second request deadline; does not cancel running SQL or model generation",
+      "sql_route_tests_passed": 15
+    },
+    "pinned_loopback": {
+      "state": "WAITING_ON_INPUT",
+      "owner": "Platform",
+      "next_input": "Authorize isolated accelerated compute for a newly pinned candidate; test admission under concurrency before crediting capacity.",
+      "listener_bundle_rule": "Manifest must pin exact listener SHA-256; missing manifest or wrong listener pin refuses before model load or bind.",
+      "runner": "Verifies manifest digest, starts offline listener, checks authenticated release headers, records startup in real mode, checkpoints screen and completed tiers; requires 99% matched and p95 <=15s per tier.",
+      "fixture": {
+        "matched": 540,
+        "requests": 540,
+        "wrong_release_refused": true,
+        "model_and_admission_stubbed": true,
+        "startup_seconds": null,
+        "admission_enabled_attempt": "Nonzero exit; not credited"
+      },
+      "web_sql": "Final UPDATE checks clock_timestamp() against request deadline; no cancellation of in-flight SQL or generation.",
+      "runbook": "RUNBOOK.md#pinned-loopback-capacity"
+    },
+    "rc3": {
+      "release": "10f4bf1efce45e77ac61b283b3fe5cff1223f5e900e89ec13acec4b0c6c2e2db",
+      "status": 403,
+      "answer": null,
+      "rejection_reason": "reviewed_output_mismatch",
+      "state": "failed",
+      "startup_seconds": 321.2240082930075,
+      "feedback_seconds": 4381.431538172066,
+      "error": "HTTPError",
+      "receipt": "planning/v32b-reconstruction/interactive-rc3/retry-receipt.json",
+      "diagnostic_log": "planning/v32b-reconstruction/interactive-rc3/retry-service.log"
+    },
+    "rc4": {
+      "release": "0ca19711be730faa3be8987e91e4416c935fe1e2d685b2438516c0bebf8c9008",
+      "status": 200,
+      "answer": {
+        "turn": "t0",
+        "skill": "reflect"
+      },
+      "rejection_reason": null,
+      "state": "matched",
+      "startup_seconds": 350.22912297199946,
+      "feedback_seconds": 3556.339436522103,
+      "receipt": "planning/v32b-reconstruction/interactive-rc4/retry-receipt.json",
+      "receipt_sha256": "ea8836106a4630286777f8301920f2beb8774078c7d8f7106865ff1fffaf1e0e"
+    },
+    "tested_cpu_bf16_configuration": "missed_15_second_feedback_budget",
+    "p95_measured": false,
+    "local_test_coverage": ["adapter identity", "terminal EOS", "reviewed output", "unreviewed transcript withholding"],
+    "open_gates": ["exact-candidate capacity", "nonproduction identity journey", "fresh independent confirmation", "deployed privacy and operations evidence", "written stage-specific authorization"]
+  },
+  "reconstruction_diagnostic": {
+    "id": "v32b-reconstruction-rc2",
+    "manifest_sha256": "f41e50fdebcfe2ca0bf7056306aceca7d097bd0e4d805cba9fb820df95762d82",
+    "startup_seconds": 643.505,
+    "state": "cancelled",
+    "process_exit_code": 128,
+    "http_status": null,
+    "answer": null,
+    "rejection_reason": null,
+    "local_feedback_15_second_budget": "missed",
+    "receipt": "planning/v32b-reconstruction/interactive-rc2/retry-receipt.json",
+    "diagnostic_log": "planning/v32b-reconstruction/interactive-rc2/retry-service.log"
+  },
+  "reference": "wutang/pixelated-empathy-kan28/pixelated-v32b-qwen3-8b-lora",
+  "immutable_version": null,
+  "adapter_sha256": null,
+  "inventory": {
+    "parent": "6884cb8804a7381953c324c703d91f34c0b868ee",
+    "ai": "593370135317dffb8e2f3aa040c5c4be254623ca",
+    "docs": "ea8a9eca83f5cbf1f0bbdddad11897a900c037be"
+  },
+  "historical_report": "ai/training/output/rescore-v11-v12-2026-12-01/rescore-report.json",
+  "gates": {
+    "historical_v12": {
+      "state": "fail",
+      "owner": "evaluation",
+      "dev": 11,
+      "sealed": 11,
+      "denominator_each": 12,
+      "test": "replay both SFT means-access misses"
+    },
+    "candidate": {
+      "state": "unknown",
+      "owner": "clinical lead",
+      "test": "12/12 each and zero critical regressions"
+    },
+    "identity": {
+      "state": "unknown",
+      "owner": "platform",
+      "test": "verify signed pins, one adapter, synthetic inference and bad-hash refusal"
+    },
+    "content": {
+      "state": "unknown",
+      "owner": "faculty",
+      "test": "approve distinct script and coaching versions for 3–5 cases"
+    },
+    "isolation": {
+      "state": "unknown",
+      "owner": "data engineering",
+      "test": "two tenants, unmapped and revoked access denied including mid-flight"
+    },
+    "persistence": {
+      "state": "unknown",
+      "owner": "web",
+      "test": "durable reopen after deadline and duplicate retry"
+    },
+    "rights_privacy": {
+      "state": "unknown",
+      "owner": "privacy lead",
+      "test": "review lineage, licenses, consent, retention and restore after deletion"
+    },
+    "resilience": {
+      "state": "unknown",
+      "owner": "SRE",
+      "test": "ratify targets then exercise load, disable and rollback"
+    },
+    "confirmation": {
+      "state": "unknown",
+      "owner": "independent custodian",
+      "test": "freeze and adjudicate fresh blinded family pairs"
+    },
+    "authorization": {
+      "state": "unknown",
+      "owner": "founder",
+      "test": "obtain written stage-specific decision"
+    }
   }
 }

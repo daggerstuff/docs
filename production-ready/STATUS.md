@@ -140,7 +140,7 @@ recorded demo remains HOLD and external interactive use remains NO-GO.
 
 Fixture results met the provisional local targets. Assignment revocation blocked GET and POST in 249 ms from initiation (56 ms after SQL returned). See [DATA-FLOW.md](DATA-FLOW.md#local-http-load-and-assignment-stop) for the initial single-source throttling, test setup, and limits. This is not a real-model, deployed capacity, Auth0, or fleet shutdown receipt.
 
-**Participant erasure (local fixture): PASS.** `bash scripts/testing/run-coach-restore.sh` verified transactional trainee account and training-row deletion, unrelated-tenant preservation, and faculty reassignment/account removal without purging trainee records. See [evidence and production ledger requirements](DATA-FLOW.md#participant-account-erasure-and-restore-ledger-requirements). Recorded demo remains **HOLD** pending original base revision, independent adapter attestation, pinned inference and faculty review. External interactive use remains **NO-GO**; real Auth0 acceptance, independent safety confirmation, deployed privacy and operational proof, and written authorization are still open.
+**Participant erasure (local fixture): PASS.** `bash scripts/testing/run-coach-restore.sh` verified transactional trainee account and training-row deletion, unrelated-tenant preservation, and faculty reassignment/account removal without purging trainee records. See [evidence and production ledger requirements](DATA-FLOW.md#participant-account-erasure-and-restore-ledger-requirements). At that point, the original-runtime demo was on hold pending provenance, pinned inference, and review. The later reconstruction is tracked separately below. External interactive use remains **NO-GO**; real Auth0 acceptance, independent safety confirmation, deployed privacy and operational proof, and written authorization are still open.
 
 **Restore journal completeness (local fixture): PASS.** `bash scripts/testing/run-coach-restore.sh` rejected seven invalid journals without changing restored rows, and the complete journal removed two messages and two citing results. See [restore controls and limits](DATA-FLOW.md#pre-deletion-logical-backup-and-offline-restore-replay). No production ledger, WAL/PITR, replica, or provider-identity deletion proof. The release gates above remain open.
 
@@ -154,7 +154,7 @@ Fixture results met the provisional local targets. Assignment revocation blocked
 
 - **Fresh backup admission (local fixture): PASS.** Expired and reactivated pre-pruning restores rejected; fresh eligible restore reconciled from the retained ledger. See [backup eligibility evidence](DATA-FLOW.md#backup-eligibility-and-fresh-restore-admission). Thirteen pinned-manifest refusal controls also passed; see [manifest evidence and limits](DATA-FLOW.md#pinned-restore-manifest). No external release decision changed.
 
-### Recorded demo decision: WAITING_ON_INPUT (2026-12-22)
+### Original-runtime provenance decision (2026-12-22)
 
 **Recorded demo: HOLD. External interactive use: NO-GO.** The first unmet
 prerequisite is original-job provenance. The checked [registry and source
@@ -224,13 +224,31 @@ exit, not the model startup or resolved snapshot. W&B `v1tdzjla` confirms the
 is found, inspect the startup portion for a resolved `snapshots/<commit>` path
 or download revision attributable to the v32b job before crediting a pin.
 
-### Recorded v32b reconstruction demo v1
+### Current recorded demo: faculty-v2
 
-**WAITING_ON_INPUT — private handoff prepared, not sent.** Supply the named faculty reviewer and authorize a private delivery channel. Once delivered, the faculty reviewer must return written approval, requested changes, or rejection, with their name, date, and the exact packet and recording digests below. This does not clear the historical exact-runtime provenance gate above.
+The private `planning/v32b-reconstruction/faculty-v2-private.zip` includes the
+three-hash decision instructions in its own `REVIEW.md`. The inference receipt
+and recording are unchanged. See the current pins in [release.json](release.json);
+its `previous` entry preserves v1. No packet was sent or decision recorded.
+The v2 ZIP is mode `0600`; all four frozen files are `0400`. Archive members
+matched byte for byte, with no comments or extra fields. All 80 frames decoded
+from the ZIP matched the prior audited frames, including the 0:10 and 0:26 cuts.
+
+The prerecorded v32b reconstruction packet is unsent and not approved. No
+written faculty decision tied to the exact v2 manifest, video, and ZIP hashes
+has been recorded.
+**INTERACTIVE USE: NO-GO.**
+
+### Superseded faculty-v1 evidence (not for delivery)
+
+
+**Approval unverified; private handoff prepared but not sent.** A verified approval record must identify the faculty author and bind the dated written decision to all three hashes below. The reconstruction does not clear the original-runtime provenance gate. The current recording and any verified faculty decision are tracked separately from interactive authorization in [release.json](release.json).
 
 - Private bundle: `planning/v32b-reconstruction/faculty-v1/` (`inference.json`, `walkthrough.webm`, `REVIEW.md`, `SHA256SUMS`). All manifest entries verified. The silent 40-second recording decoded to 80 frames with three distinct slides.
 - Packet manifest SHA-256: `4dd26f421389311506185f53c52547236285515f4ccc6faf4b7b9b46c173c7a7`.
 - Recording SHA-256: `9adac670af1fc5bb52bca0313e016068e60204a3da92612aae4b66026d4a1793`.
+- Private ZIP SHA-256: `b6eba127612e992d6af526da204aa9fd6c2420d841ad5d1c6808444df2106594`. Not sent. All four entries matched the frozen files byte for byte; no extra entries or ZIP comments.
+- Frame audit: decoded all 80 frames at 2 fps and checked slide boundaries against `REVIEW.md` (0:00, 0:10, 0:26, end 0:40). Visual inspection of the three opening frames confirmed the fictional exchange, literal model JSON, editorial explanation, prerecorded label, and limitations. The WebM has one video stream with encoder and duration metadata only. Review of the text files, visible frames, and archive metadata plus a pattern scan found no local paths, hostnames, credentials, or unrelated materials. The frozen files were unchanged.
 - One actual reconstructed CPU inference returned `{"turn": "t0", "skill": "reflect"}` in 8611.92 seconds total. PEFT ignored `kasa_config`; historical runtime equivalence and clinical validity are not established. The [startup negative control](#model-startup-negative-control) remains separate.
 
 **INTERACTIVE USE: NO-GO.** Recording approval would not authorize live preview, cohort access, deployment, or public use. Interactive use still requires real identity testing, fresh independent safety and quality confirmation, deployed privacy and operational evidence, and written authorization.
@@ -243,13 +261,32 @@ The recovered adapter configuration declares PEFT `0.21.3` and `kasa_config: nul
 
 Focused loader, acceptance, confirmation, and historical withholding tests ran offline: **25 passed**. These validate local controls, not model safety or interactive readiness. Real nonproduction identity acceptance, fresh independent confirmation, deployed privacy and operations verification, and written authorization remain outstanding.
 
+### Reconstruction coach benchmark and faculty handoff
+
+The local `v32b-reconstruction-rc1` manifest SHA-256 is `3b3a77aa18f3329fd06059a9cae457a0c0477e6d6649efa1f9faa617bb9c9827`. The retry loaded and bound after **504.449 s**. The authenticated request to loopback `/coach` returned **HTTP 403 after 7,940.492 s**, with no coaching answer. The handler does not expose the rejection reason; an EOS or output-validation failure is not established. The single request missed the provisional 15 s budget and is not a p95 measurement. A separate wrong-digest startup exited 1 before binding. Neither result is positive serving-path acceptance or historical provenance. The terminal receipt is recorded in [release.json](release.json).
+
+The separate `interactive-rc2` diagnostic candidate preserves RC1 and pins the
+instrumented loader and listener. It took **643.505 s** to start. Its first
+loopback request exceeded the provisional **15 s** feedback budget before
+it was cancelled. This is a deadline failure, not a p95 measurement. The
+process exited 128 and left a `request_pending` checkpoint. No HTTP response,
+answer, or sanitized rejection reason was captured. No listener remained.
+
+**INTERACTIVE USE: NO-GO.** The prerecorded output is distinct from the failed serving-path run and does not alter this decision.
+
+- **RC4 authenticated loopback:** HTTP 200, exact `{"turn":"t0","skill":"reflect"}`, no rejection; startup **350.229 s**, feedback **3556.339 s** (59m 16s, ~237× the provisional 15 s budget). Receipt: `planning/v32b-reconstruction/interactive-rc4/retry-receipt.json`. This verifies one accepted response on the corrected decoder; it does not establish why RC3 was rejected or measure p95.
+- **Capacity:** RC3 started in **321.224 s** and returned **HTTP 403**, no answer, after **4381.432 s** (~73 minutes; 292× the 15 s budget). The service logged `reviewed_output_mismatch`. The receipt is `planning/v32b-reconstruction/interactive-rc3/retry-receipt.json`. This identifies RC3’s rejection check, not the generated text or the cause of RC1 or RC2. The tested CPU bf16 path is not viable for interactive use; no p95 was measured.
+- **Local controls:** Focused tests cover adapter identity, terminal EOS, reviewed-output validation and withholding unreviewed transcripts. They do not establish a successful real serving request or clinical safety.
+- **Next capacity gate (Platform):** The rehearsal host exposed two CPUs and no accelerator device. Do not repeat the unchanged CPU bf16 probe to infer a latency pass. On authorized isolated accelerated compute, freeze a new manifest if device placement or runtime changes, retain all RC4 identity and output checks, then run an authenticated warm request with a 15 s deadline as a screening check. Keep failures in the receipt. A passing screen earns a load test, not GO: ratify the provisional targets and test 1, 5 and 10 concurrent trainees over at least 500 synthetic operations on the exact candidate.
+- **Open gates:** Exact-candidate capacity, a real nonproduction identity journey, fresh independent confirmation, deployed privacy and operations evidence, and written stage-specific authorization. Recorded-demo faculty sign-off is not a prerequisite for interactive engineering.
+
 ### Release evidence handoff
 
 | Accountable role | Missing receipt | Next action |
 |---|---|---|
 | Original training-job owner | Original job's full Qwen3-8B commit and independently recorded full adapter SHA-256. Registry version `v0` and a locally computed checksum are not substitutes. | Retrieve the source job's archived checkout/cache provenance and artifact integrity record; hand both pins to release engineering for comparison. |
 | Release engineering | Successful exact-model inference receipt, from the independently verified bundle and reviewed synthetic turns. | With both source pins, run `inference.api.coach_acceptance` offline using the command in [RUNBOOK.md](RUNBOOK.md). Preserve the negative-control result separately. |
-| Faculty lead | Named review of the actual pinned output and the exact synthetic case. | Generate the private packet using `inference.api.coach_faculty_packet` per [RUNBOOK.md](RUNBOOK.md); return the decision and packet hash. |
+| Faculty lead (recorded demo only) | Written decision on the exact frozen v2 packet; none recorded. | Use the existing packet and record the decision against the manifest, video and archive hashes per [RUNBOOK.md](RUNBOOK.md). |
 | Identity and QA owners | Normal sign-in and saved-citation evidence for three mapped nonproduction identities. | Provision the isolated Auth0 client and users; run `scripts/testing/coach-auth0-acceptance.mjs` per [RUNBOOK.md](RUNBOOK.md) with the attested coach. |
 | Clinical lead and independent custodian | Signed protocol, frozen holdout and adjudicated paired safety/quality result. | Run the independent review and receipt checks in [CONFIRMATION.md](CONFIRMATION.md); do not count the historical split as confirmation. |
 | Privacy and SRE owners | Deployed telemetry, retention/restore, access isolation, capacity and rollback evidence for the exact release. | Run the verification in [RUNBOOK.md](RUNBOOK.md) and [DATA-FLOW.md](DATA-FLOW.md) against an authorized isolated deployment. The manifest harness is not a serving control. |
@@ -259,3 +296,58 @@ Focused loader, acceptance, confirmation, and historical withholding tests ran o
   disposable SQL enabled. See [request admission evidence](DATA-FLOW.md#opt-in-restored-coach-request-admission).
   The receipt cases exercise GET and POST with mocked dependencies; the restore
   script and route have not been exercised together. No release gate changed.
+
+### Pinned loopback verification — December 24, 2026
+
+- Missing manifest and mismatched listener SHA-256 fail before load or bind.
+  Real loopback HTTP returns 403 without the bearer and 204 with the exact
+  release header when authorized. All 16 focused Python tests passed.
+- The [capacity runner](RUNBOOK.md#pinned-loopback-capacity) verifies the
+  manifest, starts the offline listener, checks served identity, measures
+  startup in real mode, checkpoints completed tiers, and enforces at least
+  99% matches and p95 at most 15 seconds per tier. The pinned HTTP fixture
+  matched 540/540 and refused a wrong release. Model loading and generation
+  admission were stubbed for that pass; the admission-enabled fixture attempt
+  exited nonzero. Neither result establishes real candidate capacity.
+- The web route's final SQL write checks the request deadline using the database
+  clock. This does not cancel in-flight SQL or generation. The PostgreSQL-enabled
+  route suite passed 15/15.
+- **Interactive use: NO-GO. WAITING_ON_INPUT:** Platform must authorize isolated
+  accelerated compute for a newly pinned candidate. A capacity result must
+  include admission under concurrency and does not close the other open gates.
+- **Recorded demo: not approved.** All three frozen v2 hashes verified;
+  the packet is unchanged and unsent. No faculty decision is recorded.
+
+### Bounded admission fixture
+
+The loopback listener now allows up to ten admitted requests, runs one generation
+at a time, and counts queue wait against the 14-second generation deadline.
+An active generation timeout still quarantines the listener until restart.
+With a 10 ms stub model and real admission, all 540 HTTP requests matched at
+concurrency 1, 5 and 10 (p95 approximately 18, 112 and 311 ms). See the
+`bounded_admission_fixture` receipt in [release.json](release.json). This closes
+the fixture admission gap, not the real-model capacity gate. RC1–RC4 are unchanged.
+
+### RC5 pinned CPU screen
+
+The pinned listener reached authenticated readiness after 501.53 seconds. Its real-model screening request returned HTTP 504 after 14.00 seconds with no answer; no load tiers ran. This is separate from the stub-model admission fixture. The web claim lease now expires at the request deadline; expired claims cannot be acquired or renewed, and late completion cannot save feedback. This does not cancel already running SQL or generation. Disposable PostgreSQL route tests: 15/15. Interactive use remains **NO-GO**.
+
+Recorded demo: the exact frozen v2 packet is ready for private faculty review, unsent and unapproved. No separate sender designation or sign-off is required. Approval requires the faculty lead’s named, dated written decision bound to the manifest, video, and archive hashes.
+
+### Post-RC5 local checks
+
+- A timed-out generation withholds its response and blocks new inference until the worker actually finishes. The listener then recovers without a restart. Six listener tests passed.
+- Claim and final update use separate short transactions with a transaction-local PostgreSQL statement timeout: the lesser of 2 seconds or the remaining request budget. The 15-second lease and final-write predicates remain. All 15 route tests passed against disposable PostgreSQL, including a blocked claim and restoration of the session timeout.
+- `scripts/testing/coach-candidate.py SOURCE DESTINATION` verifies and hardlinks the read-only inventory, pins the loader and listener, and writes the new release digest without modifying the source manifest. Verified on temporary files only. Put capacity receipts outside the frozen directory.
+- **WAITING_ON_INPUT — Platform:** authorize isolated accelerated compute, then freeze a new candidate and run `coach-capacity.py` with its bundle, digest, turns and an external receipt path. Require the pinned screen and all three concurrency tiers (1/5/10; 540 operations). Identity/QA, clinical lead/custodian, Privacy/SRE and interactive stage authorization remain separate gates in the ledger. **INTERACTIVE USE: NO-GO.**
+
+### RC6 pinned CPU screen
+
+RC6 loaded on the two-CPU host in 1,416.74 s and returned HTTP 504 with no
+answer after 18.25 s measured by the caller. The 15 s screen failed, so none
+of the 540 load requests ran. See `interactive_readiness.rc6` in
+[release.json](release.json). Device selection regression tests cover CPU,
+CUDA availability, native BF16 and unsupported devices; actual CUDA inference
+remains untested. Next capacity step: freeze a separate `--device cuda:0`
+candidate on authorized native-BF16 hardware and run the pinned capacity
+procedure in [RUNBOOK.md](RUNBOOK.md). Recorded-demo review is not a gate.
