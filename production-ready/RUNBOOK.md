@@ -69,3 +69,77 @@ Keep the packet private. It contains the fictional transcript and structured
 answer. Its status is always `pending_faculty_review`; record the genuine
 faculty decision separately against the exact packet and release. Earlier
 acceptance receipts without a transcript digest must be regenerated.
+
+### Prerecorded reconstruction decision intake
+
+`release.json` is authoritative for the current recording and its decision.
+The private archive `planning/v32b-reconstruction/faculty-v2-private.zip`
+contains the exact four frozen files and has not been sent.
+
+Transcribe the faculty lead’s named, dated written decision into private JSON
+with exactly
+`reviewer`, `date` (YYYY-MM-DD), `decision` (`approve`, `change`, or `reject`),
+`written_decision`, `manifest_sha256`, `video_sha256`, and `archive_sha256`.
+The current v2 decision must bind all three hashes. Keep the original
+message separately. The local validator checks structure and bytes, not authorship.
+
+```sh
+python scripts/testing/faculty-demo.py "$PACKET_DIR" docs/production-ready/release.json \
+  --archive "$PRIVATE_ZIP" --record-verified-decision "$DECISION_JSON"
+```
+
+For requested changes, keep the old packet immutable. Copy into a new private
+version directory, address the written changes without altering the run receipt,
+regenerate `SHA256SUMS` for `REVIEW.md`, `inference.json`, and `walkthrough.webm`,
+and set all four files to mode `0400`. Use `--activate-revision` with the new
+packet directory, then use `--bundle "$NEW_PRIVATE_ZIP"`. The new recording
+starts unapproved and requires a decision against its own hashes. Interactive
+use remains NO-GO regardless of the recorded-demo decision.
+
+Use the blank `faculty-v2-decision-template.json` alongside the ZIP if helpful. The ZIP itself contains the complete instructions. Do not use files marked `SUPERSEDED`.
+
+### Replace an undelivered packet
+
+Use `--replace-undelivered` with a separately frozen packet directory and a
+staged copy of the release ledger. The current entry must explicitly record
+`delivery: unsent` and contain no decision. This preserves the previous entry
+and allows unchanged video bytes when only the review instructions are fixed.
+Run `--bundle` and `--verify-only` against the staged ledger before adopting it.
+Use `--activate-revision` instead after a verified change request.
+
+### Read-only packet verification
+
+From the repository root:
+
+```sh
+base=planning/v32b-reconstruction
+python scripts/testing/faculty-demo.py "$base/faculty-v2" docs/production-ready/release.json \
+  --verify-only --archive "$base/faculty-v2-private.zip"
+```
+
+This checks the three ledger pins, the ZIP member bytes, and interactive NO-GO
+without writing to the ledger or packet. It does not verify faculty authorship
+or record a decision. Decision intake uses the same archive checks.
+
+## Pinned loopback capacity
+
+Use a new immutable bundle, never edit RC1–RC4. Release Engineering sets the
+manifest `listener` to the SHA-256 of the exact `coach_local.py`, retains the
+verified inventory, and independently records the final manifest digest.
+The listener verifies its pin before loading; the loader verifies the model,
+code, runtime and inventory before the socket opens. On the isolated host:
+
+```sh
+PYTHONPATH=ai COACH_ROOT=/path/to/frozen/bundle COACH_RELEASE="$PIN" \
+  ai/.venv/bin/python scripts/testing/coach-capacity.py reviewed-turns.json new-receipt.json
+```
+
+The runner owns the loopback process and checks authenticated release headers.
+It records startup, the screening response and each completed load tier. A
+passing result requires at least 99% matched requests and p95 at most 15 s
+at every tier. `--fixture` attaches to an existing fixture and cannot supply
+real-model or model-startup evidence. This runner does not provision compute,
+freeze bundles itself, or test the browser/identity journey. After a local
+generation timeout the listener quarantines the worker until restart; it does
+not interrupt an in-progress model call. The route separately refuses expired
+result updates; that predicate does not cancel a PostgreSQL operation.
