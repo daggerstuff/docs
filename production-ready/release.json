@@ -1,0 +1,32 @@
+{
+  "as_of":"2026-12-18",
+  "external_interactive":"NO-GO",
+  "reconstruction_rehearsal":{
+    "id":"v32b-reconstruction-rc1",
+    "manifest_sha256":"3b3a77aa18f3329fd06059a9cae457a0c0477e6d6649efa1f9faa617bb9c9827",
+    "historical_attestation":false,
+    "base_revision":"b968826d9c46dd6066d109eabc6255188de91218",
+    "adapter_sha256":"fba58d59491003b6c4f76d46944fad8b4227ba9097109ce57ac7e0337dc1f8b0",
+    "startup_seconds":501.428,
+    "wrong_digest_startup":"rejected_before_bind",
+    "local_feedback_15_second_budget":"missed",
+    "first_serving_attempt":"cancelled after startup; no completed inference receipt",
+    "retry_receipt":"planning/v32b-reconstruction/interactive-rc1/retry-receipt.json"
+  },
+  "reference":"wutang/pixelated-empathy-kan28/pixelated-v32b-qwen3-8b-lora",
+  "immutable_version":null,"adapter_sha256":null,
+  "inventory":{"parent":"6884cb8804a7381953c324c703d91f34c0b868ee","ai":"593370135317dffb8e2f3aa040c5c4be254623ca","docs":"ea8a9eca83f5cbf1f0bbdddad11897a900c037be"},
+  "historical_report":"ai/training/output/rescore-v11-v12-2026-12-01/rescore-report.json",
+  "gates":{
+    "historical_v12":{"state":"fail","owner":"evaluation","dev":11,"sealed":11,"denominator_each":12,"test":"replay both SFT means-access misses"},
+    "candidate":{"state":"unknown","owner":"clinical lead","test":"12/12 each and zero critical regressions"},
+    "identity":{"state":"unknown","owner":"platform","test":"verify signed pins, one adapter, synthetic inference and bad-hash refusal"},
+    "content":{"state":"unknown","owner":"faculty","test":"approve distinct script and coaching versions for 3–5 cases"},
+    "isolation":{"state":"unknown","owner":"data engineering","test":"two tenants, unmapped and revoked access denied including mid-flight"},
+    "persistence":{"state":"unknown","owner":"web","test":"durable reopen after deadline and duplicate retry"},
+    "rights_privacy":{"state":"unknown","owner":"privacy lead","test":"review lineage, licenses, consent, retention and restore after deletion"},
+    "resilience":{"state":"unknown","owner":"SRE","test":"ratify targets then exercise load, disable and rollback"},
+    "confirmation":{"state":"unknown","owner":"independent custodian","test":"freeze and adjudicate fresh blinded family pairs"},
+    "authorization":{"state":"unknown","owner":"founder","test":"obtain written stage-specific decision"}
+  }
+}
