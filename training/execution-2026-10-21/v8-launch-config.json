@@ -1,6 +1,6 @@
 {
   "release_id": "wandb-full-corpus-current-master-20261021-v8",
-  "train_payload": "/home/vivi/pixelated/ai/data/curated/recovery/gold-20261017/wandb-full-corpus-current-master-20261021-v8/train.jsonl",
+  "train_payload": "<repo-root>/ai/data/curated/recovery/gold-20261017/wandb-full-corpus-current-master-20261021-v8/train.jsonl",
   "train_sha256": "0cad4820b001eaa50f05874d9241c2876bb3ace8d3fee3fca709c2fca447b91f",
   "train_rows": 79761,
   "total_batch": 4986,
@@ -5000,6 +5000,6 @@
       "target_training_step": 50
     }
   },
-  "manifest": "/home/vivi/pixelated/docs/training/execution-2026-10-21/wandb-full-corpus-current-master-20261021-v8.json",
+  "manifest": "<repo-root>/docs/training/execution-2026-10-21/wandb-full-corpus-current-master-20261021-v8.json",
   "recipe_source": "v5 trapezoid: warmup 5% 1e-5->5e-5, hold 5e-5 to 60%, cosine decay to 5e-6"
 }

@@ -41,9 +41,9 @@ chosen runtime with this architecture before downloading large weights.
 New preparation command (from `/home/vivi/hackathon`):
 
 ```bash
-PYTHONPATH=/home/vivi/pixelated uv run python \
+PYTHONPATH=<repo-root> uv run python \
   -m ai.qa.validation.therapy_bench.prepare_glimmer_eval \
-  --output /home/vivi/pixelated/ai/training/output/arc_corpus/export/glimmer_eval_20261013
+  --output <repo-root>/ai/training/output/arc_corpus/export/glimmer_eval_20261013
 ```
 
 That output already exists; use a new output directory for a subsequent snapshot.

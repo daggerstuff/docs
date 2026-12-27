@@ -12,7 +12,7 @@
   "run_id_note": "pass --run-id to launch to use these resource names; IDs of deleted jobs must not be reused",
   "surface": "serverless",
   "dataset": {
-    "file": "/home/vivi/pixelated/ai/data/curated/recovery/gold-20261017/wandb-full-corpus-current-master-20261019-v4/train.jsonl",
+    "file": "<repo-root>/ai/data/curated/recovery/gold-20261017/wandb-full-corpus-current-master-20261019-v4/train.jsonl",
     "holdout_rows": 120,
     "train_rows": "all remaining rows"
   },

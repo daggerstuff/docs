@@ -428,7 +428,7 @@ rejection of `arc_0366` session 2.
 
 ## Local artifacts and invariants
 
-Recovery directory: `/home/vivi/pixelated/ai/data/curated/recovery/gold-20261017/`.
+Recovery directory: `<repo-root>/ai/data/curated/recovery/gold-20261017/`.
 
 | File | Meaning |
 | --- | --- |
@@ -794,7 +794,7 @@ above, which records the accepted W&B SFT job.
 Resume with:
 
 ```text
-Continue the authorized training campaign in /home/vivi/pixelated.
+Continue the authorized training campaign in <repo-root>.
 Read docs/training/TRAINING_EXECUTION_HANDOFF.md and execution-2026-10-17/registry.json.
 G02 source-specific reconciliation is complete. G03 diagnostics are complete:
 exact renderer binding is 980/980; the 522-row first-party synthetic edge branch

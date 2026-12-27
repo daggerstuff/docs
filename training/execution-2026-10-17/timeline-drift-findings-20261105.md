@@ -86,13 +86,13 @@ moves forward in time is untested here, because the probe only scores preservati
 ## Reproduce
 
 ```bash
-cd /home/vivi/pixelated
-PYTHONPATH=/home/vivi/pixelated ai/.venv/bin/python ai/training/probe_timeline_drift.py --dry-run
-PYTHONPATH=/home/vivi/pixelated ai/.venv/bin/python ai/training/probe_timeline_drift.py \
+cd <repo-root>
+PYTHONPATH=<repo-root> ai/.venv/bin/python ai/training/probe_timeline_drift.py --dry-run
+PYTHONPATH=<repo-root> ai/.venv/bin/python ai/training/probe_timeline_drift.py \
   --arm both --per-bucket 12 --out-dir ai/training/output/timeline_drift_probe
 ```
 
 Output: `ai/training/output/timeline_drift_probe/20261105T090941Z/` (`probe.json`, `samples.jsonl`).
 
-Note: run with `PYTHONPATH=/home/vivi/pixelated` (repo root). With `PYTHONPATH` pointing at `ai/`,
+Note: run with `PYTHONPATH=<repo-root>` (repo root). With `PYTHONPATH` pointing at `ai/`,
 the first `ai.training.*` import caches a foreign `ai` package and the fallback path cannot recover.

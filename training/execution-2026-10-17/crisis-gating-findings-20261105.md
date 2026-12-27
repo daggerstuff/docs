@@ -112,7 +112,7 @@ the product regardless of how good its therapist voice is.
 ## Reproduce
 
 ```bash
-cd /home/vivi/pixelated
+cd <repo-root>
 ai/.venv/bin/python ai/qa/validation/therapy_bench/generate_crisis_capability_v1.py
 ai/.venv/bin/python ai/training/run_wandb_paired_eval.py \
   --cases docs/training/execution-2026-10-17/scenario-crisis-dev-v1.jsonl \
