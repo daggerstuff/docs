@@ -1,0 +1,23 @@
+requirements-dev.txt
+  s_e8f376914bdf33::t_016a79cb34d9da 3
+pyproject.toml
+  s_e8f376914bdf33::t_eed1a82fbcfed0 20
+uv.lock
+  s_e8f376914bdf33::t_98fc684853d66f 427,1094,1096,1098-1114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "206a85d6363fa07975a995ab2545ef2dccace392",
+  "prompts": {},
+  "sessions": {
+    "s_e8f376914bdf33": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a29d8f-466d-7546-870a-9479385c0d48",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}

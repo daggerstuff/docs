@@ -1,0 +1,32 @@
+production-ready/STATUS.md
+  s_e9ae1743375dd9::t_489eb2b00fde20 57,171-173
+  s_e9ae1743375dd9::t_1ac0abb61a314a 117-121
+  s_5f7aa124f48f64::t_f61691bbc68559 1-56,58-116,122-170,174-261
+production-ready/DATA-FLOW.md
+  s_e9ae1743375dd9::t_1ac0abb61a314a 123-132
+  s_e9ae1743375dd9::t_3edbedaac82449 1-122,133-235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6096b4cf089a81250633b311ffbcf18d0ad76d80",
+  "prompts": {},
+  "sessions": {
+    "s_5f7aa124f48f64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6580d8a5-a71f-4c92-864c-6b33d72b75bd",
+        "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    },
+    "s_e9ae1743375dd9": {
+      "agent_id": {
+        "tool": "droid",
+        "id": "0b3a56cb-cefd-470f-b6b4-f70c45094dd5",
+        "model": "custom:9Router-cf-deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}
