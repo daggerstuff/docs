@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-11-10T01:46:02Z",
   "release": "v18",
-  "results_root": "/home/vivi/pixelated/docs/training/execution-2026-11-09/evals-vs-v16/results",
+  "results_root": "<repo-root>/docs/training/execution-2026-11-09/evals-vs-v16/results",
   "runs": [
     {
       "arms": [

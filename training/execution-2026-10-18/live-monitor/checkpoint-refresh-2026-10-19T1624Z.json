@@ -60,12 +60,12 @@
     "v1": {
       "version": "v103",
       "completed_batches": 52000,
-      "local_path": "/home/vivi/pixelated/ai/training/output/wandb_local_checkpoints_20261019/v1/v103"
+      "local_path": "<repo-root>/ai/training/output/wandb_local_checkpoints_20261019/v1/v103"
     },
     "v2": {
       "version": "v101",
       "completed_batches": 51000,
-      "local_path": "/home/vivi/pixelated/ai/training/output/wandb_local_checkpoints_20261019/v2/v101"
+      "local_path": "<repo-root>/ai/training/output/wandb_local_checkpoints_20261019/v2/v101"
     }
   }
 }

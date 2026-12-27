@@ -636,7 +636,7 @@
           "artifact_uri": "wandb-artifact:///wutang/pixelated-empathy-kan28/arc-sft-baseline-8ce8354c67ef-sft-resume:v105",
           "version": "v105",
           "completed_batches": 53000,
-          "local_path": "/home/vivi/pixelated/ai/training/output/wandb_local_checkpoints_20261019/v1/v105",
+          "local_path": "<repo-root>/ai/training/output/wandb_local_checkpoints_20261019/v1/v105",
           "files": [
             {
               "name": "adapter_config.json",
@@ -654,7 +654,7 @@
           "artifact_uri": "wandb-artifact:///wutang/pixelated-empathy-kan28/arc-sft-baseline-556695bfd5c4-sft-resume:v103",
           "version": "v103",
           "completed_batches": 52000,
-          "local_path": "/home/vivi/pixelated/ai/training/output/wandb_local_checkpoints_20261019/v2/v103",
+          "local_path": "<repo-root>/ai/training/output/wandb_local_checkpoints_20261019/v2/v103",
           "files": [
             {
               "name": "adapter_config.json",
@@ -680,14 +680,14 @@
           "version": "v105",
           "completed_batches": 53000,
           "size_bytes": 1060414709,
-          "local_path": "/home/vivi/pixelated/ai/training/output/wandb_local_checkpoints_20261019/v1-train-state/v105"
+          "local_path": "<repo-root>/ai/training/output/wandb_local_checkpoints_20261019/v1-train-state/v105"
         },
         "v2": {
           "artifact_uri": "wandb-artifact:///wutang/pixelated-empathy-kan28/arc-sft-baseline-556695bfd5c4-train-state-sft-resume:v103",
           "version": "v103",
           "completed_batches": 52000,
           "size_bytes": 1060414709,
-          "local_path": "/home/vivi/pixelated/ai/training/output/wandb_local_checkpoints_20261019/v2-train-state/v103"
+          "local_path": "<repo-root>/ai/training/output/wandb_local_checkpoints_20261019/v2-train-state/v103"
         }
       }
     }

@@ -1,4 +1,4 @@
-# /home/vivi/pixelated/docs/training/execution-2026-11-09/crisis-rerun-v3/evals/results
+# <repo-root>/docs/training/execution-2026-11-09/crisis-rerun-v3/evals/results
 
 | pair | suite | arm | pass | arm | pass |
 |---|---|---|---|---|---|
