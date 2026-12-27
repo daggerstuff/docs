@@ -95,7 +95,8 @@ Two consequences worth stating plainly:
 ## Reproduce
 
 ```bash
-cd <repo-root>
+REPO_ROOT=/path/to/pixelated   # checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 ai/.venv/bin/python ai/qa/validation/therapy_bench/generate_literal_capability_v1.py
 ai/.venv/bin/python ai/training/run_wandb_paired_eval.py \
   --cases docs/training/execution-2026-10-17/scenario-literal-dev-v1.jsonl \

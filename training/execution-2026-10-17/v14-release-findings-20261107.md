@@ -153,7 +153,8 @@ still in the released payload.
 ## Reproduce
 
 ```bash
-cd <repo-root>
+REPO_ROOT=/path/to/pixelated   # checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 ai/.venv/bin/python ai/training/launch/prepare_v14_eval.py --out-dir docs/training/execution-2026-11-06
 # then, for each generated config:
 ai/.venv/bin/python ai/training/run_wandb_paired_eval.py \
