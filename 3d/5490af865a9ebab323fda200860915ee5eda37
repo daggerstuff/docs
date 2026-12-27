@@ -1,0 +1,20 @@
+training/construction-release-registry.md
+  s_18b50278288842::t_1c88c89312c4f6 1-43,50-141
+  s_18b50278288842::t_351ca41868d0b0 44-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3d5490af865a9ebab323fda200860915ee5eda37",
+  "prompts": {},
+  "sessions": {
+    "s_18b50278288842": {
+      "agent_id": {
+        "tool": "droid",
+        "id": "d5541b15-e476-412c-8b2c-eb9bddb6fdd4",
+        "model": "custom:9Router-cf-deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}
