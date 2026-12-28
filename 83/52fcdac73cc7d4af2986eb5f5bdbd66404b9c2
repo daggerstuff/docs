@@ -1,0 +1,55 @@
+production-ready/release.json
+  s_f9fa19850ccdd6::t_7c590f7bfe785e 540
+  s_f9fa19850ccdd6::t_a6b876441c83c8 2-49,83-133,140-143,146-160,178,180,192-194,223-416,455,457-460,465,478,480-502,507-520,523-539,543-545,547-552
+production-ready/RUNBOOK.md
+  s_f9fa19850ccdd6::t_206e4629e39dfe 43
+  s_f9fa19850ccdd6::t_1bd455334a7570 23-29,33-40,44,162-289
+production-ready/GATES.md
+  s_28be09c59334dc::t_76794f4c57d1ab 1-113
+production-ready/STATUS.md
+  s_f9fa19850ccdd6::t_605ebdeb969a61 3,52,66-68,105,107,109,117,120-121,128-130,135,249,266,285,294,346,358-617
+production-ready/confirmation-protocol.draft.json
+  s_f9fa19850ccdd6::t_f5c747c7ac0fed 1-53
+production-ready/confirmation-protocol.draft.md
+  s_f9fa19850ccdd6::t_3a615c5fb828f7 1-145
+production-ready/confirmation-protocol.template.json
+  s_3b27505665929f::t_5ca8d8fc148eed 1-33
+production-ready/confirmation-self-attestation.template.json
+  s_f9fa19850ccdd6::t_54c886ae7bbf5c 1-14
+production-ready/operations-owners.template.json
+  s_3b27505665929f::t_e224ed35762a11 1-28
+production-ready/retention-approval.template.json
+  s_3b27505665929f::t_6a4ce69f48a7ee 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8352fcdac73cc7d4af2986eb5f5bdbd66404b9c2",
+  "prompts": {},
+  "sessions": {
+    "s_28be09c59334dc": {
+      "agent_id": {
+        "tool": "droid",
+        "id": "9efcbf84-fa43-46f0-b97d-be3b7f8e72a6",
+        "model": "custom:9Router-cf-deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    },
+    "s_3b27505665929f": {
+      "agent_id": {
+        "tool": "droid",
+        "id": "65416dd3-83a4-467a-b068-3cb8c69ea87b",
+        "model": "custom:9Router-cf-deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    },
+    "s_f9fa19850ccdd6": {
+      "agent_id": {
+        "tool": "droid",
+        "id": "9b1b56e2-d8aa-49f7-8d14-744b54bc1f1b",
+        "model": "custom:9Router-cf-deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}
