@@ -1,0 +1,32 @@
+{
+  "schema": "pixelated-coach-authorization-v1",
+  "decision_id": "",
+  "date": "",
+  "decider_name": "",
+  "decider_role": "founder",
+  "decision": "",
+  "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+  "candidate": "interactive-thunder-cuda-v2",
+  "audience": "one faculty-led training program, 5-10 trainees, 3-5 fictional scenarios over 2-4 weeks",
+  "stage": "allowlisted_pilot_cohort",
+  "exposure_window": {
+    "proposed": "2-4 weeks from authorized activation",
+    "start": "",
+    "end": "",
+    "timezone": "UTC"
+  },
+  "disable_authority": {
+    "primary": "",
+    "backup": "",
+    "role": "platform operator named by the founder",
+    "procedure": "Rollback or disable the coach route per docs/production-ready/RUNBOOK.md; preserve saved messages; notify the incident owner."
+  },
+  "conditions": [],
+  "acknowledged_open_gates": [
+    "fresh independent confirmation",
+    "institutional privacy and retention approval plus named alert recipient and incident owner",
+    "written stage-specific authorization"
+  ],
+  "written_decision": "",
+  "signature": ""
+}

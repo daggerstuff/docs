@@ -1,0 +1,21 @@
+{
+  "schema": "pixelated-coach-retention-approval-v1",
+  "decision_id": "",
+  "date": "",
+  "reviewer_name": "",
+  "reviewer_role": "",
+  "institution": "",
+  "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+  "candidate": "interactive-thunder-cuda-v2",
+  "decision": "",
+  "retention_posture": "",
+  "scope": "allowlisted pilot cohort: synthetic transcripts only, 5-10 trainees, 3-5 fictional scenarios over 2-4 weeks",
+  "conditions": [],
+  "deletion_handling": "",
+  "acknowledged_evidence": [
+    "docs/production-ready/evidence/neon-retention-2026-12-27.json",
+    "docs/production-ready/evidence/privacy-deployed-coach-2026-12-27.json"
+  ],
+  "written_decision": "",
+  "signature": ""
+}

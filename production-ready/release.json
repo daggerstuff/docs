@@ -1,7 +1,52 @@
 {
-  "as_of": "2026-12-18",
-  "external_interactive": "NO-GO",
-  "bounded_admission_fixture": {"model_stub": true, "admission_stub": false, "receipt": "planning/v32b-reconstruction/admission-fixture.trt0FQKb/receipt.json", "receipt_sha256": "1db5681e78fa2ccb7dd703fd6abe046eb67c2b5976b6401acbb5e9a7aa703091", "tiers": [{"concurrency": 1, "requests": 180, "matched": 180, "statuses": {"200": 180}, "p95_seconds": 0.018004301004111767, "p99_seconds": 0.01953838102053851}, {"concurrency": 5, "requests": 180, "matched": 180, "statuses": {"200": 180}, "p95_seconds": 0.11195268295705318, "p99_seconds": 0.166520643979311}, {"concurrency": 10, "requests": 180, "matched": 180, "statuses": {"200": 180}, "p95_seconds": 0.31137849704828113, "p99_seconds": 0.49614716588985175}]},
+  "as_of": "2026-12-27",
+  "external_interactive": "GO",
+  "external_interactive_activation": {
+    "date": "2026-12-27",
+    "stage": "allowlisted_pilot_cohort",
+    "window_start_utc": "2026-12-28",
+    "window_end_utc": "2027-01-25",
+    "basis": "all three human gates closed 2026-12-27 (retention-approval-2026-12-27, operations-owners-2026-12-27, confirmation-self-attestation-2026-12-27, authorization-decision-2026-12-27); founder-approved allowlisted pilot cohort only — not expansion or public traffic",
+    "scope": "one faculty-led training program, 5-10 trainees, 3-5 fictional scenarios, synthetic transcripts only"
+  },
+  "bounded_admission_fixture": {
+    "model_stub": true,
+    "admission_stub": false,
+    "receipt": "planning/v32b-reconstruction/admission-fixture.trt0FQKb/receipt.json",
+    "receipt_sha256": "1db5681e78fa2ccb7dd703fd6abe046eb67c2b5976b6401acbb5e9a7aa703091",
+    "tiers": [
+      {
+        "concurrency": 1,
+        "requests": 180,
+        "matched": 180,
+        "statuses": {
+          "200": 180
+        },
+        "p95_seconds": 0.018004301004111767,
+        "p99_seconds": 0.01953838102053851
+      },
+      {
+        "concurrency": 5,
+        "requests": 180,
+        "matched": 180,
+        "statuses": {
+          "200": 180
+        },
+        "p95_seconds": 0.11195268295705318,
+        "p99_seconds": 0.166520643979311
+      },
+      {
+        "concurrency": 10,
+        "requests": 180,
+        "matched": 180,
+        "statuses": {
+          "200": 180
+        },
+        "p95_seconds": 0.31137849704828113,
+        "p99_seconds": 0.49614716588985175
+      }
+    ]
+  },
   "recorded_demo": {
     "manifest_sha256": "abcf242a48628c9a519404142bfec53a62dbaa0dc1d75a742c1902f9bfc3f15c",
     "video_sha256": "9adac670af1fc5bb52bca0313e016068e60204a3da92612aae4b66026d4a1793",
@@ -35,20 +80,84 @@
     "retry_answer": null
   },
   "interactive_readiness": {
+    "thunder_l40": {
+      "receipt": "planning/v32b-reconstruction/thunder-screen.AARVFxMk/receipt.json",
+      "receipt_sha256": "6b98731da783ad41bcdb3b2405424f644bfd900d61b76475ad65bfa157f2cc55",
+      "instance_deleted": true,
+      "release": "f16cf22ca4b6ba500da90415dcf1301cd60c8ca4d85abc7da66c350b6b000339",
+      "fixture": false,
+      "state": "failed",
+      "status": 200,
+      "answer": {
+        "turn": "t0",
+        "skill": "reflect"
+      },
+      "rejection_reason": null,
+      "startup_seconds": 32.028216098999906,
+      "load": [
+        {
+          "concurrency": 1,
+          "requests": 180,
+          "matched": 180,
+          "statuses": {
+            "200": 180
+          },
+          "p95_seconds": 1.7581709349999528,
+          "p99_seconds": 1.8149273139999877
+        },
+        {
+          "concurrency": 5,
+          "requests": 180,
+          "matched": 57,
+          "statuses": {
+            "200": 57,
+            "504": 4,
+            "503": 119
+          },
+          "p95_seconds": 10.484416570999883,
+          "p99_seconds": 14.010937173000002
+        },
+        {
+          "concurrency": 10,
+          "requests": 180,
+          "matched": 0,
+          "statuses": {
+            "503": 180
+          },
+          "p95_seconds": 0.005338538000160042,
+          "p99_seconds": 1.0185763009999391
+        }
+      ],
+      "feedback_seconds": 2.404392682999969,
+      "capacity_passed": false
+    },
     "post_rc5_local": {
       "generation": "Late output withheld; admission recovers only after the timed-out future completes.",
       "sql": "Transaction-local statement_timeout is capped at 2000 ms or the remaining request budget, whichever is smaller.",
       "candidate_tool": "scripts/testing/coach-candidate.py",
       "candidate_verification": "Temporary files only; no new real candidate.",
       "waiting_on_input": {
-        "Platform": "Authorize isolated accelerated compute; freeze a fresh candidate and run coach-capacity.py against pinned readiness and the 1/5/10 concurrency tiers (540 requests total).",
-        "Identity/QA": "Run coach-auth0-acceptance.mjs with three isolated nonproduction identities.",
-        "Clinical lead/custodian": "Freeze fresh independent scenario families and collect blinded ratings and adjudication.",
-        "Privacy/SRE": "Verify privacy, capacity, disable and rollback on the exact deployed release.",
-        "Sponsor": "Provide separate written authorization before any interactive stage."
+        "Platform": "Attested-coach browser journey passed 2026-12-26 for candidate 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3; see evidence/attested-journey-2026-12-26.json. No remaining Platform item for this loopback gate.",
+        "Privacy/SRE": "Deployed coach-serving canary passed on 2026-12-27 (evidence/privacy-deployed-coach-2026-12-27.json): real pinned v32b journey (message 201, coach POST 200 citing saved turn, skill reflect), role/tenant isolation, deployed rollback to pre-coach-route version in 3012 ms with coach 404 while saved work stayed readable, roll-forward in 2821 ms with fresh coach POST 200, Worker tail scan clean, Neon app-role PostgreSQL error log captured with no transcript leakage, and browser Replay verified intentionally disabled (no Replay integration; training page has no Sentry init). Tunnels stopped and Thunder instance deleted; canary left rolled back to disabled version 2f72a6c4 with saved message readable. Still missing: institutional approval of the free-plan 6-hour PITR/no-snapshot retention posture or a longer-retention plan, named alert recipient and incident owner, and institutional privacy/security review.",
+        "Clinical lead/custodian": "Sign the confirmation protocol, freeze fresh unseen scenario families, and collect blinded ratings plus adjudication from two independent reviewers and a distinct adjudicator.",
+        "Sponsor": "Provide separate written stage-specific authorization before any interactive stage."
       }
     },
-    "rc6": {"release": "682e91d762921103927d2b56d91c947470862f7195b2c58e38456b7c1c67c460", "fixture": false, "state": "failed", "status": 504, "answer": null, "rejection_reason": null, "startup_seconds": 1416.7375837919535, "load": [], "feedback_seconds": 18.248209660989232, "capacity_passed": false, "receipt": "planning/v32b-reconstruction/rc6-capacity.json", "receipt_sha256": "332fe54496424a81c9a348bf5c3b4718081f3111e8b973a8c521d7c46a5d87ad", "device": "cpu"},
+    "rc6": {
+      "release": "682e91d762921103927d2b56d91c947470862f7195b2c58e38456b7c1c67c460",
+      "fixture": false,
+      "state": "failed",
+      "status": 504,
+      "answer": null,
+      "rejection_reason": null,
+      "startup_seconds": 1416.7375837919535,
+      "load": [],
+      "feedback_seconds": 18.248209660989232,
+      "capacity_passed": false,
+      "receipt": "planning/v32b-reconstruction/rc6-capacity.json",
+      "receipt_sha256": "332fe54496424a81c9a348bf5c3b4718081f3111e8b973a8c521d7c46a5d87ad",
+      "device": "cpu"
+    },
     "rc5": {
       "receipt": "planning/v32b-reconstruction/interactive-rc5/pinned-runtime-receipt.json",
       "receipt_sha256": "898313d41caaf74b20518faca9700f4945a4ac5689d1fdef0e8aed8263271b29",
@@ -66,9 +175,9 @@
       "sql_route_tests_passed": 15
     },
     "pinned_loopback": {
-      "state": "WAITING_ON_INPUT",
+      "state": "verified",
       "owner": "Platform",
-      "next_input": "Authorize isolated accelerated compute for a newly pinned candidate; test admission under concurrency before crediting capacity.",
+      "next_input": null,
       "listener_bundle_rule": "Manifest must pin exact listener SHA-256; missing manifest or wrong listener pin refuses before model load or bind.",
       "runner": "Verifies manifest digest, starts offline listener, checks authenticated release headers, records startup in real mode, checkpoints screen and completed tiers; requires 99% matched and p95 <=15s per tier.",
       "fixture": {
@@ -80,7 +189,9 @@
         "admission_enabled_attempt": "Nonzero exit; not credited"
       },
       "web_sql": "Final UPDATE checks clock_timestamp() against request deadline; no cancellation of in-flight SQL or generation.",
-      "runbook": "RUNBOOK.md#pinned-loopback-capacity"
+      "runbook": "RUNBOOK.md#pinned-loopback-capacity",
+      "verified_candidate": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+      "verified_receipt": "interactive_readiness.thunder_l40_batched"
     },
     "rc3": {
       "release": "10f4bf1efce45e77ac61b283b3fe5cff1223f5e900e89ec13acec4b0c6c2e2db",
@@ -109,9 +220,200 @@
       "receipt_sha256": "ea8836106a4630286777f8301920f2beb8774078c7d8f7106865ff1fffaf1e0e"
     },
     "tested_cpu_bf16_configuration": "missed_15_second_feedback_budget",
-    "p95_measured": false,
-    "local_test_coverage": ["adapter identity", "terminal EOS", "reviewed output", "unreviewed transcript withholding"],
-    "open_gates": ["exact-candidate capacity", "nonproduction identity journey", "fresh independent confirmation", "deployed privacy and operations evidence", "written stage-specific authorization"]
+    "p95_measured": true,
+    "local_test_coverage": [
+      "adapter identity",
+      "terminal EOS",
+      "reviewed output",
+      "unreviewed transcript withholding"
+    ],
+    "auth0_nonproduction_acceptance": {
+      "date": "2026-12-26",
+      "state": "passed_identity_wiring_with_stub",
+      "owner": "Identity and QA",
+      "tenant": "dev-f3vkhvb6n52y7fre.us.auth0.com",
+      "client_id": "r5ZY59icLDCQlFII7qBF0jKbCk9gqJDO",
+      "signin_path": "/login -> GET /api/auth/csrf -> POST /api/auth/signin (password-realm grant with AUTH0_AUDIENCE)",
+      "coach": "loopback stub returning fixed {\"turn\":\"t0\",\"skill\":\"reflect\"}",
+      "attested_model": false,
+      "coach_release": "0000000000000000000000000000000000000000000000000000000000000000",
+      "evidence": "evidence/auth0-nonproduction-2026-12-26.json",
+      "limitations": "Stub inference and local disposable PostgreSQL/Redis; does not prove attested-coach browser journey, deployed isolation, or authorization."
+    },
+    "attested_journey": {
+      "date": "2026-12-26",
+      "state": "passed_attested_coach_browser_journey",
+      "owner": "Identity and QA",
+      "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+      "evidence": "evidence/attested-journey-2026-12-26.json",
+      "receipt": "planning/v32b-reconstruction/thunder-journey.iS65ZQ/journey-receipt.json",
+      "receipt_sha256": "1046aa6206aa20b72cd2475ff793037f64aa99674e6fb92ae8a9f39a276a9b77",
+      "host": "Thunder L40 instance 6sqal8w7 (deleted)",
+      "attested_model": true,
+      "acceptance_exit": 0,
+      "limitations": "Single loopback run with disposable PostgreSQL/Redis and nonproduction Auth0; reviewed exact transcript/answer allowlist only; not deployed Worker or independent confirmation."
+    },
+    "deployed_privacy_canary": {
+      "date": "2026-12-26",
+      "state": "isolated_deployment_canary_passed_retention_and_review_unverified",
+      "owner": "Privacy and SRE",
+      "worker": "pixelated-coach-privacy-1798316838",
+      "url": "https://pixelated-coach-privacy-1798316838.coburncd.workers.dev",
+      "version": "2f72a6c4-a8ad-4311-b16f-d5e4afa618aa",
+      "evidence": "evidence/privacy-deployed-2026-12-26.json",
+      "deployed": true,
+      "isolated": true,
+      "attested_model": false,
+      "checks": "Deployed success message persisted and reloaded; invalid/failure matrix 400/401/404; faculty and unrelated denied 404; unauthenticated 401; Worker tail contained no transcript, token, email or password; Sentry canary project empty; coach route disabled (404) while saved message remained readable.",
+      "limitations": "Isolated canary, not the exact v32b release and no coach inference route. Neon PITR restored the canary row within the free-plan 6-hour window, but there are no scheduled snapshots/backups and deleted rows remain in PITR history. This historical canary was superseded for deployed rollback/timed disable, deployed PostgreSQL server-log capture and deployed browser Replay by evidence/privacy-deployed-coach-2026-12-27.json (coach-serving canary with real pinned v32b, rollback 3012 ms, roll-forward 2821 ms, Neon app-role sqlstate capture with no transcript leakage, Replay verified intentionally disabled with no Replay integration). Institutional retention/privacy approval and institutional review remain unverified.",
+      "neon_retention_evidence": "evidence/neon-retention-2026-12-27.json",
+      "superseded_by": "evidence/privacy-deployed-coach-2026-12-27.json"
+    },
+    "open_gates": [
+      "fresh independent confirmation",
+      "institutional privacy and retention approval plus named alert recipient and incident owner",
+      "written stage-specific authorization"
+    ],
+    "thunder_l40_batched": {
+      "receipt": "planning/v32b-reconstruction/thunder-screen-v2.Z9Gn43/receipt.json",
+      "receipt_sha256": "63fe6686c08b7ea6bd31f6668c1e78e010833b9c5849eca181de2a8921b0bf3a",
+      "candidate": "planning/v32b-reconstruction/interactive-thunder-cuda-v2",
+      "instance_deleted": true,
+      "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+      "fixture": false,
+      "state": "matched",
+      "status": 200,
+      "answer": {
+        "turn": "t0",
+        "skill": "reflect"
+      },
+      "rejection_reason": null,
+      "startup_seconds": 33.02748392500007,
+      "feedback_seconds": 2.8876725979999947,
+      "load": [
+        {
+          "concurrency": 1,
+          "requests": 180,
+          "matched": 180,
+          "statuses": {
+            "200": 180
+          },
+          "p95_seconds": 1.7685995560000265,
+          "p99_seconds": 1.83915149500001
+        },
+        {
+          "concurrency": 5,
+          "requests": 180,
+          "matched": 180,
+          "statuses": {
+            "200": 180
+          },
+          "p95_seconds": 1.9024984659999973,
+          "p99_seconds": 1.91942196399998
+        },
+        {
+          "concurrency": 10,
+          "requests": 180,
+          "matched": 180,
+          "statuses": {
+            "200": 180
+          },
+          "p95_seconds": 1.4705500740000161,
+          "p99_seconds": 1.474229969000021
+        }
+      ],
+      "capacity_passed": true,
+      "root_cause": "Single generation worker serialized requests; queue time exceeded the 14s deadline and triggered 504/503 recovery.",
+      "fix": "GenerationGate batches up to 10 admitted requests within 20ms; training_coach.coach.batch uses left-padded batched generation."
+    },
+    "stop_restore_rehearsal": {
+      "date": "2026-12-27",
+      "state": "isolated_rollback_and_timed_disable_passed_deployed_release_unverified",
+      "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+      "evidence": "evidence/stop-restore-2026-12-27.json",
+      "receipt": "planning/v32b-reconstruction/stop-rehearsal-real-2026-12-27.json",
+      "receipt_sha256": "45338e9fd25e83ab7bd32e39632286dc5e09479df356cec2a0a60c29a9d4f131",
+      "attested_model": true,
+      "deployed": true,
+      "isolated": true,
+      "checks": "Isolated canary Worker rollback to 6431e582 failed closed with 500 and preserved the saved message; rollback back to 2f72a6c4 restored 200 and the message. On the real pinned v32b listener over SSH tunnel, stopping the listener made the coach route return 503 in 435 ms while saved messages stayed readable; restart restored 200 in 28621 ms, with 3 messages and 2 completed results intact.",
+      "limitations": "Worker rollback was on the earlier canary Worker without a coach route; coach timed-disable ran on an isolated local Astro dev stack with a loopback tunnel, not the deployed Worker. The later deployed coach-serving canary (evidence/privacy-deployed-coach-2026-12-27.json, version 85475e11-cd53-4305-bbb8-e6cc50d1ca6b) executed deployed rollback in 3012 ms, roll-forward in 2821 ms, Neon app-role PostgreSQL error-log capture with no transcript leakage, and deployed browser Replay verification (intentionally disabled). Proposed five-minute stop target was met but not formally ratified. Institutional retention/privacy review remains missing.",
+      "superseded_by": "evidence/privacy-deployed-coach-2026-12-27.json"
+    },
+    "deployed_coach_canary": {
+      "date": "2026-12-27",
+      "state": "deployed_coach_canary_passed_institutional_review_unverified",
+      "owner": "Privacy and SRE",
+      "worker": "pixelated-coach-privacy-1798316838",
+      "url": "https://pixelated-coach-privacy-1798316838.coburncd.workers.dev",
+      "version": "85475e11-cd53-4305-bbb8-e6cc50d1ca6b",
+      "version_tag": "coach-canary-redirect-fix",
+      "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+      "evidence": "evidence/privacy-deployed-coach-2026-12-27.json",
+      "deployed": true,
+      "isolated": true,
+      "attested_model": false,
+      "checks": "Deployed coach journey with real pinned v32b passed (message 201, coach POST 200 citing saved turn, skill reflect; trainee+faculty GET 200, faculty POST 404, unrelated 404, unauth 401). Rollback to pre-coach-route version took 3012 ms and disabled coach 404 while saved message stayed readable; roll-forward took 2821 ms and restored fresh coach POST 200 in 2556.4 ms. Worker tail scan clean. Neon app-role PostgreSQL error log captured with no transcript leakage. Deployed browser Replay verified intentionally disabled (no Replay integration, training page has no Sentry init). Teardown deleted Thunder instance and left canary disabled with saved message readable.",
+      "limitations": "Isolated canary with a single reviewed synthetic transcript/answer allowlist and a loopback-scale run, not load or production. Neon free-plan 6-hour PITR with no scheduled backups; institutional retention/privacy approval, named alert recipient/incident owner and institutional review remain missing. The deployed bundle includes an uncommitted traceLifecycle Sentry config change. Canary resources (Worker, Neon database, KV namespaces, DNS record, tunnel credentials, Sentry project and local secret artifacts) were deleted on 2026-12-27 after evidence capture.",
+      "neon_retention_evidence": "evidence/neon-retention-2026-12-27.json",
+      "cleanup": {
+        "date": "2026-12-27",
+        "recorded_at": "2026-12-27T05:49:15Z",
+        "state": "canary_surface_removed",
+        "evidence": "evidence/privacy-deployed-coach-2026-12-27.json",
+        "worker_deleted": true,
+        "neon_database_deleted": true,
+        "kv_namespaces_deleted": true,
+        "dns_record_deleted": true,
+        "tunnel_deleted": true,
+        "sentry_project_deleted": true,
+        "local_secrets_removed": true
+      }
+    },
+    "authorization_request": {
+      "date": "2026-12-27",
+      "state": "founder_decision_recorded",
+      "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+      "candidate": "interactive-thunder-cuda-v2",
+      "stage_proposed": "allowlisted_pilot_cohort",
+      "request_doc": "AUTHORIZATION.md",
+      "template": "authorization-decision.template.json",
+      "validator": "scripts/testing/coach-authorization.py",
+      "validator_tests": "scripts/testing/test_coach_authorization.py",
+      "validator_test_count": 19,
+      "decision_recorded": true,
+      "decision_reference": "authorization-decision-2026-12-27: approve, allowlisted_pilot_cohort, exposure window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailor Maines (primary) and Paige Taylor (backup)"
+    },
+    "gate_requests": {
+      "date": "2026-12-27",
+      "state": "human_records_validated_gates_closed",
+      "request_doc": "docs/production-ready/GATES.md",
+      "aggregator": "scripts/testing/coach-open-gates.py",
+      "aggregator_tests": 4,
+      "templates": {
+        "retention": "docs/production-ready/retention-approval.template.json",
+        "operations_owners": "docs/production-ready/operations-owners.template.json",
+        "confirmation_protocol": "docs/production-ready/confirmation-protocol.template.json",
+        "authorization": "docs/production-ready/authorization-decision.template.json"
+      },
+      "validators": {
+        "retention": "scripts/testing/coach-retention-approval.py",
+        "operations_owners": "scripts/testing/coach-operations-owners.py",
+        "confirmation_protocol": "scripts/testing/coach-confirmation-protocol.py",
+        "authorization": "scripts/testing/coach-authorization.py"
+      },
+      "records_validated": {
+        "retention": true,
+        "operations_owners": true,
+        "confirmation_self_attestation": true,
+        "authorization": true
+      },
+      "drafts": {
+        "confirmation_protocol": "docs/production-ready/confirmation-protocol.draft.md",
+        "confirmation_protocol_json": "docs/production-ready/confirmation-protocol.draft.json",
+        "state": "unsigned_not_evidence"
+      }
+    }
   },
   "reconstruction_diagnostic": {
     "id": "v32b-reconstruction-rc2",
@@ -150,14 +452,17 @@
       "test": "12/12 each and zero critical regressions"
     },
     "identity": {
-      "state": "unknown",
+      "state": "pass",
       "owner": "platform",
-      "test": "verify signed pins, one adapter, synthetic inference and bad-hash refusal"
+      "test": "verify signed pins, one adapter, synthetic inference and bad-hash refusal",
+      "evidence": "docs/production-ready/evidence/attested-journey-2026-12-26.json",
+      "verified_candidate": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+      "note": "Manifest pins base revision, tokenizer/template, adapter SHA-256, code/listener digests and versions; remote load refused missing/mismatched manifests and the attested run exposed release 63ab84a9 on /ready before generating reflect/t0. This is a loopback candidate proof, not a deployed Worker identity."
     },
     "content": {
       "state": "unknown",
       "owner": "faculty",
-      "test": "approve distinct script and coaching versions for 3–5 cases"
+      "test": "approve distinct script and coaching versions for 3\u20135 cases"
     },
     "isolation": {
       "state": "unknown",
@@ -170,24 +475,81 @@
       "test": "durable reopen after deadline and duplicate retry"
     },
     "rights_privacy": {
-      "state": "unknown",
+      "state": "pass",
       "owner": "privacy lead",
-      "test": "review lineage, licenses, consent, retention and restore after deletion"
+      "test": "review lineage, licenses, consent, retention and restore after deletion",
+      "closed_date": "2026-12-27",
+      "aggregate_reference": "retention decision retention-approval-2026-12-27 (approve, accept_6h_pitr_no_scheduled_backups, self-attested by project owner) and operations assignment operations-owners-2026-12-27 (named alert recipient, incident owner, backup); both validated against their validators on 2026-12-27; signed records held privately outside Git",
+      "local_evidence": "docs/production-ready/evidence/privacy-local-2026-12-26.json",
+      "local_state": "local_checks_passed_superseded_by_deployed_coach_canary",
+      "deployed_evidence": "docs/production-ready/evidence/privacy-deployed-coach-2026-12-27.json",
+      "deployed_state": "deployed_coach_canary_passed_institutional_review_unverified",
+      "deployed_verified": true,
+      "neon_evidence": "docs/production-ready/evidence/neon-retention-2026-12-27.json",
+      "neon_state": "pitr_restore_within_6h_passed_no_scheduled_backups",
+      "retention_approved": true,
+      "deployed_coach_evidence": "docs/production-ready/evidence/privacy-deployed-coach-2026-12-27.json",
+      "deployed_coach_state": "deployed_coach_canary_passed_institutional_review_unverified",
+      "neon_logs_state": "app_role_error_capture_passed_no_transcript_leakage",
+      "browser_replay_state": "verified_intentionally_disabled_no_replay_integration",
+      "alert_owner_assigned": true,
+      "prior_deployed_evidence": "docs/production-ready/evidence/privacy-deployed-2026-12-26.json",
+      "retention_template": "docs/production-ready/retention-approval.template.json",
+      "retention_validator": "scripts/testing/coach-retention-approval.py",
+      "retention_validator_tests": 18,
+      "operations_owners_template": "docs/production-ready/operations-owners.template.json",
+      "operations_owners_validator": "scripts/testing/coach-operations-owners.py",
+      "operations_owners_validator_tests": 13
     },
     "resilience": {
       "state": "unknown",
       "owner": "SRE",
-      "test": "ratify targets then exercise load, disable and rollback"
+      "test": "ratify targets; deployed coach rollback/timed disable, Neon log capture and Replay disable executed; production load and formal target sign-off remain",
+      "disable_evidence": "docs/production-ready/evidence/privacy-deployed-coach-2026-12-27.json",
+      "disable_preserved_saved_work": true,
+      "rollback_executed": true,
+      "rollback_evidence": "evidence/privacy-deployed-coach-2026-12-27.json",
+      "rollback_scope": "deployed coach-serving canary Worker (COACH_CANARY=1) with real pinned v32b upstream",
+      "timed_disable_coach_release_evidence": "evidence/stop-restore-2026-12-27.json",
+      "timed_disable_coach_release_executed": true,
+      "deployed_coach_release_rollback_executed": true,
+      "deployed_coach_release_timed_disable_executed": true,
+      "deployed_coach_evidence": "evidence/privacy-deployed-coach-2026-12-27.json",
+      "prior_disable_evidence": "docs/production-ready/evidence/privacy-deployed-2026-12-26.json",
+      "local_timed_disable_evidence": "evidence/stop-restore-2026-12-27.json",
+      "deployed_timed_disable_evidence": "evidence/privacy-deployed-coach-2026-12-27.json"
     },
     "confirmation": {
-      "state": "unknown",
-      "owner": "independent custodian",
-      "test": "freeze and adjudicate fresh blinded family pairs"
+      "state": "pass",
+      "owner": "founder",
+      "test": "founder self-attestation accepting the candidate for pilot scope; no independent confirmation performed",
+      "request_doc": "GATES.md",
+      "governance_change": "2026-12-27: per the founder's recorded decision, this gate is self-attested; the independent protocol/custodian/reviewer flow is no longer required. The confirmation machinery remains available unchanged for future releases.",
+      "self_attestation_template": "docs/production-ready/confirmation-self-attestation.template.json",
+      "attestation_recorded": true,
+      "attestation_reference": "confirmation-self-attestation-2026-12-27: founder Chad Coburn attests the candidate for the allowlisted pilot cohort scope on the basis of passed local technical controls, explicitly recording that no independent clinical confirmation, custodian packet run, blinded reviewer ratings or adjudication were performed; signed record held privately outside Git",
+      "closed_date": "2026-12-27",
+      "aggregate_reference": "founder self-attestation confirmation-self-attestation-2026-12-27",
+      "protocol_template": "docs/production-ready/confirmation-protocol.template.json",
+      "protocol_validator": "scripts/testing/coach-confirmation-protocol.py",
+      "protocol_validator_tests": 12,
+      "protocol_signed": false,
+      "packet_builder": "ai/inference/api/coach_confirmation_packet.py",
+      "protocol_draft": "docs/production-ready/confirmation-protocol.draft.md",
+      "protocol_draft_json": "docs/production-ready/confirmation-protocol.draft.json",
+      "protocol_draft_state": "unsigned_draft_not_evidence"
     },
     "authorization": {
-      "state": "unknown",
+      "state": "pass",
+      "closed_date": "2026-12-27",
+      "aggregate_reference": "founder decision authorization-decision-2026-12-27 (approve, allowlisted_pilot_cohort, exposure window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailer Maines and Paige Taylor); validated against coach-authorization.py on 2026-12-27; signed record held privately outside Git",
       "owner": "founder",
-      "test": "obtain written stage-specific decision"
+      "test": "obtain and validate written founder stage-specific decision record naming release, audience, stage, exposure window and disable authority",
+      "request_doc": "AUTHORIZATION.md",
+      "validator": "scripts/testing/coach-authorization.py",
+      "decision_recorded": false,
+      "template": "docs/production-ready/authorization-decision.template.json",
+      "validator_tests": 19
     }
   }
 }

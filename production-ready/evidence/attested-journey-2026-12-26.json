@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-26",
+  "owner": "Identity and QA",
+  "state": "passed_attested_coach_browser_journey",
+  "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+  "candidate": "planning/v32b-reconstruction/interactive-thunder-cuda-v2",
+  "receipt": "planning/v32b-reconstruction/thunder-journey.iS65ZQ/journey-receipt.json",
+  "receipt_sha256": "1046aa6206aa20b72cd2475ff793037f64aa99674e6fb92ae8a9f39a276a9b77",
+  "journey_log_sha256": "0df94814845589d5c56b2af8f7cfa058b95f086261cc44df43b8d023730e5a33",
+  "host": {
+    "provider": "Thunder Compute",
+    "instance_uuid": "6sqal8w7",
+    "gpu": "L40 48GB",
+    "instance_deleted": true
+  },
+  "identity": {
+    "tenant": "dev-f3vkhvb6n52y7fre.us.auth0.com",
+    "client_id": "r5ZY59icLDCQlFII7qBF0jKbCk9gqJDO",
+    "signin_path": "/login -> GET /api/auth/csrf -> POST /api/auth/signin (password-realm grant with AUTH0_AUDIENCE)",
+    "roles": ["trainee", "assigned faculty", "unrelated"],
+    "e2e_test_auth": "0"
+  },
+  "coach": {
+    "attested_model": true,
+    "model": "wutang/pixelated-empathy-kan28/pixelated-v32b-qwen3-8b-lora",
+    "adapter_sha256": "fba58d59491003b6c4f76d46944fad8b4227ba9097109ce57ac7e0337dc1f8b0",
+    "base": "Qwen/Qwen3-8B",
+    "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "loopback_ready": {
+      "status": 204,
+      "release_header": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3"
+    },
+    "inference_path": "authenticated loopback listener on 127.0.0.1:18732 via SSH tunnel"
+  },
+  "assertions": [
+    "unauthenticated coach GET returns 401 before sign-in and after cookies are cleared",
+    "real nonproduction Auth0 password-realm sign-in returns 200 and establishes a session",
+    "trainee saves one synthetic message (HTTP 201) and PostgreSQL confirms the exact turn ID and ownership",
+    "trainee requests feedback (HTTP 200) and the rendered panel cites the exact persisted turn ID",
+    "reload and Load saved feedback restore the same citation",
+    "assigned faculty can read the cited result (HTTP 200) but cannot generate (HTTP 404)",
+    "unrelated user cannot read or generate (HTTP 404 for both)",
+    "PostgreSQL contains exactly one completed coach_result whose turn_id equals the saved message ID and whose skill is reflect"
+  ],
+  "acceptance_seconds": 95.943,
+  "limitations": [
+    "single run on a disposable local PostgreSQL database and local Redis",
+    "Auth0 nonproduction tenant with three rehearsal users; not production identity",
+    "loopback tunnel to a private Thunder instance; not the deployed Cloudflare Worker path",
+    "model accepts only the reviewed exact transcript/answer allowlist; arbitrary coaching text is withheld",
+    "does not prove fresh independent confirmation, deployed privacy/operations evidence, or written authorization"
+  ]
+}

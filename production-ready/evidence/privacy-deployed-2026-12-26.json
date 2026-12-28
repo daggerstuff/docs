@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-26",
+  "gate": "privacy and operations",
+  "state": "isolated_deployment_canary_passed_retention_and_review_unverified",
+  "owner": "Privacy and SRE",
+  "deployed": true,
+  "isolated": true,
+  "scope": "isolated Cloudflare Worker canary with a separate Neon database, separate KV namespace and separate Sentry project; no production database, production traffic, model inference or institutional approval",
+  "deployment": {
+    "worker": "pixelated-coach-privacy-1798316838",
+    "url": "https://pixelated-coach-privacy-1798316838.coburncd.workers.dev",
+    "version": "2f72a6c4-a8ad-4311-b16f-d5e4afa618aa",
+    "version_created": "2026-12-26T20:38:57.101Z",
+    "version_source": "Secret Change",
+    "prior_version": "6431e582-1e9b-4a68-9d76-c36d9070790a",
+    "database_project": "royal-scene-14709763",
+    "database_branch": "br-holy-sound-a5ej9nok",
+    "database": "coach_privacy_1798316500_48001",
+    "application_role": "pixelated_ehr_app",
+    "note": "The first deployment used the Neon owner role and failed closed in assertEhrApplicationRole() with HTTP 500. The Worker secret was switched to the non-owner pixelated_ehr_app role with table grants; the new version above serves the canary."
+  },
+  "checks": [
+    {
+      "name": "deployed success path and persistence",
+      "result": "passed",
+      "detail": "Password-realm Auth0 sign-in returned 200 for the seeded trainee; GET session returned 200; POST message returned 201 with id 47101c81-f9dc-882d-accb-07e860aa3a5e. The isolated database contained exactly one row for the session with the same id and content SHA-256 5e0e82b1bc43c59649beca84bf19dab5e750e841eb2f8b56db2cf9033edec6f1. A reload returned 200 with the one persisted message."
+    },
+    {
+      "name": "deployed invalid and failure matrix",
+      "result": "passed",
+      "detail": "Authenticated requests returned 400 for malformed session UUID, empty content, overlong content, NUL content and non-string content; 404 for an unknown session and unsupported PUT; 401 for an invalid bearer token. The initial owner-role deployment also produced one HTTP 500 session-read failure, captured in the Worker tail without any transcript, credential or message id."
+    },
+    {
+      "name": "deployed role and unauthenticated isolation",
+      "result": "passed",
+      "detail": "Unauthenticated session GET returned 401; unauthenticated coach POST and GET returned 404. Assigned faculty and unrelated users both received 404 for session GET and message POST. The coach route is not enabled in this production build, so no model or stub inference was reachable."
+    },
+    {
+      "name": "deployed Worker log scan",
+      "result": "passed",
+      "detail": "wrangler tail captured 19 events. The log contained 0 matches for the synthetic transcript canary, message id, bearer token, password, email address, DATABASE_URL, role name or credential. The session UUID appeared only in a router warning path and was redacted in request URLs. The log did contain the isolated database endpoint host and database name from pool initialization; no credentials were present. Tail log SHA-256 cb3e65dcafc97be69b826b9c00aa5f1816a282725c80c91311cd6ab3aceeeed5."
+    },
+    {
+      "name": "deployed Sentry canary project",
+      "result": "passed",
+      "detail": "Sentry project coach-privacy-canary returned no issues or error events in the 1-hour search window after the canary run. No browser page load or Replay traffic was exercised against this isolated deployment."
+    },
+    {
+      "name": "disable preserves saved work",
+      "result": "passed",
+      "detail": "Generation is disabled on this canary (coach GET/POST 404), while the saved message remained readable with HTTP 200 and the same content hash. This is a route-level disable check, not a production kill-switch rehearsal."
+    },
+    {
+      "name": "rollback inventory",
+      "result": "recorded_not_executed",
+      "detail": "wrangler versions list showed the current secret-change version 2f72a6c4-a8ad-4311-b16f-d5e4afa618aa and prior version 6431e582-1e9b-4a68-9d76-c36d9070790a. No rollback was executed; the prior version uses the owner-role secret that fails closed, so it is not a known-good rollback target without restoring the application-role secret."
+    }
+  ],
+  "limitations": [
+    "This is an isolated canary deployment, not the exact v32b release and not a production rollout. It has no coach inference route, no real model, no production data and no production traffic.",
+    "Institutional privacy review, retention approval, production scope purge, vendor/regional processing review and operator access review were not obtained.",
+    "The deployed Worker tail is a request-metadata stream; it is not proof for every application logger, Sentry server integration, Cloudflare analytics destination or database log collector.",
+    "No rollback or load test was executed on this canary. The five-minute stop target and rollback procedure remain to be rehearsed against a release that can actually serve the coach route.",
+    "Neon control-plane PITR was verified separately in evidence/neon-retention-2026-12-27.json: the free-plan project has a 6-hour history window with no scheduled snapshots or backup schedule, and deleted rows remain recoverable from PITR history during that window."
+  ],
+  "missing_evidence": [
+    "Institutional approval of the free-plan 6-hour PITR window and absence of scheduled snapshots/backups, plus documented deletion handling across the PITR window; see evidence/neon-retention-2026-12-27.json.",
+    "Production-equivalent PostgreSQL error and server log capture under the application role.",
+    "Deployed browser telemetry/Replay verification on a release that serves the coach page.",
+    "Rollback execution and timed disable rehearsal on a known-good release.",
+    "Institutional privacy and security review with named approval."
+  ],
+  "neon_retention_evidence": "docs/production-ready/evidence/neon-retention-2026-12-27.json",
+  "superseded_by": "docs/production-ready/evidence/privacy-deployed-coach-2026-12-27.json"
+}

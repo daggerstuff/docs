@@ -1,0 +1,28 @@
+{
+  "schema": "pixelated-coach-operations-owners-v1",
+  "assignment_id": "",
+  "date": "",
+  "assigned_by": "",
+  "assigned_by_role": "",
+  "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+  "candidate": "interactive-thunder-cuda-v2",
+  "scope": "allowlisted pilot cohort: synthetic transcripts only",
+  "alert_recipient": {
+    "name": "",
+    "role": "",
+    "contact_route": ""
+  },
+  "incident_owner": {
+    "name": "",
+    "role": "",
+    "contact_route": ""
+  },
+  "backup": {
+    "name": "",
+    "role": "",
+    "contact_route": ""
+  },
+  "escalation": "",
+  "written_decision": "",
+  "signature": ""
+}

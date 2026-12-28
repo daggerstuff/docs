@@ -20,11 +20,27 @@ Repeat with an authorized isolated Auth0 identity and the attested private coach
 
 Do not expose the rehearsal outside loopback. If identity, release, or assignment cannot be verified, withhold feedback. If a rehearsal reveals unsafe output, stale data visibility, or a release mismatch, stop the coach process and verify that new feedback is unavailable while existing trainee messages remain readable to their owners. The process stop is a local procedure, not evidence of a production disable switch, rollback time, or data-integrity guarantee. Those require a separate rehearsal on the frozen release.
 
-### Real Auth0 acceptance (not yet run)
+### Executed isolated stop/restore and Worker rollback — December 27, 2026
+
+- **Local coach-serving stack:** `KEEP_ON_FAILURE=1 RECEIPT=planning/v32b-reconstruction/stop-rehearsal-real-2026-12-27.json bash scripts/testing/run-coach-stop-rehearsal-thunder.sh` provisions a Thunder Compute L40, installs the pinned Python runtime, uploads the frozen bundle, waits for `/ready` HTTP 204 with the matching `X-Coach-Release`, opens a loopback SSH tunnel, and runs `scripts/testing/coach-stop-rehearsal.mjs` against the real pinned listener (no stub inference). The rehearsal posts the reviewed trainee text, verifies the coach citation, stops the listener (coach route returns 503 while saved messages remain readable), restarts it, and verifies the new citation and database counts. Result on release `63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`: disable 435 ms, restore 28621 ms, passed. The script deletes the instance on success; if `KEEP_ON_FAILURE=1` and the run fails, delete it manually with `D=<dir> python3 <dir>/delete.py` and verify `tnr status --json` is `[]`. This burns Thunder credits and is not the deployed Worker path.
+- **Canary Worker rollback:** `wrangler rollback <version> --name pixelated-coach-privacy-1798316838 -y` then verify the session route. On December 27, rollback to the owner-role version failed closed with HTTP 500 and preserved the saved message; rollback forward restored HTTP 200 with the message intact. That earlier canary had no coach inference route. The later December 27 deployed coach-serving canary (`COACH_CANARY=1`, version `85475e11-cd53-4305-bbb8-e6cc50d1ca6b`) executed rollback to the pre-coach version in 3012 ms (coach GET/POST 404 while the saved message stayed readable) and roll-forward in 2821 ms (fresh coach POST 200); see [STATUS.md](STATUS.md#deployed-coach-serving-canary--december-27-2026) and [evidence/privacy-deployed-coach-2026-12-27.json](evidence/privacy-deployed-coach-2026-12-27.json).
+- Evidence: [evidence/stop-restore-2026-12-27.json](evidence/stop-restore-2026-12-27.json). The proposed five-minute stop target was met but is not formally ratified.
+
+### Real Auth0 acceptance (nonproduction identity wiring passed with stub; attested coach pending)
 
 Use a headed workstation and an authorized **non-production Auth0 tenant** with a dedicated app and loopback callback. Start the dev app on `127.0.0.1` with that tenant, disposable PostgreSQL, `E2E_TEST_AUTH=0`, and the isolated coach. Seed a fresh fictional assignment with no trainee messages or results; map three distinct tenant subjects to trainee, assigned faculty, and unrelated users. Do not reuse production credentials or export browser storage state.
 
+Prerequisites confirmed by the December 26 rehearsal:
+
+- Give the three test users `app_metadata.roles = ["therapist"]` (or the role the page expects). Without it the session page resolves `guest` and hides the trainee input.
+- Use a fresh local Redis or delete the `identity:sub:<sub>` entries between disposable database runs; a stale mapping resolves the wrong internal UUID and the seeded session returns 404. Never flush a shared Redis.
+- The `/api/auth/signin` path is limited to 10 attempts per hour per client IP. Avoid repeated retries; for an isolated automated harness only, distinct loopback client addresses can separate roles.
+- Confirm the app's `Username-Password-Authentication` connection is enabled and the app grants `password-realm`. The sign-in path requests `AUTH0_AUDIENCE`; an empty or mismatched audience fails token validation.
+- If using the OAuth redirect path, unset `AUTH0_CALLBACK_URL` or point it at `http://127.0.0.1:PORT/api/auth/auth0-callback`; the password sign-in path does not use the callback.
+
 Run `node scripts/testing/coach-auth0-acceptance.mjs http://127.0.0.1:PORT SESSION_UUID DISPOSABLE_DB`; complete the three sign-ins in the browser as prompted. The check exercises generation, reload, faculty read-only access, unrelated-user denial, and cookie-cleared denial. Record whether inference used a stub or the attested coach. Use a local `coach_browser_<digits>` database. The script submits a new synthetic message through the UI, checks its ID, text and trainee ownership via a separate PostgreSQL connection, and requires feedback to cite that exact ID before and after reload. Set `COACH_REHEARSAL_MESSAGE` to the exact approved synthetic trainee text for the pinned allowlist. The local fixture run uses a stub and does not prove model behavior.
+
+The December 26 run passed the three-role journey first with a stub coach (see `docs/production-ready/evidence/auth0-nonproduction-2026-12-26.json`) and then with the real pinned candidate on an isolated Thunder L40 host (see `docs/production-ready/evidence/attested-journey-2026-12-26.json`, release `63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`). The attested-coach loopback gate is closed; deployed identity was exercised on the December 27 coach-serving canary (see [STATUS.md](STATUS.md#deployed-coach-serving-canary--december-27-2026)) and authorization remains open.
 
 ### Platform provenance handoff
 
@@ -143,3 +159,131 @@ freeze bundles itself, or test the browser/identity journey. After a local
 generation timeout the listener quarantines the worker until restart; it does
 not interrupt an in-progress model call. The route separately refuses expired
 result updates; that predicate does not cancel a PostgreSQL operation.
+
+## Neon retention and point-in-time restore
+
+The isolated canary project (`royal-scene-14709763`) is on the Neon free plan:
+`history_retention_seconds` is `21600` (6 hours), the snapshots list is empty,
+and the main branch backup schedule is empty. Point-in-time restore within
+that window was verified by creating a temporary branch at a past timestamp,
+querying the canary row, and deleting the branch. A deleted probe row remained
+recoverable from point-in-time history until the 6-hour window expires.
+
+To inspect or repeat without changing main:
+
+```sh
+neonctl projects get royal-scene-14709763 --output json
+neonctl branches list --project-id royal-scene-14709763 --output json
+neonctl snapshots list --project-id royal-scene-14709763 --output json
+neonctl api /projects/royal-scene-14709763/branches/br-holy-sound-a5ej9nok/backup_schedule --output json
+```
+
+Create any restore probe as a temporary branch with an expiration, never by
+restoring `main`. Do not treat the free-plan 6-hour window as approved pilot
+retention. Institutional approval or a longer-retention plan with scheduled
+backups is still required; see
+[evidence/neon-retention-2026-12-27.json](evidence/neon-retention-2026-12-27.json).
+
+## Deployed coach-serving canary
+
+The isolated canary Worker (`pixelated-coach-privacy-1798316838`) served the
+production coach route gated by `COACH_CANARY=1` on version
+`85475e11-cd53-4305-bbb8-e6cc50d1ca6b` with
+`COACH_UPSTREAM_URL=https://coach-canary.pixelatedempathy.com` and
+`COACH_RELEASE=63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`.
+The upstream was a real pinned v32b listener on an isolated Thunder Compute
+L40 instance reached through a dedicated Cloudflare named tunnel. See
+[evidence/privacy-deployed-coach-2026-12-27.json](evidence/privacy-deployed-coach-2026-12-27.json).
+
+Run the deployed journey phases (trainee/faculty/unrelated Auth0 users are in
+`/tmp/coach-auth0-users.json`; use distinct `X-Forwarded-For` per role):
+
+```sh
+python scripts/testing/coach-canary-deployed.py journey \
+  --worker https://pixelated-coach-privacy-1798316838.coburncd.workers.dev \
+  --users /tmp/coach-auth0-users.json \
+  --session 00000000-0000-4000-8000-000000000016 \
+  --out /tmp/canary-journey.json
+```
+
+Rollback/timed-disable on the deployed canary (rollback target is the
+pre-coach-route version that still has the application-role database secret):
+
+```sh
+pnpm exec wrangler rollback 2f72a6c4-a8ad-4311-b16f-d5e4afa618aa \
+  --name pixelated-coach-privacy-1798316838 -y
+python scripts/testing/coach-canary-deployed.py disabled \
+  --worker https://pixelated-coach-privacy-1798316838.coburncd.workers.dev \
+  --users /tmp/coach-auth0-users.json \
+  --session 00000000-0000-4000-8000-000000000013 \
+  --out /tmp/canary-disabled.json
+pnpm exec wrangler rollback 85475e11-cd53-4305-bbb8-e6cc50d1ca6b \
+  --name pixelated-coach-privacy-1798316838 -y
+python scripts/testing/coach-canary-deployed.py restored \
+  --worker https://pixelated-coach-privacy-1798316838.coburncd.workers.dev \
+  --users /tmp/coach-auth0-users.json \
+  --session 00000000-0000-4000-8000-000000000013 \
+  --second-session 00000000-0000-4000-8000-000000000014 \
+  --out /tmp/canary-restored.json
+```
+
+Neon PostgreSQL logs require `postgres_telemetry_enabled=true` on the isolated
+project; only allowlisted error classes are retained (no SQL statements) and
+ingestion can take about 15 seconds:
+
+```sh
+neonctl api /projects/royal-scene-14709763 -X PATCH \
+  -F project.settings.postgres_telemetry_enabled=true
+neonctl logs query --project-id royal-scene-14709763 --branch main \
+  --source pg_endpoint --since 7d --body-contains 'division by zero'
+```
+
+Deployed browser Replay verification (executed on the December 27 canary) uses
+the public pages (`/`, `/login`) and an authenticated training session page.
+Expected state: Replay sample rates are 0, no Replay integration is present,
+only session envelopes are sent on public pages, and the private training page
+has no `window.__SENTRY__` and makes zero Sentry requests. Replay is
+intentionally disabled by design.
+
+Tear down after evidence capture: stop the named and quick tunnel processes,
+delete the Thunder instance and verify `tnr status --json` returns `[]`, then
+roll the Worker back to the disabled version and confirm the saved message is
+still readable while coach GET/POST return 404.
+
+Still required before clearing the gate: institutional approval of the
+free-plan 6-hour PITR/no-snapshot retention posture or a longer-retention
+plan, a named alert recipient and incident owner, and institutional
+privacy/security review.
+
+## Human gate records
+
+Requests and field requirements are in [GATES.md](GATES.md). Copy a blank
+template to a private path outside Git, fill it from the signed written
+decision, and validate it. Each command prints a JSON summary and exits non-zero
+when a field is missing, blank, pinned to the wrong release, dated in the
+future, or duplicated.
+
+```sh
+python scripts/testing/coach-retention-approval.py --decision "$PRIVATE_RETENTION_APPROVAL_JSON"
+python scripts/testing/coach-operations-owners.py --record "$PRIVATE_OPERATIONS_OWNERS_JSON"
+python scripts/testing/coach-confirmation-protocol.py --protocol "$PRIVATE_CONFIRMATION_PROTOCOL_JSON" \
+  --ledger docs/production-ready/release.json
+python scripts/testing/coach-authorization.py --decision "$PRIVATE_DECISION_JSON" \
+  --ledger docs/production-ready/release.json
+```
+
+Aggregate the current state across all three gates (omit arguments for records
+that do not exist yet):
+
+```sh
+python scripts/testing/coach-open-gates.py \
+  --ledger docs/production-ready/release.json \
+  --retention "$PRIVATE_RETENTION_APPROVAL_JSON" \
+  --owners "$PRIVATE_OPERATIONS_OWNERS_JSON" \
+  --protocol "$PRIVATE_CONFIRMATION_PROTOCOL_JSON" \
+  --authorization "$PRIVATE_DECISION_JSON"
+```
+
+A valid record does not close a gate or change the ledger. Record only the
+aggregate reference and date in `release.json` after the human evidence exists,
+and keep signed records and personal contact details out of Git.

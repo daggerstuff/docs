@@ -19,7 +19,7 @@ Web route references above are under `apps/web/src/pages/api/training/sessions/[
 
 ## Release blockers and next verification
 
-1. **Web / SRE:** remove raw DB-error logging from message handling and explicitly exclude training content from replay and request/body capture. Send synthetic canaries through success, invalid-input and failure paths on the isolated stack. Inspect app and DB logs, traces, replay and outbound events for text, auth headers, cookies and identifiers before accepting the telemetry gate.
+1. **Web / SRE:** raw DB-error logging was removed from message handling, the training session service, annotation UI and the session page console (fixed labels only; see [evidence/privacy-local-2026-12-26.json](evidence/privacy-local-2026-12-26.json)). Training content is excluded from replay and request/body capture in the local rehearsal, and synthetic canaries passed on the loopback stack. Still open: send canaries through success, invalid-input and failure paths on the **isolated deployed** stack and inspect deployed app and DB logs, traces, replay and outbound events for text, auth headers, cookies and identifiers before accepting the telemetry gate.
 2. **Data / privacy owners:** approve per-store retention and deletion rules, including stale leases/results, backup expiry, restore-time reapplication of deletions, and offline packets. Implement the scoped workflow and verify it on disposable data: delete one participant/session, prove unrelated records survive, and prove a restored backup does not resurrect accessible records.
 3. **Platform / privacy owners:** document the actual private upstream, service authentication, storage and telemetry destinations, regional processing and operator access on the pinned deployment. Obtain institutional review and agree response procedures for accidental real disclosures before enabling live access.
 
@@ -233,3 +233,28 @@ returned `Tests 14 passed | 1 skipped (15)`. With `COACH_SQL_TEST=1`, peer
 six receipt admission cases (missing, stale, manifest mismatch, receipt pin
 mismatch, database mismatch, valid). These six use mocked query/auth; the
 separate live SQL test covers the existing route race and isolation controls.
+
+### Local logging cleanup and privacy regression — December 26, 2026
+
+The training session service, annotation page and session page console now emit
+fixed labels instead of raw error objects or session payloads; the message route
+already did. `pnpm vitest run -c config/vitest.config.ts` over the session API
+deadline test and training session routes returned 7 files, 70 passed, 1 skipped.
+
+The loopback-only telemetry canary (`COACH_TELEMETRY=1 bash
+scripts/testing/run-coach-browser.sh` in a network namespace) passed after the
+change: four malformed requests returned 400, only one message persisted, and
+captured stdout/stderr, browser console, envelopes, envelope headers, item
+events and CDP browser logs contained no synthetic transcript canary, session
+UUID or credentials in hard-checked channels. A local CDP network log entry
+contained the session URL; that channel is a local browser observation, not an
+outbound envelope, and envelope/header channels reported transcript=false,
+session=false, credentials=false, trace=false, replay=false.
+
+`bash scripts/testing/run-coach-restore.sh` exited 0 on disposable PostgreSQL,
+re-exercising invalid journals, traffic-gate admission controls, pre-deletion
+restore, journal replay, participant erasure, unrelated-row preservation and
+faculty reassignment. All disposable databases and dumps were removed. See
+[evidence/privacy-local-2026-12-26.json](evidence/privacy-local-2026-12-26.json).
+No deployed telemetry, production retention approval, backup/WAL coverage or
+institutional privacy review is implied.

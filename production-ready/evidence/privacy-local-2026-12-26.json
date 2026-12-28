@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-26",
+  "gate": "privacy and operations",
+  "state": "local_checks_passed_deployed_unverified",
+  "owner": "Privacy and SRE",
+  "deployed": false,
+  "scope": "loopback rehearsal with disposable PostgreSQL, fixture identity and stub inference; no deployed traffic, production database, vendor telemetry or backup system",
+  "checks": [
+    {
+      "name": "training error logging cleanup",
+      "result": "passed",
+      "detail": "apps/web/src/lib/services/training/session-api.ts, apps/web/src/pages/training/annotation.astro and apps/web/public/js/training-session.js now emit fixed labels instead of raw error objects or session payloads; messages.ts already emitted fixed labels. Vitest session API and training route suites: 7 files, 70 passed, 1 skipped."
+    },
+    {
+      "name": "loopback telemetry canary regression",
+      "command": "COACH_TELEMETRY=1 bash scripts/testing/run-coach-browser.sh inside a loopback-only network namespace",
+      "result": "passed",
+      "detail": "Four malformed requests returned 400 and only one valid message persisted. Captured astro stdout/stderr, browser console, envelopes, envelope headers, item events and CDP browser logs contained no synthetic transcript canary, session UUID or credentials in hard-checked channels; envelope and header channels had transcript=false, session=false, credentials=false, trace=false, replay=false. Local browser CDP network log entry contained the session URL, which is not an outbound envelope; browser log capture is local-only."
+    },
+    {
+      "name": "deletion ledger and restore rehearsal",
+      "command": "bash scripts/testing/run-coach-restore.sh",
+      "result": "passed",
+      "detail": "Disposable PostgreSQL databases exercised invalid journals, traffic-gate admission controls, pre-deletion restore, journal replay, participant erasure, unrelated-row preservation and faculty reassignment; exit 0 and all disposable databases and dumps removed."
+    }
+  ],
+  "limitations": [
+    "No deployed telemetry, production PostgreSQL logs, WAL/PITR, backups, vendor destinations, regional processing, retention schedule or operator access was verified.",
+    "No institutional privacy review, retention approval, production scope purge or independent attestation was obtained.",
+    "Local canary checks cannot prove deployed configuration or eliminate undiscovered logging paths outside the training routes."
+  ]
+}
