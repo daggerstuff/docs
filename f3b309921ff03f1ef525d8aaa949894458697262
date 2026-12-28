@@ -1,0 +1,20 @@
+memory/schema.md
+  s_3fc85a888f3bb5::t_4350609834299c 68,71
+  s_3fc85a888f3bb5::t_6ffb7b3c07b432 10-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f3b309921ff03f1ef525d8aaa949894458697262",
+  "prompts": {},
+  "sessions": {
+    "s_3fc85a888f3bb5": {
+      "agent_id": {
+        "tool": "droid",
+        "id": "fa504c8f-f9cb-4ef9-bade-8b05b7b5262e",
+        "model": "custom:9Router-cf-deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}

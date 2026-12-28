@@ -1,0 +1,77 @@
+training/execution-2026-10-17/crisis-gating-findings-20261105.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 115
+training/execution-2026-10-19/fireworks-muse-glimmer-20261019/prepare.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 2-3
+training/execution-2026-11-10/v19-scoreboard.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 1
+training/TRAINING_EXECUTION_HANDOFF.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 431,797
+training/execution-2026-10-18/live-monitor/checkpoint-refresh-2026-10-19T1624Z.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 63,68
+training/execution-2026-11-10/v20-metrics.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 4
+training/execution-2026-10-17/v14-release-findings-20261107.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 156
+training/execution-2026-10-17/literal-extraction-findings-20261105.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 98
+training/execution-2026-10-17/timeline-drift-findings-20261105.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 89-91,97
+training/execution-2026-11-09/crisis-rerun-v3/evals/v18-metrics.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 4
+training/execution-2026-11-09/v17-scoreboard.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 1
+training/execution-2026-11-10/v20-scoreboard.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 1
+training/execution-2026-10-18/live-monitor/checkpoint-refresh-2026-10-19T1644Z.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 639,657,683,690
+training/execution-2026-11-10/v21-scoreboard.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 1
+training/execution-2026-11-09/v18-scoreboard.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 1
+training/gold-recovery-audit-2026-10-17.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 6-7,10,20,46,48
+training/muse-glimmer-experiments.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 44,46
+training/execution-2026-10-19/fireworks-muse-glimmer-20261019/plan-final.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 15
+training/execution-2026-11-09/evals-vs-v16/v18-vs-v16-metrics.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 4
+training/execution-2026-10-17/recovered-gold-preflight.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 5,83-85
+training/execution-2026-11-09/crisis-rerun-v3/scoreboard.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 1
+training/execution-2026-11-08/v16-scoreboard.md
+  s_a0fbd3a4782a99::t_3b2cf00a186251 1
+training/execution-2026-11-10/v21-metrics.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 4
+training/execution-2026-10-19/fireworks-muse-glimmer-20261019/plan.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 15
+training/execution-2026-11-09/evals-vs-v16/v18-metrics.json
+  s_a0fbd3a4782a99::t_3b2cf00a186251 4
+training/execution-2026-10-21/v6-launch-config.json
+  s_a0fbd3a4782a99::t_0986fac6298a76 3,4935
+training/execution-2026-10-21/v7-launch-config.json
+  s_a0fbd3a4782a99::t_b34f3b7006e96a 3,4973
+training/execution-2026-10-21/v8-launch-config.json
+  s_a0fbd3a4782a99::t_f048427e395f93 3,5003
+training/execution-2026-11-08/evals/v16-metrics.json
+  s_a0fbd3a4782a99::t_f4cc8a0a3027ea 4
+training/execution-2026-11-09/evals/v18-metrics.json
+  s_a0fbd3a4782a99::t_5c7207eb996e38 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "315958dd09ab8bcd70c766d1eb30aa1b1fde4a0e",
+  "prompts": {},
+  "sessions": {
+    "s_a0fbd3a4782a99": {
+      "agent_id": {
+        "tool": "droid",
+        "id": "cc38d254-415d-43f1-8389-292132e11708",
+        "model": "custom:9Router-cf-deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}
