@@ -28,6 +28,20 @@ will help you get started.
 For more details on local development, see our
 [development guide](development.mdx).
 
+## Paths in these docs
+
+Historical evidence and runbooks name files by their location in the `pixelated` checkout,
+which holds this repository as `docs/` and the AI code as `ai/`. That checkout root is
+written `<repo-root>`; it is not this repository's own root, so `ai/...` and `docs/...`
+both resolve only there.
+
+Runnable shell blocks never use the token. They define the root once and quote it:
+
+```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
+```
+
 ## Writing guidelines
 
 - **Use active voice**: "Run the command" not "The command should be run"

@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-11-10T01:47:07Z",
   "release": "v18",
-  "results_root": "/home/vivi/pixelated/docs/training/execution-2026-11-09/crisis-rerun-v3/evals/results",
+  "results_root": "<repo-root>/docs/training/execution-2026-11-09/crisis-rerun-v3/evals/results",
   "runs": [
     {
       "arms": [

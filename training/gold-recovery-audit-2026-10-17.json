@@ -3,11 +3,11 @@
   "status": "recovery_candidate_not_training_approved",
   "active_master_modified": false,
   "sources": {
-    "/home/vivi/pixelated/ai/data/curated/sft_chatml/train_master_gold.jsonl.pre_stale_removal_20261010T040441Z": "3e647eddb77fa365e7ed93c5cb54155a8fb60e5bd24fb6357b9ce01b8bc7c80b",
-    "/home/vivi/pixelated/ai/data/curated/sft_chatml/train_master_gold.jsonl": "e3fc508e6c7bec360f9b67e5c963bdf14e2f4e08752c0e6b7900d380a964ace5"
+    "<repo-root>/ai/data/curated/sft_chatml/train_master_gold.jsonl.pre_stale_removal_20261010T040441Z": "3e647eddb77fa365e7ed93c5cb54155a8fb60e5bd24fb6357b9ce01b8bc7c80b",
+    "<repo-root>/ai/data/curated/sft_chatml/train_master_gold.jsonl": "e3fc508e6c7bec360f9b67e5c963bdf14e2f4e08752c0e6b7900d380a964ace5"
   },
   "candidate": {
-    "path": "/home/vivi/pixelated/ai/data/curated/recovery/gold-20261017/train_master_gold.recovered_candidate.jsonl",
+    "path": "<repo-root>/ai/data/curated/recovery/gold-20261017/train_master_gold.recovered_candidate.jsonl",
     "rows": 190139,
     "bytes": 411493422,
     "sha256": "4f0fd4c5fcfdffeb5434057ff4e122356256f9775540a3b41c1421a75e507663",
@@ -17,7 +17,7 @@
     }
   },
   "arc_snapshot": {
-    "path": "/home/vivi/pixelated/ai/data/curated/recovery/gold-20261017/arc_only_before_recovery.jsonl",
+    "path": "<repo-root>/ai/data/curated/recovery/gold-20261017/arc_only_before_recovery.jsonl",
     "sha256": "e3fc508e6c7bec360f9b67e5c963bdf14e2f4e08752c0e6b7900d380a964ace5",
     "rows": 980
   },
@@ -43,9 +43,9 @@
     "historical_arc_row_explanation": "19 sessions in seven previously accepted arc versions were superseded by different content with null audit verdicts. All retained in Oct16 backup; historical versions extracted to quarantine, not automatically re-promoted."
   },
   "historical_arc_versions": {
-    "source": "/home/vivi/pixelated/ai/training/output/arc_corpus/backups/audit_prep_20261016/arc_records.jsonl",
+    "source": "<repo-root>/ai/training/output/arc_corpus/backups/audit_prep_20261016/arc_records.jsonl",
     "source_sha256": "b91af5e549d4d0e30bdc37e7e7553fe64176669edfefa4409d0ff7b194851b57",
-    "artifact": "/home/vivi/pixelated/ai/data/curated/recovery/gold-20261017/quarantine_historical_accepted_arc_versions.jsonl",
+    "artifact": "<repo-root>/ai/data/curated/recovery/gold-20261017/quarantine_historical_accepted_arc_versions.jsonl",
     "sha256": "19619dd9086e03a9a5635bd747eae6437899a1ce5a7543f9236bbf736c82229e",
     "arc_count": 7,
     "session_count": 19,

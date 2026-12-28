@@ -1,4 +1,4 @@
-# /home/vivi/pixelated/docs/training/execution-2026-11-08/evals/results
+# <repo-root>/docs/training/execution-2026-11-08/evals/results
 
 | pair | suite | arm | pass | arm | pass |
 |---|---|---|---|---|---|

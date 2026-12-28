@@ -2,7 +2,7 @@
   "created_at": "2026-10-17T14:57:31.990232+00:00",
   "status": "diagnostic_not_release_approved",
   "input": {
-    "path": "/home/vivi/pixelated/ai/data/curated/recovery/gold-20261017/train_master_gold.recovered_candidate.jsonl",
+    "path": "<repo-root>/ai/data/curated/recovery/gold-20261017/train_master_gold.recovered_candidate.jsonl",
     "expected_sha256": "4f0fd4c5fcfdffeb5434057ff4e122356256f9775540a3b41c1421a75e507663",
     "actual_sha256": "4f0fd4c5fcfdffeb5434057ff4e122356256f9775540a3b41c1421a75e507663"
   },
@@ -80,9 +80,9 @@
     }
   },
   "historical_split_file_sha256": {
-    "/home/vivi/pixelated/ai/data/curated/sft_chatml/train.jsonl": "aa7e9cd160d77870f2c9bc3f08a005dda30e77de42e7c3f41e643d9fbd1eed88",
-    "/home/vivi/pixelated/ai/data/curated/sft_chatml/val.jsonl": "de1ab12857ae4fc5e6af1da9c25a6f79965c1856784924f5b4f51de77d847dd9",
-    "/home/vivi/pixelated/ai/data/curated/sft_chatml/test.jsonl": "1352581ca358571684e6e4bedd00eca46b0206422ea17394f5b44e930f178b14"
+    "<repo-root>/ai/data/curated/sft_chatml/train.jsonl": "aa7e9cd160d77870f2c9bc3f08a005dda30e77de42e7c3f41e643d9fbd1eed88",
+    "<repo-root>/ai/data/curated/sft_chatml/val.jsonl": "de1ab12857ae4fc5e6af1da9c25a6f79965c1856784924f5b4f51de77d847dd9",
+    "<repo-root>/ai/data/curated/sft_chatml/test.jsonl": "1352581ca358571684e6e4bedd00eca46b0206422ea17394f5b44e930f178b14"
   },
   "historical_cross_split_unique_payloads": {
     "train_val": 0,

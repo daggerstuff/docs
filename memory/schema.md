@@ -7,8 +7,8 @@ Canonical memory block schema for the Pixelated Empathy therapeutic AI system.
 | File                    | Language    | Purpose                      |
 | ----------------------- | ----------- | ---------------------------- |
 | `src/types/memory.ts`   | TypeScript  | Primary interface definition |
-| `ai/memory/schema.py`   | Python      | Pydantic dataclass mirror    |
-| `ai/memory/schema.json` | JSON Schema | Validation schema            |
+| `ai/research/schema.py`   | Python      | Pydantic dataclass mirror    |
+| `ai/research/schema.json` | JSON Schema | Validation schema            |
 
 ## Core Types
 
@@ -65,10 +65,10 @@ VAD dimensions: `valence` (-1.0 to 1.0), `arousal` (0.0 to 1.0)
 
 ```bash
 # Validate a memory block
-node -e "const s = require('./ai/memory/schema.json'); console.log('JSON Schema valid')"
+node -e "const s = require('./ai/research/schema.json'); console.log('JSON Schema valid')"
 
 # Python Pydantic validation
-uv run python -c "from ai.memory.schema import MemoryBlock; print('Python schema valid')"
+uv run python -c "from ai.research.schema import MemoryBlock; print('Python schema valid')"
 ```
 
 ## Parity Check
