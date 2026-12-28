@@ -160,6 +160,39 @@ generation timeout the listener quarantines the worker until restart; it does
 not interrupt an in-progress model call. The route separately refuses expired
 result updates; that predicate does not cancel a PostgreSQL operation.
 
+## Coach pilot serving tunnel — named tunnel `coach-pilot`
+
+The deployed production Worker serves the coach route (gated on
+`COACH_CANARY=1`) by calling `COACH_UPSTREAM_URL`
+(`https://coach-pilot.pixelatedempathy.com`, named Cloudflare tunnel
+`4c897208-8e47-49e3-be83-5021a9878cce`) which terminates at the pinned v32b
+listener on a Thunder Compute L40 running the frozen bundle
+`interactive-thunder-cuda-v2` (release
+`63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`).
+
+To bring the upstream up: provision the L40 per
+`scripts/testing/run-coach-canary-upstream-thunder.sh` (bundle upload, uv
+runtime, base-shard fetch, `start_coach.sh`, `/ready` 204), then run the
+named tunnel instead of a quick tunnel:
+
+```sh
+cloudflared tunnel --url http://127.0.0.1:18732 --no-autoupdate \
+  run coach-pilot > cloudflared-pilot.log 2>&1 &
+```
+
+Verify before admitting trainees (expect 204, same URL the Worker calls):
+
+```sh
+curl -sS -m 15 -o /dev/null -w '%{http_code}\n' \
+  -H "Authorization: Bearer $COACH_LOCAL_KEY" \
+  https://coach-pilot.pixelatedempathy.com/ready
+```
+
+To take it down: stop cloudflared, run `stop_coach.sh`, delete the Thunder
+instance (`python3 "$STATE_DIR/delete.py"`, verify `tnr status --json` is
+`[]`). With no connector the hostname answers 530, and the coach route
+returns 503 to the trainee while saved messages stay readable.
+
 ## Neon retention and point-in-time restore
 
 The isolated canary project (`royal-scene-14709763`) is on the Neon free plan:
