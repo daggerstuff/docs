@@ -8,7 +8,7 @@
     "window_end_utc": "2027-01-25",
     "basis": "all three human gates closed 2026-12-29 (retention-approval-2026-12-29, operations-owners-2026-12-29, confirmation-self-attestation-2026-12-29, authorization-decision-2026-12-29); founder-approved allowlisted pilot cohort only \u2014 not expansion or public traffic \u2014 re-recorded 2026-12-29 for the v33 free-form release",
     "scope": "one faculty-led training program, 5-10 trainees, 3-5 practice scenarios, training transcripts only; no patient records",
-    "serving_release": "2fe5f7fe20301636f46ed20b86f022c6be195062ad122f26e1dc842123dfe7a6",
+    "serving_release": "56bd3dd8537d9056bb26d2141e28cfbe64fe0598a51a06332e73ab45cf1f5a84",
     "serving_candidate": "interactive-v34-feedback"
   },
   "bounded_admission_fixture": {
@@ -194,7 +194,7 @@
       "runbook": "RUNBOOK.md#pinned-loopback-capacity",
       "verified_candidate": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
       "verified_receipt": "interactive_readiness.thunder_l40_batched",
-      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 2fe5f7fe20301636f46ed20b86f022c6be195062ad122f26e1dc842123dfe7a6 and no v33 deployed evidence exists."
+      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 56bd3dd8537d9056bb26d2141e28cfbe64fe0598a51a06332e73ab45cf1f5a84 and no v33 deployed evidence exists."
     },
     "rc3": {
       "release": "10f4bf1efce45e77ac61b283b3fe5cff1223f5e900e89ec13acec4b0c6c2e2db",
@@ -271,7 +271,7 @@
       "limitations": "Isolated canary, not the exact v32b release and no coach inference route. Neon PITR restored the canary row within the free-plan 6-hour window, but there are no scheduled snapshots/backups and deleted rows remain in PITR history. This historical canary was superseded for deployed rollback/timed disable, deployed PostgreSQL server-log capture and deployed browser Replay by evidence/privacy-deployed-coach-2026-12-27.json (coach-serving canary with real pinned v32b, rollback 3012 ms, roll-forward 2821 ms, Neon app-role sqlstate capture with no transcript leakage, Replay verified intentionally disabled with no Replay integration). Institutional retention/privacy approval and institutional review remain unverified.",
       "neon_retention_evidence": "evidence/neon-retention-2026-12-27.json",
       "superseded_by": "evidence/privacy-deployed-coach-2026-12-27.json",
-      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 2fe5f7fe20301636f46ed20b86f022c6be195062ad122f26e1dc842123dfe7a6 and no v33 deployed evidence exists."
+      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 56bd3dd8537d9056bb26d2141e28cfbe64fe0598a51a06332e73ab45cf1f5a84 and no v33 deployed evidence exists."
     },
     "open_gates": [
       "fresh independent confirmation",
@@ -343,7 +343,7 @@
       "checks": "Isolated canary Worker rollback to 6431e582 failed closed with 500 and preserved the saved message; rollback back to 2f72a6c4 restored 200 and the message. On the real pinned v32b listener over SSH tunnel, stopping the listener made the coach route return 503 in 435 ms while saved messages stayed readable; restart restored 200 in 28621 ms, with 3 messages and 2 completed results intact.",
       "limitations": "Worker rollback was on the earlier canary Worker without a coach route; coach timed-disable ran on an isolated local Astro dev stack with a loopback tunnel, not the deployed Worker. The later deployed coach-serving canary (evidence/privacy-deployed-coach-2026-12-27.json, version 85475e11-cd53-4305-bbb8-e6cc50d1ca6b) executed deployed rollback in 3012 ms, roll-forward in 2821 ms, Neon app-role PostgreSQL error-log capture with no transcript leakage, and deployed browser Replay verification (intentionally disabled). Proposed five-minute stop target was met but not formally ratified. Institutional retention/privacy review remains missing.",
       "superseded_by": "evidence/privacy-deployed-coach-2026-12-27.json",
-      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 2fe5f7fe20301636f46ed20b86f022c6be195062ad122f26e1dc842123dfe7a6 and no v33 deployed evidence exists."
+      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 56bd3dd8537d9056bb26d2141e28cfbe64fe0598a51a06332e73ab45cf1f5a84 and no v33 deployed evidence exists."
     },
     "deployed_coach_canary": {
       "date": "2026-12-27",
@@ -374,12 +374,12 @@
         "sentry_project_deleted": true,
         "local_secrets_removed": true
       },
-      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 2fe5f7fe20301636f46ed20b86f022c6be195062ad122f26e1dc842123dfe7a6 and no v33 deployed evidence exists."
+      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 56bd3dd8537d9056bb26d2141e28cfbe64fe0598a51a06332e73ab45cf1f5a84 and no v33 deployed evidence exists."
     },
     "authorization_request": {
       "date": "2026-12-29",
       "state": "founder_decision_recorded",
-      "release": "2fe5f7fe20301636f46ed20b86f022c6be195062ad122f26e1dc842123dfe7a6",
+      "release": "56bd3dd8537d9056bb26d2141e28cfbe64fe0598a51a06332e73ab45cf1f5a84",
       "candidate": "interactive-v34-feedback",
       "stage_proposed": "allowlisted_pilot_cohort",
       "request_doc": "AUTHORIZATION.md",
@@ -388,7 +388,7 @@
       "validator_tests": "scripts/testing/test_coach_authorization.py",
       "validator_test_count": 19,
       "decision_recorded": true,
-      "decision_reference": "authorization-decision-2026-12-29: approve, allowlisted_pilot_cohort, exposure window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailor Maines (primary) and Paige Taylor (backup), re-recorded on the v33 release 2fe5f7fe20301636f46ed20b86f022c6be195062ad122f26e1dc842123dfe7a6"
+      "decision_reference": "authorization-decision-2026-12-29: approve, allowlisted_pilot_cohort, exposure window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailor Maines (primary) and Paige Taylor (backup), re-recorded on the v33 release 56bd3dd8537d9056bb26d2141e28cfbe64fe0598a51a06332e73ab45cf1f5a84"
     },
     "gate_requests": {
       "date": "2026-12-29",
@@ -488,7 +488,7 @@
       "owner": "privacy lead",
       "test": "review lineage, licenses, consent, retention and restore after deletion",
       "closed_date": "2026-12-29",
-      "aggregate_reference": "retention decision retention-approval-2026-12-29 (approve, accept_6h_pitr_no_scheduled_backups, self-attested by project owner) and operations assignment operations-owners-2026-12-29; validated against the v33 release 2fe5f7fe20301636f46ed20b86f022c6be195062ad122f26e1dc842123dfe7a6; signed records held privately outside Git",
+      "aggregate_reference": "retention decision retention-approval-2026-12-29 (approve, accept_6h_pitr_no_scheduled_backups, self-attested by project owner) and operations assignment operations-owners-2026-12-29; validated against the v33 release 56bd3dd8537d9056bb26d2141e28cfbe64fe0598a51a06332e73ab45cf1f5a84; signed records held privately outside Git",
       "local_evidence": "docs/production-ready/evidence/privacy-local-2026-12-26.json",
       "local_state": "local_checks_passed_superseded_by_deployed_coach_canary",
       "deployed_evidence": "docs/production-ready/evidence/privacy-deployed-coach-2026-12-27.json",
@@ -555,7 +555,7 @@
     "authorization": {
       "state": "pass",
       "closed_date": "2026-12-29",
-      "aggregate_reference": "founder decision authorization-decision-2026-12-29 (approve, allowlisted_pilot_cohort, window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailor Maines and Paige Taylor) on the v33 release 2fe5f7fe20301636f46ed20b86f022c6be195062ad122f26e1dc842123dfe7a6; signed record held privately outside Git",
+      "aggregate_reference": "founder decision authorization-decision-2026-12-29 (approve, allowlisted_pilot_cohort, window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailor Maines and Paige Taylor) on the v33 release 56bd3dd8537d9056bb26d2141e28cfbe64fe0598a51a06332e73ab45cf1f5a84; signed record held privately outside Git",
       "owner": "founder",
       "test": "obtain and validate written founder stage-specific decision record naming release, audience, stage, exposure window and disable authority",
       "request_doc": "AUTHORIZATION.md",
@@ -563,7 +563,7 @@
       "decision_recorded": true,
       "template": "docs/production-ready/authorization-decision.template.json",
       "validator_tests": 19,
-      "decision_reference": "authorization-decision-2026-12-29: approve, allowlisted_pilot_cohort, exposure window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailor Maines (primary) and Paige Taylor (backup), re-recorded on the v33 release 2fe5f7fe20301636f46ed20b86f022c6be195062ad122f26e1dc842123dfe7a6"
+      "decision_reference": "authorization-decision-2026-12-29: approve, allowlisted_pilot_cohort, exposure window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailor Maines (primary) and Paige Taylor (backup), re-recorded on the v33 release 56bd3dd8537d9056bb26d2141e28cfbe64fe0598a51a06332e73ab45cf1f5a84"
     }
   }
 }
