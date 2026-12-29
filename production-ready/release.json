@@ -549,9 +549,10 @@
       "test": "obtain and validate written founder stage-specific decision record naming release, audience, stage, exposure window and disable authority",
       "request_doc": "AUTHORIZATION.md",
       "validator": "scripts/testing/coach-authorization.py",
-      "decision_recorded": false,
+      "decision_recorded": true,
       "template": "docs/production-ready/authorization-decision.template.json",
-      "validator_tests": 19
+      "validator_tests": 19,
+      "decision_reference": "authorization-decision-2026-12-29: approve, allowlisted_pilot_cohort, exposure window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailor Maines (primary) and Paige Taylor (backup), re-recorded on the v33 release 7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd"
     }
   }
 }
