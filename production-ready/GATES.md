@@ -12,7 +12,7 @@ updated separately only after the human evidence exists.
 |---|---|---|---|---|
 | Institutional retention/privacy approval | Privacy/security reviewer | `retention-approval.template.json` | `scripts/testing/coach-retention-approval.py` | 18 |
 | Alert recipient and incident owner | Founder or operations | `operations-owners.template.json` | `scripts/testing/coach-operations-owners.py` | 13 |
-| Confirmation gate (self-attested) | Founder self-attestation | `confirmation-self-attestation.template.json` | ledger update with aggregate reference | — |
+| Confirmation gate (self-attested) | Founder self-attestation | `confirmation-self-attestation.template.json` | `scripts/testing/coach-confirmation-self-attestation.py` | 13 |
 | Stage-specific authorization | Founder | `authorization-decision.template.json` | `scripts/testing/coach-authorization.py` | 19 |
 
 Every template is pre-pinned to release
@@ -69,7 +69,10 @@ state explicitly that no independent confirmation was performed.
 The protocol machinery (`confirmation-protocol.template.json`,
 `scripts/testing/coach-confirmation-protocol.py`, the packet builder) remains
 available and unchanged for any future release that returns to independent
-confirmation; nothing in this change alters the validator or templates.
+confirmation. The self-attestation record validates with
+`scripts/testing/coach-confirmation-self-attestation.py`, and
+`scripts/testing/coach-open-gates.py --attestation` closes the gate on a
+valid self-attestation (the independent-protocol record is still accepted).
 
 ```bash
 # ledger update is manual, as designed: set gates.confirmation.state to pass
