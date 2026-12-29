@@ -7,7 +7,7 @@
     "window_start_utc": "2026-12-28",
     "window_end_utc": "2027-01-25",
     "basis": "all three human gates closed 2026-12-29 (retention-approval-2026-12-29, operations-owners-2026-12-29, confirmation-self-attestation-2026-12-29, authorization-decision-2026-12-29); founder-approved allowlisted pilot cohort only \u2014 not expansion or public traffic \u2014 re-recorded 2026-12-29 for the v33 free-form release",
-    "scope": "one faculty-led training program, 5-10 trainees, 3-5 practice scenarios, training transcripts only",
+    "scope": "one faculty-led training program, 5-10 trainees, 3-5 practice scenarios, training transcripts only; no patient records",
     "serving_release": "7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd",
     "serving_candidate": "interactive-v33-freeform"
   },
