@@ -1,13 +1,13 @@
 {
-  "as_of": "2026-12-27",
+  "as_of": "2026-12-29",
   "external_interactive": "GO",
   "external_interactive_activation": {
-    "date": "2026-12-27",
+    "date": "2026-12-29",
     "stage": "allowlisted_pilot_cohort",
     "window_start_utc": "2026-12-28",
     "window_end_utc": "2027-01-25",
-    "basis": "all three human gates closed 2026-12-27 (retention-approval-2026-12-29, operations-owners-2026-12-29, confirmation-self-attestation-2026-12-29, authorization-decision-2026-12-29); founder-approved allowlisted pilot cohort only \u2014 not expansion or public traffic \u2014 re-recorded 2026-12-29 for the v33 free-form release",
-    "scope": "one faculty-led training program, 5-10 trainees, 3-5 fictional scenarios, synthetic transcripts only",
+    "basis": "all three human gates closed 2026-12-29 (retention-approval-2026-12-29, operations-owners-2026-12-29, confirmation-self-attestation-2026-12-29, authorization-decision-2026-12-29); founder-approved allowlisted pilot cohort only \u2014 not expansion or public traffic \u2014 re-recorded 2026-12-29 for the v33 free-form release",
+    "scope": "one faculty-led training program, 5-10 trainees, 3-5 practice scenarios, training transcripts only",
     "serving_release": "7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd",
     "serving_candidate": "interactive-v33-freeform"
   },
@@ -193,7 +193,8 @@
       "web_sql": "Final UPDATE checks clock_timestamp() against request deadline; no cancellation of in-flight SQL or generation.",
       "runbook": "RUNBOOK.md#pinned-loopback-capacity",
       "verified_candidate": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
-      "verified_receipt": "interactive_readiness.thunder_l40_batched"
+      "verified_receipt": "interactive_readiness.thunder_l40_batched",
+      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd and no v33 deployed evidence exists."
     },
     "rc3": {
       "release": "10f4bf1efce45e77ac61b283b3fe5cff1223f5e900e89ec13acec4b0c6c2e2db",
@@ -269,7 +270,8 @@
       "checks": "Deployed success message persisted and reloaded; invalid/failure matrix 400/401/404; faculty and unrelated denied 404; unauthenticated 401; Worker tail contained no transcript, token, email or password; Sentry canary project empty; coach route disabled (404) while saved message remained readable.",
       "limitations": "Isolated canary, not the exact v32b release and no coach inference route. Neon PITR restored the canary row within the free-plan 6-hour window, but there are no scheduled snapshots/backups and deleted rows remain in PITR history. This historical canary was superseded for deployed rollback/timed disable, deployed PostgreSQL server-log capture and deployed browser Replay by evidence/privacy-deployed-coach-2026-12-27.json (coach-serving canary with real pinned v32b, rollback 3012 ms, roll-forward 2821 ms, Neon app-role sqlstate capture with no transcript leakage, Replay verified intentionally disabled with no Replay integration). Institutional retention/privacy approval and institutional review remain unverified.",
       "neon_retention_evidence": "evidence/neon-retention-2026-12-27.json",
-      "superseded_by": "evidence/privacy-deployed-coach-2026-12-27.json"
+      "superseded_by": "evidence/privacy-deployed-coach-2026-12-27.json",
+      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd and no v33 deployed evidence exists."
     },
     "open_gates": [
       "fresh independent confirmation",
@@ -340,7 +342,8 @@
       "isolated": true,
       "checks": "Isolated canary Worker rollback to 6431e582 failed closed with 500 and preserved the saved message; rollback back to 2f72a6c4 restored 200 and the message. On the real pinned v32b listener over SSH tunnel, stopping the listener made the coach route return 503 in 435 ms while saved messages stayed readable; restart restored 200 in 28621 ms, with 3 messages and 2 completed results intact.",
       "limitations": "Worker rollback was on the earlier canary Worker without a coach route; coach timed-disable ran on an isolated local Astro dev stack with a loopback tunnel, not the deployed Worker. The later deployed coach-serving canary (evidence/privacy-deployed-coach-2026-12-27.json, version 85475e11-cd53-4305-bbb8-e6cc50d1ca6b) executed deployed rollback in 3012 ms, roll-forward in 2821 ms, Neon app-role PostgreSQL error-log capture with no transcript leakage, and deployed browser Replay verification (intentionally disabled). Proposed five-minute stop target was met but not formally ratified. Institutional retention/privacy review remains missing.",
-      "superseded_by": "evidence/privacy-deployed-coach-2026-12-27.json"
+      "superseded_by": "evidence/privacy-deployed-coach-2026-12-27.json",
+      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd and no v33 deployed evidence exists."
     },
     "deployed_coach_canary": {
       "date": "2026-12-27",
@@ -370,13 +373,14 @@
         "tunnel_deleted": true,
         "sentry_project_deleted": true,
         "local_secrets_removed": true
-      }
+      },
+      "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2); it does not verify the v33 release 7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd and no v33 deployed evidence exists."
     },
     "authorization_request": {
-      "date": "2026-12-27",
+      "date": "2026-12-29",
       "state": "founder_decision_recorded",
-      "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
-      "candidate": "interactive-thunder-cuda-v2",
+      "release": "7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd",
+      "candidate": "interactive-v33-freeform",
       "stage_proposed": "allowlisted_pilot_cohort",
       "request_doc": "AUTHORIZATION.md",
       "template": "authorization-decision.template.json",
@@ -384,25 +388,27 @@
       "validator_tests": "scripts/testing/test_coach_authorization.py",
       "validator_test_count": 19,
       "decision_recorded": true,
-      "decision_reference": "authorization-decision-2026-12-27: approve, allowlisted_pilot_cohort, exposure window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailor Maines (primary) and Paige Taylor (backup)"
+      "decision_reference": "authorization-decision-2026-12-29: approve, allowlisted_pilot_cohort, exposure window 2026-12-28 to 2027-01-25 UTC, disable authorities Tailor Maines (primary) and Paige Taylor (backup), re-recorded on the v33 release 7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd"
     },
     "gate_requests": {
-      "date": "2026-12-27",
+      "date": "2026-12-29",
       "state": "human_records_validated_gates_closed",
       "request_doc": "docs/production-ready/GATES.md",
       "aggregator": "scripts/testing/coach-open-gates.py",
-      "aggregator_tests": 4,
+      "aggregator_tests": 9,
       "templates": {
         "retention": "docs/production-ready/retention-approval.template.json",
         "operations_owners": "docs/production-ready/operations-owners.template.json",
         "confirmation_protocol": "docs/production-ready/confirmation-protocol.template.json",
-        "authorization": "docs/production-ready/authorization-decision.template.json"
+        "authorization": "docs/production-ready/authorization-decision.template.json",
+        "confirmation_self_attestation": "docs/production-ready/confirmation-self-attestation.template.json"
       },
       "validators": {
         "retention": "scripts/testing/coach-retention-approval.py",
         "operations_owners": "scripts/testing/coach-operations-owners.py",
         "confirmation_protocol": "scripts/testing/coach-confirmation-protocol.py",
-        "authorization": "scripts/testing/coach-authorization.py"
+        "authorization": "scripts/testing/coach-authorization.py",
+        "confirmation_self_attestation": "scripts/testing/coach-confirmation-self-attestation.py"
       },
       "records_validated": {
         "retention": true,
@@ -459,7 +465,8 @@
       "test": "verify signed pins, one adapter, synthetic inference and bad-hash refusal",
       "evidence": "docs/production-ready/evidence/attested-journey-2026-12-26.json",
       "verified_candidate": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
-      "note": "Manifest pins base revision, tokenizer/template, adapter SHA-256, code/listener digests and versions; remote load refused missing/mismatched manifests and the attested run exposed release 63ab84a9 on /ready before generating reflect/t0. This is a loopback candidate proof, not a deployed Worker identity."
+      "note": "Manifest pins base revision, tokenizer/template, adapter SHA-256, code/listener digests and versions; remote load refused missing/mismatched manifests and the attested run exposed release 63ab84a9 on /ready before generating reflect/t0. This is a loopback candidate proof, not a deployed Worker identity.",
+      "evidence_scope": "v32b-era loopback candidate proof (release 63ab84a9...); it does not verify the v33 release 7b62ede9... and no v33 deployed evidence exists."
     },
     "content": {
       "state": "unknown",
@@ -501,7 +508,11 @@
       "retention_validator_tests": 18,
       "operations_owners_template": "docs/production-ready/operations-owners.template.json",
       "operations_owners_validator": "scripts/testing/coach-operations-owners.py",
-      "operations_owners_validator_tests": 13
+      "operations_owners_validator_tests": 13,
+      "retention_approval_reference": "retention-approval-2026-12-29",
+      "retention_approval_date": "2026-12-29",
+      "operations_owners_reference": "operations-owners-2026-12-29",
+      "operations_owners_date": "2026-12-29"
     },
     "resilience": {
       "state": "unknown",
@@ -534,7 +545,7 @@
       "aggregate_reference": "founder self-attestation confirmation-self-attestation-2026-12-29 on the v33 release",
       "protocol_template": "docs/production-ready/confirmation-protocol.template.json",
       "protocol_validator": "scripts/testing/coach-confirmation-protocol.py",
-      "protocol_validator_tests": 12,
+      "protocol_validator_tests": 14,
       "protocol_signed": false,
       "packet_builder": "ai/inference/api/coach_confirmation_packet.py",
       "protocol_draft": "docs/production-ready/confirmation-protocol.draft.md",

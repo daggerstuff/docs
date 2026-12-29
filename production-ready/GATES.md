@@ -1,6 +1,6 @@
 # Human gate records — requests, templates and validators
 
-**Status: all three human gates closed December 27, 2026; `external_interactive` is GO for the allowlisted pilot cohort stage only (window 2026-12-28 to 2027-01-25 UTC per the founder's recorded decision); not expansion, not public traffic.**
+**Status: all three human gates closed December 29, 2026; `external_interactive` is GO for the allowlisted pilot cohort stage only (window 2026-12-28 to 2027-01-25 UTC per the founder's recorded decision); not expansion, not public traffic.**
 The technical evidence is recorded in [release.json](release.json) and
 [STATUS.md](STATUS.md). Each gate closes on a named person's written decision
 recorded against the blank template in this directory and the validator in
@@ -24,7 +24,7 @@ release ledger.
 
 ## 1. Institutional retention and privacy approval
 
-Closed December 27, 2026 by record `retention-approval-2026-12-27` (founder
+Closed December 29, 2026 by record `retention-approval-2026-12-29` (founder
 self-attestation as project owner: approve, accept_6h_pitr posture). For any
 future release, fill `retention-approval.template.json` from the reviewer's
 written decision. The record must name the reviewer and institution, choose
@@ -43,7 +43,7 @@ python scripts/testing/coach-retention-approval.py \
 
 ## 2. Alert recipient and incident owner
 
-Closed December 27, 2026 by record `operations-owners-2026-12-27` (named alert
+Closed December 29, 2026 by record `operations-owners-2026-12-29` (named alert
 recipient, incident owner and backup with contact routes). For any future
 release, fill `operations-owners.template.json`. It must name three distinct people
 (`alert_recipient`, `incident_owner`, `backup`), each with name, role and a
@@ -82,7 +82,7 @@ valid self-attestation (the independent-protocol record is still accepted).
 
 ## 4. Stage-specific authorization
 
-Closed December 27, 2026 by record `authorization-decision-2026-12-27`
+Closed December 29, 2026 by record `authorization-decision-2026-12-29`
 (founder: approve, allowlisted_pilot_cohort, window 2026-12-28 to 2027-01-25
 UTC, disable authorities named). For any future release, see
 [AUTHORIZATION.md](AUTHORIZATION.md) for the request, preconditions and
@@ -105,7 +105,7 @@ python scripts/testing/coach-open-gates.py \
   --ledger docs/production-ready/release.json \
   --retention "$PRIVATE_RETENTION_APPROVAL_JSON" \
   --owners "$PRIVATE_OPERATIONS_OWNERS_JSON" \
-  --protocol "$PRIVATE_CONFIRMATION_PROTOCOL_JSON" \
+  --attestation "$PRIVATE_CONFIRMATION_SELF_ATTESTATION_JSON" \
   --authorization "$PRIVATE_DECISION_JSON"
 ```
 

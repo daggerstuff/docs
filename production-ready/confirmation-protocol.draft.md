@@ -5,8 +5,8 @@
 This draft pre-fills the methodology fields required by
 `scripts/testing/coach-confirmation-protocol.py` and
 `confirmation-protocol.template.json`, pinned to release
-`63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`
-and candidate `interactive-thunder-cuda-v2`. A pre-filled unsigned copy is
+`7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd`
+and candidate `interactive-v33-freeform`. A pre-filled unsigned copy is
 [confirmation-protocol.draft.json](confirmation-protocol.draft.json). The
 validator rejects it until the protocol ID, date and both signatures are
 filled from the signed written protocol. Replace the `written_protocol` value

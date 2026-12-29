@@ -27,7 +27,7 @@ CREATE VIEW coach_current AS
    FROM (SELECT id,content,created_at FROM training_session_messages
      WHERE session_id=s.id AND therapist_id=a.trainee ORDER BY created_at,id LIMIT 32) bounded
  ) m WHERE NOT a.revoked AND a.expires>clock_timestamp() AND s.session_type='training'
- AND s.context->>'synthetic'='true' AND jsonb_array_length(m.turns) BETWEEN 1 AND 31;
+ AND (s.context->>'practice'='true' OR s.context->>'synthetic'='true') AND jsonb_array_length(m.turns) BETWEEN 1 AND 31;
 DO $$ BEGIN
  IF to_regprocedure('public.wire_training_deletion_scope()') IS NOT NULL THEN
    PERFORM public.wire_training_deletion_scope();

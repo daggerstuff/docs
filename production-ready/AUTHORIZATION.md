@@ -1,9 +1,10 @@
-# Stage-specific authorization request — draft, unsigned
+# Stage-specific authorization — founder decision recorded
 
-**Status: pending founder decision.** No interactive stage is authorized.
-`external_interactive` remains **NO-GO**. This request does not close any other
-gate, activate a deployment, authorize outreach or enrollment, or authorize
-public traffic.
+**Status: approved by founder record `authorization-decision-2026-12-29` for
+`allowlisted_pilot_cohort` only, exposure window 2026-12-28 to 2027-01-25 UTC.**
+`external_interactive` is **GO for the allowlisted pilot cohort stage only**;
+not expansion, public traffic, outreach, enrollment, clinical use or any other
+release.
 
 ## Request
 
@@ -14,10 +15,10 @@ release and stage below.
 |---|---|
 | Release | `7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd` |
 | Candidate | `interactive-v33-freeform` |
-| Audience | One faculty-led training program, 5–10 trainees, 3–5 fictional scenarios over 2–4 weeks |
+| Audience | One faculty-led training program, 5–10 trainees, 3–5 practice scenarios over 2–4 weeks |
 | Requested stage | `allowlisted_pilot_cohort` |
-| Exposure window | Proposed 2–4 weeks from authorized activation; exact UTC start and end required in the decision record |
-| Disable authority | Named primary and backup platform operators supplied by the founder; procedure in [RUNBOOK.md](RUNBOOK.md) |
+| Exposure window | Approved 2026-12-28 to 2027-01-25 UTC |
+| Disable authority | Tailor Maines (primary) and Paige Taylor (backup); procedure in [RUNBOOK.md](RUNBOOK.md) |
 
 The requested stage is the final pilot stage in the approved order: reviewed
 recorded demo → isolated staff rehearsal → authorized faculty-only preview →
@@ -26,23 +27,29 @@ stage-specific approvals. A decision for `allowlisted_pilot_cohort` does not
 authorize `expansion`, public traffic, patient simulation, clinical use,
 booking, weight distribution, or any other release.
 
-## Preconditions still open
+## Gate state and remaining limits
 
 Authorization is one gate and does not substitute for the others. The release
-ledger currently records:
+ledger records all three human gates closed on 2026-12-29 (retention/privacy,
+operations owners, confirmation self-attestation, and this authorization), while
+other gates remain non-pass:
 
-- Fresh independent confirmation: unknown; requires a signed protocol, frozen
-  unseen scenario families, two independent blinded reviewers, and a distinct
-  adjudicator per [CONFIRMATION.md](CONFIRMATION.md).
-- Institutional privacy and retention approval, plus a named alert recipient
-  and incident owner: not obtained. See
-  [evidence/neon-retention-2026-12-27.json](evidence/neon-retention-2026-12-27.json)
+- Confirmation was closed by founder self-attestation
+  (`confirmation-self-attestation-2026-12-29`); no independent clinical
+  confirmation was performed. The independent protocol machinery remains
+  unsigned draft material in [CONFIRMATION.md](CONFIRMATION.md).
+- Retention/privacy and operations owners were closed by founder self-attested
+  records (`retention-approval-2026-12-29`, `operations-owners-2026-12-29`).
+  See [evidence/neon-retention-2026-12-27.json](evidence/neon-retention-2026-12-27.json)
   and [evidence/privacy-deployed-coach-2026-12-27.json](evidence/privacy-deployed-coach-2026-12-27.json).
-- Candidate safety/quality, reviewed content, isolation and persistence gates:
-  see `gates` in [release.json](release.json). Unknown is not pass.
-- No live preview, cohort enrollment, outreach, production promotion, or public
-  traffic is authorized by this request. A staging push deploys production; use
-  an isolated preview instead.
+  Those deployed evidence files are v32b-era (release `63ab84a9...`); no v33
+  deployed evidence exists.
+- `historical_v12` remains `fail` (11/12 dev, 11/12 sealed); candidate safety
+  and quality, reviewed content, isolation, persistence and resilience gates
+  remain `unknown` in [release.json](release.json). Unknown is not pass.
+- This authorization does not authorize expansion, public traffic, patient
+  simulation, clinical use, booking, weight distribution, outreach or enrollment.
+  A staging push deploys production; use an isolated preview instead.
 
 ## Decision record
 
