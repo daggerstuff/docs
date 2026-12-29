@@ -166,9 +166,9 @@ The deployed production Worker serves the coach route (gated on
 `COACH_CANARY=1`) by calling `COACH_UPSTREAM_URL`
 (`https://coach-pilot.pixelatedempathy.com`, named Cloudflare tunnel
 `4c897208-8e47-49e3-be83-5021a9878cce`) which terminates at the pinned v32b
-listener on a Thunder Compute L40 running the frozen bundle
-`interactive-thunder-cuda-v2` (release
-`63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`).
+listener on a Thunder Compute L40 running the frozen v33 free-form bundle
+`interactive-v33-freeform` (release
+`7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd`).
 
 To bring the upstream up: provision the L40 per
 `scripts/testing/run-coach-canary-upstream-thunder.sh` (bundle upload, uv

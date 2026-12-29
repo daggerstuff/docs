@@ -12,8 +12,8 @@ release and stage below.
 
 | Field | Pre-filled request |
 |---|---|
-| Release | `63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3` |
-| Candidate | `interactive-thunder-cuda-v2` |
+| Release | `7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd` |
+| Candidate | `interactive-v33-freeform` |
 | Audience | One faculty-led training program, 5–10 trainees, 3–5 fictional scenarios over 2–4 weeks |
 | Requested stage | `allowlisted_pilot_cohort` |
 | Exposure window | Proposed 2–4 weeks from authorized activation; exact UTC start and end required in the decision record |

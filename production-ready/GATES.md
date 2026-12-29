@@ -16,8 +16,8 @@ updated separately only after the human evidence exists.
 | Stage-specific authorization | Founder | `authorization-decision.template.json` | `scripts/testing/coach-authorization.py` | 19 |
 
 Every template is pre-pinned to release
-`63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3` and
-candidate `interactive-thunder-cuda-v2`. Copy a template to a private location
+`7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd` and
+candidate `interactive-v33-freeform`. Copy a template to a private location
 outside Git before filling it. Do not commit signed decisions, personal contact
 details, or signatures; record only the aggregate reference and date in the
 release ledger.
