@@ -1,11 +1,14 @@
 -- ============================================================================
--- Production-ready rehearsal schema: migrations 026-032.
+-- Production-ready rehearsal schema: migrations 026-034.
 --
 -- Mirrors db/migrations/026_coach_pilot_schema.sql through
--- db/migrations/032_training_journey_events.sql with IF NOT EXISTS guards so
+-- db/migrations/034_training_journey_events.sql with IF NOT EXISTS guards so
 -- the file can be re-applied to a database that already ran the migrations.
+-- Includes staging's 027_practice_context_flag (sessions.context.synthetic ->
+-- practice and coach_current gating on practice or legacy synthetic) and
+-- 028_coach_feedback_sentence (coach_result.feedback).
 --
--- Migrations 027-032 depend on base tables and columns from earlier
+-- Migrations 027-034 depend on base tables and columns from earlier
 -- migrations (workspaces, users.workspace_id, audit_logs, sessions,
 -- training_session_messages). Some rehearsal harnesses apply this file after
 -- a minimal 017 schema that has only users(id), sessions(id, therapist_id,
@@ -62,50 +65,12 @@ CREATE TABLE IF NOT EXISTS coach_result (
   PRIMARY KEY(session_id,tenant,epoch,revision,release)
 );
 
--- ---------------------------------------------------------------------------
--- Migration 030: training message authors and scripted client turn metadata
--- Applied before coach_current so the view serves trainee turns only.
--- ---------------------------------------------------------------------------
-ALTER TABLE training_session_messages
-  ADD COLUMN IF NOT EXISTS author_role VARCHAR NOT NULL DEFAULT 'trainee'
-    CONSTRAINT training_session_messages_author_role_check
-    CHECK (author_role IN ('trainee', 'client')),
-  ADD COLUMN IF NOT EXISTS scenario_turn_index INTEGER,
-  ADD COLUMN IF NOT EXISTS reply_rule_id TEXT;
-
-UPDATE training_session_messages
-   SET author_role = 'trainee'
- WHERE author_role IS NULL;
-
-ALTER TABLE training_session_messages
-  ALTER COLUMN author_role SET DEFAULT 'trainee';
-ALTER TABLE training_session_messages
-  ALTER COLUMN author_role SET NOT NULL;
-
+-- coach_current (migration 026): gates on the legacy synthetic flag.
 DO $$ BEGIN
-  IF NOT EXISTS (
-    SELECT 1
-      FROM pg_constraint
-     WHERE conrelid = 'training_session_messages'::regclass
-       AND conname = 'training_session_messages_author_role_check'
-  ) THEN
-    ALTER TABLE training_session_messages
-      ADD CONSTRAINT training_session_messages_author_role_check
-      CHECK (author_role IN ('trainee', 'client'));
-  END IF;
-END $$;
-
-CREATE INDEX IF NOT EXISTS idx_training_session_messages_session_author_created
-  ON training_session_messages (session_id, author_role, created_at, id);
-
-CREATE INDEX IF NOT EXISTS idx_training_session_messages_session_turn
-  ON training_session_messages (session_id, scenario_turn_index)
-  WHERE scenario_turn_index IS NOT NULL;
-
--- coach_current (migration 030): only trainee turns are served to the coach
--- route; client rows stay out of the bounded turn snapshot and revision hash.
-DO $$ BEGIN
-  IF to_regclass('coach_assignment') IS NOT NULL THEN
+  IF to_regclass('coach_assignment') IS NOT NULL
+     AND to_regclass('sessions') IS NOT NULL
+     AND to_regclass('training_session_messages') IS NOT NULL
+  THEN
     EXECUTE $view$
       CREATE OR REPLACE VIEW coach_current AS
        SELECT a.*, m.turns,
@@ -115,7 +80,7 @@ DO $$ BEGIN
          CROSS JOIN LATERAL (
            SELECT jsonb_agg(jsonb_build_object('id',id,'text',content) ORDER BY created_at,id) turns
              FROM (SELECT id,content,created_at FROM training_session_messages
-               WHERE session_id=s.id AND therapist_id=a.trainee AND author_role='trainee'
+               WHERE session_id=s.id AND therapist_id=a.trainee
                ORDER BY created_at,id LIMIT 32) bounded
          ) m
         WHERE NOT a.revoked AND a.expires>clock_timestamp() AND s.session_type='training'
@@ -126,41 +91,72 @@ DO $$ BEGIN
 END $$;
 
 -- ---------------------------------------------------------------------------
--- Migration 031: persisted system and faculty feedback
+-- Migration 027: practice context flag (staging)
+-- Renames sessions.context.synthetic to practice on existing rows and
+-- rewrites coach_current to accept either flag (legacy synthetic rows keep
+-- working during the transition).
 -- ---------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS training_session_feedback (
-  id UUID PRIMARY KEY,
-  session_id UUID NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
-  author_role TEXT NOT NULL
-    CONSTRAINT training_session_feedback_author_role_check
-    CHECK (author_role IN ('system', 'faculty')),
-  author_user_id UUID,
-  transcript_revision_hash CHAR(64) NOT NULL,
-  rubric_version TEXT NOT NULL,
-  dimensions JSONB NOT NULL,
-  cited_turn_ids UUID[] NOT NULL,
-  comments TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE UNIQUE INDEX IF NOT EXISTS idx_training_session_feedback_system_revision
-  ON training_session_feedback (session_id, transcript_revision_hash)
-  WHERE author_role = 'system';
-
-CREATE INDEX IF NOT EXISTS idx_training_session_feedback_session_created
-  ON training_session_feedback (session_id, created_at DESC);
-
-CREATE INDEX IF NOT EXISTS idx_training_session_feedback_author
-  ON training_session_feedback (author_user_id);
-
-DO $$ BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pixelated_ehr_app') THEN
-    GRANT SELECT, INSERT ON training_session_feedback TO pixelated_ehr_app;
+DO $guard$
+BEGIN
+  IF to_regclass('sessions') IS NULL THEN
+    RETURN;
   END IF;
-END $$;
+
+  UPDATE sessions
+     SET context = (context - 'synthetic')
+                   || jsonb_build_object('practice', context -> 'synthetic')
+   WHERE context ? 'synthetic';
+
+  IF to_regclass('coach_assignment') IS NOT NULL
+     AND to_regclass('training_session_messages') IS NOT NULL
+  THEN
+    EXECUTE $view$
+      CREATE OR REPLACE VIEW coach_current AS
+       SELECT a.*, m.turns,
+              sha256(convert_to(m.turns::text,'UTF8'))::text AS revision
+         FROM coach_assignment a
+         JOIN sessions s ON s.id=a.session_id AND s.therapist_id=a.trainee
+         CROSS JOIN LATERAL (
+           SELECT jsonb_agg(jsonb_build_object('id',id,'text',content) ORDER BY created_at,id) turns
+             FROM (SELECT id,content,created_at FROM training_session_messages
+               WHERE session_id=s.id AND therapist_id=a.trainee
+               ORDER BY created_at,id LIMIT 32) bounded
+         ) m
+        WHERE NOT a.revoked AND a.expires>clock_timestamp() AND s.session_type='training'
+          AND (s.context->>'practice'='true' OR s.context->>'synthetic'='true')
+          AND jsonb_array_length(m.turns) BETWEEN 1 AND 31
+    $view$;
+  END IF;
+END
+$guard$;
 
 -- ---------------------------------------------------------------------------
--- Migration 027: workspace scoping, severity, and append-only audit_logs
+-- Migration 028: coach feedback sentence (staging)
+-- The v34 coach output is {turn, skill, feedback}: a short coaching sentence
+-- stored alongside the skill and cited turn.
+-- ---------------------------------------------------------------------------
+DO $guard$
+BEGIN
+  IF to_regclass('coach_result') IS NULL THEN
+    RETURN;
+  END IF;
+
+  ALTER TABLE coach_result ADD COLUMN IF NOT EXISTS feedback text;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'coach_result_feedback_length'
+      AND conrelid = 'coach_result'::regclass
+  ) THEN
+    ALTER TABLE coach_result
+      ADD CONSTRAINT coach_result_feedback_length
+      CHECK (feedback IS NULL OR length(feedback) BETWEEN 1 AND 400);
+  END IF;
+END
+$guard$;
+
+-- ---------------------------------------------------------------------------
+-- Migration 029: workspace scoping, severity, and append-only audit_logs
 -- Guarded by the 010/011 base tables it alters and backfills from.
 -- ---------------------------------------------------------------------------
 DO $guard$
@@ -229,7 +225,7 @@ END
 $guard$;
 
 -- ---------------------------------------------------------------------------
--- Migration 028: patient-rights data export requests
+-- Migration 030: patient-rights data export requests
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS data_exports (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -274,7 +270,7 @@ DO $$ BEGIN
 END $$;
 
 -- ---------------------------------------------------------------------------
--- Migration 029: training journey session scoping and attempt chains
+-- Migration 031: training journey session scoping and attempt chains
 -- Guarded so the minimal coach rehearsal schema keeps its 4-column sessions
 -- table (positional inserts in the route SQL test depend on that shape).
 -- ---------------------------------------------------------------------------
@@ -389,28 +385,42 @@ BEGIN
     WHERE parent_session_id IS NOT NULL;
 
   UPDATE sessions
-     SET context = jsonb_set(context, '{synthetic}', 'true'::jsonb, false)
+     SET context = jsonb_set(
+         context,
+         ARRAY[flag.key],
+         to_jsonb(lower(btrim(context->>flag.key)) = 'true'),
+         false
+       )
+    FROM (VALUES ('practice'), ('synthetic')) AS flag(key)
    WHERE context IS NOT NULL
      AND jsonb_typeof(context) = 'object'
-     AND context ? 'synthetic'
-     AND jsonb_typeof(context->'synthetic') <> 'boolean'
-     AND lower(btrim(context->>'synthetic')) = 'true';
+     AND context ? flag.key
+     AND jsonb_typeof(context->flag.key) = 'string'
+     AND lower(btrim(context->>flag.key)) IN ('true', 'false');
 
   CREATE OR REPLACE FUNCTION normalize_sessions_synthetic()
   RETURNS TRIGGER
   LANGUAGE plpgsql
   AS $fn$
+  DECLARE
+    flag_key TEXT;
   BEGIN
     IF NEW.context IS NOT NULL
        AND jsonb_typeof(NEW.context) = 'object'
-       AND NEW.context ? 'synthetic'
-       AND jsonb_typeof(NEW.context->'synthetic') = 'string'
     THEN
-      IF lower(btrim(NEW.context->>'synthetic')) = 'true' THEN
-        NEW.context := jsonb_set(NEW.context, '{synthetic}', 'true'::jsonb, false);
-      ELSIF lower(btrim(NEW.context->>'synthetic')) = 'false' THEN
-        NEW.context := jsonb_set(NEW.context, '{synthetic}', 'false'::jsonb, false);
-      END IF;
+      FOREACH flag_key IN ARRAY ARRAY['practice', 'synthetic'] LOOP
+        IF NEW.context ? flag_key
+           AND jsonb_typeof(NEW.context->flag_key) = 'string'
+           AND lower(btrim(NEW.context->>flag_key)) IN ('true', 'false')
+        THEN
+          NEW.context := jsonb_set(
+              NEW.context,
+              ARRAY[flag_key],
+              to_jsonb(lower(btrim(NEW.context->>flag_key)) = 'true'),
+              false
+          );
+        END IF;
+      END LOOP;
     END IF;
     RETURN NEW;
   END;
@@ -555,8 +565,105 @@ END
 $guard$;
 
 -- ---------------------------------------------------------------------------
--- Migration 032: persisted journey events and synthetic cohort metrics
--- Guarded by sessions.workspace_id, which migration 029 adds.
+-- Migration 032: training message authors and scripted client turn metadata
+-- Replaces coach_current so the view serves trainee turns only.
+-- ---------------------------------------------------------------------------
+ALTER TABLE training_session_messages
+  ADD COLUMN IF NOT EXISTS author_role VARCHAR NOT NULL DEFAULT 'trainee'
+    CONSTRAINT training_session_messages_author_role_check
+    CHECK (author_role IN ('trainee', 'client')),
+  ADD COLUMN IF NOT EXISTS scenario_turn_index INTEGER,
+  ADD COLUMN IF NOT EXISTS reply_rule_id TEXT;
+
+UPDATE training_session_messages
+   SET author_role = 'trainee'
+ WHERE author_role IS NULL;
+
+ALTER TABLE training_session_messages
+  ALTER COLUMN author_role SET DEFAULT 'trainee';
+ALTER TABLE training_session_messages
+  ALTER COLUMN author_role SET NOT NULL;
+
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+      FROM pg_constraint
+     WHERE conrelid = 'training_session_messages'::regclass
+       AND conname = 'training_session_messages_author_role_check'
+  ) THEN
+    ALTER TABLE training_session_messages
+      ADD CONSTRAINT training_session_messages_author_role_check
+      CHECK (author_role IN ('trainee', 'client'));
+  END IF;
+END $$;
+
+CREATE INDEX IF NOT EXISTS idx_training_session_messages_session_author_created
+  ON training_session_messages (session_id, author_role, created_at, id);
+
+CREATE INDEX IF NOT EXISTS idx_training_session_messages_session_turn
+  ON training_session_messages (session_id, scenario_turn_index)
+  WHERE scenario_turn_index IS NOT NULL;
+
+-- coach_current (migration 032): only trainee turns are served to the coach
+-- route; client rows stay out of the bounded turn snapshot and revision hash.
+DO $$ BEGIN
+  IF to_regclass('coach_assignment') IS NOT NULL THEN
+    EXECUTE $view$
+      CREATE OR REPLACE VIEW coach_current AS
+       SELECT a.*, m.turns,
+              sha256(convert_to(m.turns::text,'UTF8'))::text AS revision
+         FROM coach_assignment a
+         JOIN sessions s ON s.id=a.session_id AND s.therapist_id=a.trainee
+         CROSS JOIN LATERAL (
+           SELECT jsonb_agg(jsonb_build_object('id',id,'text',content) ORDER BY created_at,id) turns
+             FROM (SELECT id,content,created_at FROM training_session_messages
+               WHERE session_id=s.id AND therapist_id=a.trainee AND author_role='trainee'
+               ORDER BY created_at,id LIMIT 32) bounded
+         ) m
+        WHERE NOT a.revoked AND a.expires>clock_timestamp() AND s.session_type='training'
+          AND (s.context->>'practice'='true' OR s.context->>'synthetic'='true')
+          AND jsonb_array_length(m.turns) BETWEEN 1 AND 31
+    $view$;
+  END IF;
+END $$;
+
+-- ---------------------------------------------------------------------------
+-- Migration 033: persisted system and faculty feedback
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS training_session_feedback (
+  id UUID PRIMARY KEY,
+  session_id UUID NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+  author_role TEXT NOT NULL
+    CONSTRAINT training_session_feedback_author_role_check
+    CHECK (author_role IN ('system', 'faculty')),
+  author_user_id UUID,
+  transcript_revision_hash CHAR(64) NOT NULL,
+  rubric_version TEXT NOT NULL,
+  dimensions JSONB NOT NULL,
+  cited_turn_ids UUID[] NOT NULL,
+  comments TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_training_session_feedback_system_revision
+  ON training_session_feedback (session_id, transcript_revision_hash)
+  WHERE author_role = 'system';
+
+CREATE INDEX IF NOT EXISTS idx_training_session_feedback_session_created
+  ON training_session_feedback (session_id, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_training_session_feedback_author
+  ON training_session_feedback (author_user_id);
+
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pixelated_ehr_app') THEN
+    GRANT SELECT, INSERT ON training_session_feedback TO pixelated_ehr_app;
+  END IF;
+END $$;
+
+-- ---------------------------------------------------------------------------
+-- Migration 034: persisted journey events and practice cohort metrics
+-- Guarded by sessions.workspace_id, which migration 031 adds.
 -- ---------------------------------------------------------------------------
 DO $guard$
 BEGIN
@@ -641,7 +748,8 @@ BEGIN
     FROM training_session_feedback
     WHERE session_id = s.id
   ) AS f
-  WHERE s.session_type = 'training' AND s.context @> '{"synthetic": true}'::jsonb;
+  WHERE s.session_type = 'training'
+    AND (s.context->>'practice' = 'true' OR s.context->>'synthetic' = 'true');
 
   CREATE OR REPLACE VIEW training_cohort_daily AS
   SELECT

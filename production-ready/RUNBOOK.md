@@ -40,7 +40,7 @@ Prerequisites confirmed by the December 26 rehearsal:
 
 Run `node scripts/testing/coach-auth0-acceptance.mjs http://127.0.0.1:PORT SESSION_UUID DISPOSABLE_DB`; complete the three sign-ins in the browser as prompted. The check exercises generation, reload, faculty read-only access, unrelated-user denial, and cookie-cleared denial. Record whether inference used a stub or the attested coach. Use a local `coach_browser_<digits>` database. The script submits a new synthetic message through the UI, checks its ID, text and trainee ownership via a separate PostgreSQL connection, and requires feedback to cite that exact ID before and after reload. Set `COACH_REHEARSAL_MESSAGE` to the exact approved synthetic trainee text for the pinned allowlist. The local fixture run uses a stub and does not prove model behavior.
 
-The December 26 run passed the three-role journey first with a stub coach (see `docs/production-ready/evidence/auth0-nonproduction-2026-12-26.json`) and then with the real pinned candidate on an isolated Thunder L40 host (see `docs/production-ready/evidence/attested-journey-2026-12-26.json`, release `63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`). The attested-coach loopback gate is closed; deployed identity was exercised on the December 27 coach-serving canary (see [STATUS.md](STATUS.md#deployed-coach-serving-canary--december-27-2026)) and authorization remains open.
+The December 26 run passed the three-role journey first with a stub coach (see `docs/production-ready/evidence/auth0-nonproduction-2026-12-26.json`) and then with the real pinned candidate on an isolated Thunder L40 host (see `docs/production-ready/evidence/attested-journey-2026-12-26.json`, release `63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`). The attested-coach loopback gate is closed; deployed identity was exercised on the December 27 coach-serving canary (see [STATUS.md](STATUS.md#deployed-coach-serving-canary--december-27-2026)) and the stage authorization gate was later closed by founder record `authorization-decision-2026-12-29` for the allowlisted pilot cohort only.
 
 ### Platform provenance handoff
 
@@ -109,8 +109,9 @@ version directory, address the written changes without altering the run receipt,
 regenerate `SHA256SUMS` for `REVIEW.md`, `inference.json`, and `walkthrough.webm`,
 and set all four files to mode `0400`. Use `--activate-revision` with the new
 packet directory, then use `--bundle "$NEW_PRIVATE_ZIP"`. The new recording
-starts unapproved and requires a decision against its own hashes. Interactive
-use remains NO-GO regardless of the recorded-demo decision.
+starts unapproved and requires a decision against its own hashes. The
+recorded-demo decision does not change the 2026-12-29 allowlisted pilot cohort
+authorization.
 
 Use the blank `faculty-v2-decision-template.json` alongside the ZIP if helpful. The ZIP itself contains the complete instructions. Do not use files marked `SUPERSEDED`.
 
@@ -133,8 +134,8 @@ python scripts/testing/faculty-demo.py "$base/faculty-v2" docs/production-ready/
   --verify-only --archive "$base/faculty-v2-private.zip"
 ```
 
-This checks the three ledger pins, the ZIP member bytes, and interactive NO-GO
-without writing to the ledger or packet. It does not verify faculty authorship
+This checks the three ledger pins, the ZIP member bytes, and the ledger's
+interactive authorization state without writing to the ledger or packet. It does not verify faculty authorship
 or record a decision. Decision intake uses the same archive checks.
 
 ## Pinned loopback capacity
@@ -165,10 +166,10 @@ result updates; that predicate does not cancel a PostgreSQL operation.
 The deployed production Worker serves the coach route (gated on
 `COACH_CANARY=1`) by calling `COACH_UPSTREAM_URL`
 (`https://coach-pilot.pixelatedempathy.com`, named Cloudflare tunnel
-`4c897208-8e47-49e3-be83-5021a9878cce`) which terminates at the pinned v32b
-listener on a Thunder Compute L40 running the frozen bundle
-`interactive-thunder-cuda-v2` (release
-`63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`).
+`4c897208-8e47-49e3-be83-5021a9878cce`) which terminates at the pinned v33
+listener on a Thunder Compute L40 running the frozen v33 free-form bundle
+`interactive-v33-freeform` (release
+`7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd`).
 
 To bring the upstream up: provision the L40 per
 `scripts/testing/run-coach-canary-upstream-thunder.sh` (bundle upload, uv
@@ -213,8 +214,9 @@ neonctl api /projects/royal-scene-14709763/branches/br-holy-sound-a5ej9nok/backu
 
 Create any restore probe as a temporary branch with an expiration, never by
 restoring `main`. Do not treat the free-plan 6-hour window as approved pilot
-retention. Institutional approval or a longer-retention plan with scheduled
-backups is still required; see
+retention. The retention posture was approved for the allowlisted pilot cohort by
+founder self-attestation `retention-approval-2026-12-29`
+(`accept_6h_pitr_no_scheduled_backups`); see
 [evidence/neon-retention-2026-12-27.json](evidence/neon-retention-2026-12-27.json).
 
 ## Deployed coach-serving canary
@@ -225,7 +227,8 @@ production coach route gated by `COACH_CANARY=1` on version
 `COACH_UPSTREAM_URL=https://coach-canary.pixelatedempathy.com` and
 `COACH_RELEASE=63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`.
 The upstream was a real pinned v32b listener on an isolated Thunder Compute
-L40 instance reached through a dedicated Cloudflare named tunnel. See
+L40 instance reached through a dedicated Cloudflare named tunnel. This
+canary evidence is v32b-era and does not verify the v33 release. See
 [evidence/privacy-deployed-coach-2026-12-27.json](evidence/privacy-deployed-coach-2026-12-27.json).
 
 Run the deployed journey phases (trainee/faculty/unrelated Auth0 users are in
@@ -283,10 +286,10 @@ delete the Thunder instance and verify `tnr status --json` returns `[]`, then
 roll the Worker back to the disabled version and confirm the saved message is
 still readable while coach GET/POST return 404.
 
-Still required before clearing the gate: institutional approval of the
-free-plan 6-hour PITR/no-snapshot retention posture or a longer-retention
-plan, a named alert recipient and incident owner, and institutional
-privacy/security review.
+This v32b-era evidence does not verify v33. The gate was closed on 2026-12-29 by
+founder records `retention-approval-2026-12-29` (self-attested
+`accept_6h_pitr_no_scheduled_backups`) and `operations-owners-2026-12-29`
+(named alert recipient, incident owner and backup).
 
 ## Human gate records
 
@@ -299,8 +302,7 @@ future, or duplicated.
 ```sh
 python scripts/testing/coach-retention-approval.py --decision "$PRIVATE_RETENTION_APPROVAL_JSON"
 python scripts/testing/coach-operations-owners.py --record "$PRIVATE_OPERATIONS_OWNERS_JSON"
-python scripts/testing/coach-confirmation-protocol.py --protocol "$PRIVATE_CONFIRMATION_PROTOCOL_JSON" \
-  --ledger docs/production-ready/release.json
+python scripts/testing/coach-confirmation-self-attestation.py --attestation "$PRIVATE_CONFIRMATION_SELF_ATTESTATION_JSON"
 python scripts/testing/coach-authorization.py --decision "$PRIVATE_DECISION_JSON" \
   --ledger docs/production-ready/release.json
 ```
@@ -313,7 +315,7 @@ python scripts/testing/coach-open-gates.py \
   --ledger docs/production-ready/release.json \
   --retention "$PRIVATE_RETENTION_APPROVAL_JSON" \
   --owners "$PRIVATE_OPERATIONS_OWNERS_JSON" \
-  --protocol "$PRIVATE_CONFIRMATION_PROTOCOL_JSON" \
+  --attestation "$PRIVATE_CONFIRMATION_SELF_ATTESTATION_JSON" \
   --authorization "$PRIVATE_DECISION_JSON"
 ```
 

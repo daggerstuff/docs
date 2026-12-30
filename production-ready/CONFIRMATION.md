@@ -24,7 +24,10 @@ the validator rejects the JSON until `protocol_id`, `date` and both signer
 blocks are filled from the signed written protocol, and `written_protocol` is
 replaced with the signed document reference and SHA-256. A signed protocol
 unlocks the custodian packet run but does not supply the independent reviewers,
-fresh families or release decision.
+fresh families or release decision. The validator keeps its NO-GO latch for new
+protocols after activation; a protocol already transcribed into the ledger
+(`gates.confirmation.protocol_reference` names its `protocol_id`) may be
+re-validated while the ledger is GO, mirroring the authorization validator.
 
 ## Packet builder
 
@@ -105,7 +108,7 @@ privately. Fixture reports are never release evidence.
 
 ## Fixture dry run (tooling check only)
 
-A fixture-mode dry run was executed on 2026-12-27 using release
+A fixture-mode dry run was executed on 2026-12-27 against the then-current v32b release
 `63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3` and the
 reviewed allowlist turn (c0/t0, key `20d3a7b6ac1f30ec2322761cc6bc8fe56f8d5ef148387627f8f06ec94d8e26ac`).
 It exercised build → two reviewer returns → dispute exit 2 → adjudication

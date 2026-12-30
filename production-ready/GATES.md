@@ -1,6 +1,6 @@
 # Human gate records — requests, templates and validators
 
-**Status: all three human gates closed December 27, 2026; `external_interactive` is GO for the allowlisted pilot cohort stage only (window 2026-12-28 to 2027-01-25 UTC per the founder's recorded decision); not expansion, not public traffic.**
+**Status: all three human gates closed December 29, 2026; `external_interactive` is GO for the allowlisted pilot cohort stage only (window 2026-12-28 to 2027-01-25 UTC per the founder's recorded decision); not expansion, not public traffic.**
 The technical evidence is recorded in [release.json](release.json) and
 [STATUS.md](STATUS.md). Each gate closes on a named person's written decision
 recorded against the blank template in this directory and the validator in
@@ -12,19 +12,19 @@ updated separately only after the human evidence exists.
 |---|---|---|---|---|
 | Institutional retention/privacy approval | Privacy/security reviewer | `retention-approval.template.json` | `scripts/testing/coach-retention-approval.py` | 18 |
 | Alert recipient and incident owner | Founder or operations | `operations-owners.template.json` | `scripts/testing/coach-operations-owners.py` | 13 |
-| Confirmation gate (self-attested) | Founder self-attestation | `confirmation-self-attestation.template.json` | ledger update with aggregate reference | — |
+| Confirmation gate (self-attested) | Founder self-attestation | `confirmation-self-attestation.template.json` | `scripts/testing/coach-confirmation-self-attestation.py` | 13 |
 | Stage-specific authorization | Founder | `authorization-decision.template.json` | `scripts/testing/coach-authorization.py` | 19 |
 
 Every template is pre-pinned to release
-`63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3` and
-candidate `interactive-thunder-cuda-v2`. Copy a template to a private location
+`7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd` and
+candidate `interactive-v33-freeform`. Copy a template to a private location
 outside Git before filling it. Do not commit signed decisions, personal contact
 details, or signatures; record only the aggregate reference and date in the
 release ledger.
 
 ## 1. Institutional retention and privacy approval
 
-Closed December 27, 2026 by record `retention-approval-2026-12-27` (founder
+Closed December 29, 2026 by record `retention-approval-2026-12-29` (founder
 self-attestation as project owner: approve, accept_6h_pitr posture). For any
 future release, fill `retention-approval.template.json` from the reviewer's
 written decision. The record must name the reviewer and institution, choose
@@ -43,7 +43,7 @@ python scripts/testing/coach-retention-approval.py \
 
 ## 2. Alert recipient and incident owner
 
-Closed December 27, 2026 by record `operations-owners-2026-12-27` (named alert
+Closed December 29, 2026 by record `operations-owners-2026-12-29` (named alert
 recipient, incident owner and backup with contact routes). For any future
 release, fill `operations-owners.template.json`. It must name three distinct people
 (`alert_recipient`, `incident_owner`, `backup`), each with name, role and a
@@ -69,7 +69,10 @@ state explicitly that no independent confirmation was performed.
 The protocol machinery (`confirmation-protocol.template.json`,
 `scripts/testing/coach-confirmation-protocol.py`, the packet builder) remains
 available and unchanged for any future release that returns to independent
-confirmation; nothing in this change alters the validator or templates.
+confirmation. The self-attestation record validates with
+`scripts/testing/coach-confirmation-self-attestation.py`, and
+`scripts/testing/coach-open-gates.py --attestation` closes the gate on a
+valid self-attestation (the independent-protocol record is still accepted).
 
 ```bash
 # ledger update is manual, as designed: set gates.confirmation.state to pass
@@ -79,7 +82,7 @@ confirmation; nothing in this change alters the validator or templates.
 
 ## 4. Stage-specific authorization
 
-Closed December 27, 2026 by record `authorization-decision-2026-12-27`
+Closed December 29, 2026 by record `authorization-decision-2026-12-29`
 (founder: approve, allowlisted_pilot_cohort, window 2026-12-28 to 2027-01-25
 UTC, disable authorities named). For any future release, see
 [AUTHORIZATION.md](AUTHORIZATION.md) for the request, preconditions and
@@ -102,7 +105,7 @@ python scripts/testing/coach-open-gates.py \
   --ledger docs/production-ready/release.json \
   --retention "$PRIVATE_RETENTION_APPROVAL_JSON" \
   --owners "$PRIVATE_OPERATIONS_OWNERS_JSON" \
-  --protocol "$PRIVATE_CONFIRMATION_PROTOCOL_JSON" \
+  --attestation "$PRIVATE_CONFIRMATION_SELF_ATTESTATION_JSON" \
   --authorization "$PRIVATE_DECISION_JSON"
 ```
 
