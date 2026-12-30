@@ -18,7 +18,7 @@
 - Difficulty: beginner; tags: workplace, communication, confidence.
 - Fictional client: Jordan, 29, woman; reserved and thoughtful, slow to warm up; feels uncomfortable speaking up in team meetings and worries about being judged; triggers: group meetings, being interrupted; strengths: observant, articulate one-to-one.
 - Opening client turn: "I have been dreading our team meetings lately. I have things I want to say, but when the room gets quiet and everyone looks at me, I just freeze."
-- Reply script: three scripted turns (`turnIndex` 0–2) with keyword rules and a default reply each, plus fallback "I am still thinking that through. Could you ask me a little more about what you mean?" Rule themes: feelings / meeting / avoidance (turn 0); practice / preparation / being judged (turn 1); support / first step (turn 2).
+- Client replies: generated at session time by the configured training model from the persisted transcript, scenario profile, and opening turn. The catalog carries no reply script, keyword rules, or fallback text; the model output is validated and failures return typed `503`/`502` responses instead of scripted replies.
 - Rubric dimensions (`maxScore: 4` each):
 
 | Dimension | Label | Weight | Indicators |
@@ -32,7 +32,7 @@
 - Difficulty: intermediate; tags: goals, self-criticism, accountability.
 - Fictional client: Sam, 41, man; direct and self-critical, goal-oriented; feels frustrated and stuck after missing a personal deadline and worries about letting others down; triggers: deadlines, disappointment; strengths: determined, honest.
 - Opening client turn: "I said I would finish the project by Friday, and I did not. I keep going over what I got wrong. I do not want to make excuses, but I feel stuck."
-- Reply script: three scripted turns (`turnIndex` 0–2) with keyword rules and a default reply each, plus fallback "Could you say more about that? I want to make sure I am answering the right question." Rule themes: self-blame / stuck / what happened (turn 0); kindness / pattern / what matters (turn 1); next step / support / realistic adjustment (turn 2).
+- Client replies: generated at session time by the configured training model from the persisted transcript, scenario profile, and opening turn. The catalog carries no reply script, keyword rules, or fallback text; the model output is validated and failures return typed `503`/`502` responses instead of scripted replies.
 - Rubric dimensions (`maxScore: 4` each):
 
 | Dimension | Label | Weight | Indicators |
@@ -46,7 +46,7 @@
 - Difficulty: advanced; tags: support, self-reliance, boundaries.
 - Fictional client: Riley, 26, non-binary; independent and conscientious, reluctant to lean on others; wants to ask for help but fears being too much for other people; triggers: needing support, conflict; strengths: reliable, empathetic.
 - Opening client turn: "I have been telling everyone I am fine, but I am not really. I do not know how to ask for help without feeling like I am too much."
-- Reply script: three scripted turns (`turnIndex` 0–2) with keyword rules and a default reply each, plus fallback "I am not sure how to answer that yet. Could you ask me another way?" Rule themes: burden / saying I am fine / help (turn 0); trust / fear / small start (turn 1); boundaries / specific request / next step (turn 2).
+- Client replies: generated at session time by the configured training model from the persisted transcript, scenario profile, and opening turn. The catalog carries no reply script, keyword rules, or fallback text; the model output is validated and failures return typed `503`/`502` responses instead of scripted replies.
 - Rubric dimensions (`maxScore: 4` each):
 
 | Dimension | Label | Weight | Indicators |
@@ -55,12 +55,12 @@
 | `exploring_fears` | Exploring fears | 0.35 | what worries, what would happen, tell me, how does |
 | `empowering_choice` | Empowering choice | 0.35 | what would help, what might, you could, small step |
 
-## Deterministic rubric engine
+## Model-backed rubric helper
 
-`apps/web/src/lib/training/rubric.ts` implements the deterministic rubric used for synthetic practice feedback. It uses no network, storage, clock or randomness: the same transcript and rubric always produce the same dimension scores, transcript revision hash, citations and content-addressed feedback ID.
+`apps/web/src/lib/training/rubric.ts` validates and scores model-generated rubric feedback for synthetic practice. The configured training model supplies dimension scores and cited trainee turn IDs; the helper never invents dimension scores and never calls the network itself.
 
-- `evaluateRubric` requires at least one trainee turn and one client turn. A one-sided transcript throws `OneSidedTranscriptError` with code `coaching-transcript-one-sided` (exported as `TRANSCRIPT_ONE_SIDED_CODE`).
-- Each dimension score is `min(maxScore, matched indicators)` across trainee turns; `weightedScore = round4((score / maxScore) * weight)`; `overallScore` is the weighted sum expressed out of 100.
-- Citations are validated against persisted trainee turn IDs only (`validateCitedTurnIds`); client turns and invented IDs are dropped, and a dimension with no matching trainee turn cites the latest trainee turn.
-- Feedback IDs are UUIDv8 values derived from the SHA-256 of the session ID, transcript revision hash, rubric version and dimension scores (`deriveFeedbackId`). The transcript revision hash binds turn IDs, author roles and content (`transcriptRevisionHash`).
-- The generated comment states the rubric version, each dimension score, the overall weighted score, the cited trainee turn count, and that the feedback is synthetic educational practice only, not clinical care.
+- `buildRubricEvaluation` requires the model output to cover every rubric dimension with a finite score in `0..maxScore` and at least one persisted trainee turn citation per dimension. Missing, repeated, or unknown dimensions, out-of-range scores, and citations that are not persisted trainee turns throw `RubricInvalidError` with code `RUBRIC_INVALID` (HTTP `502`).
+- `validateCitedTurnIds` keeps only unique IDs that match persisted trainee turns; client turns and invented IDs are rejected by the model-citation check.
+- The helper computes `weightedScore = round4((score / maxScore) * weight)` and `overallScore` out of 100 server-side, derives the transcript revision hash binding turn IDs, author roles, and content (`transcriptRevisionHash`), and derives content-addressed UUIDv8 feedback IDs from the session ID, transcript revision hash, rubric version, and dimension scores (`deriveFeedbackId`).
+- Stored feedback comments append the synthetic-practice disclaimer ("Synthetic educational practice only; not clinical care.") and state the overall weighted score. The feedback service requires at least one trainee turn and one client turn; a one-sided transcript returns `409` with code `coaching-transcript-one-sided` (`TRANSCRIPT_ONE_SIDED_CODE`) and stores nothing.
+- Migration `040` records one append-only `training_generation_provenance` row per generated reply or rubric feedback (`kind=client_reply|rubric`, model, attempts). There is no scripted fallback when the model is unconfigured or unavailable: the routes return `503 LLM_NOT_CONFIGURED`, `503 CLIENT_REPLY_UNAVAILABLE` (with `Retry-After: 1`), or `502 CLIENT_REPLY_INVALID` / `RUBRIC_INVALID`.

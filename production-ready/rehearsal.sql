@@ -1,21 +1,26 @@
 -- ============================================================================
--- Production-ready rehearsal schema: migrations 026-034.
+-- Production-ready rehearsal schema: migrations 026-040.
 --
 -- Mirrors db/migrations/026_coach_pilot_schema.sql through
--- db/migrations/034_training_journey_events.sql with IF NOT EXISTS guards so
--- the file can be re-applied to a database that already ran the migrations.
--- Includes staging's 027_practice_context_flag (sessions.context.synthetic ->
--- practice and coach_current gating on practice or legacy synthetic) and
--- 028_coach_feedback_sentence (coach_result.feedback).
+-- db/migrations/040_training_generation_provenance.sql with IF NOT EXISTS
+-- guards so the file can be re-applied to a database that already ran the
+-- migrations. Includes staging's 027_practice_context_flag
+-- (sessions.context.synthetic -> practice and coach_current gating on practice
+-- or legacy synthetic) and 028_coach_feedback_sentence (coach_result.feedback),
+-- plus Milestone 6's 035_legacy_session_progress, 036_clinical_validity,
+-- 037_backup_runs, 038_recovery_test_runs, 039_multimodal_http, and
+-- 040_training_generation_provenance.
 --
--- Migrations 027-034 depend on base tables and columns from earlier
+-- Migrations 027-040 depend on base tables and columns from earlier
 -- migrations (workspaces, users.workspace_id, audit_logs, sessions,
--- training_session_messages). Some rehearsal harnesses apply this file after
+-- training_session_messages, audio_recordings, transcriptions,
+-- multimodal_fusion_results). Some rehearsal harnesses apply this file after
 -- a minimal 017 schema that has only users(id), sessions(id, therapist_id,
 -- session_type, context) and training_session_messages. Blocks whose
 -- prerequisite tables or columns are absent are skipped there so the coach
--- pilot tables and the updated coach_current view still work. This file is a
--- rehearsal mirror, not a replacement for the migration runner.
+-- pilot tables, the updated coach_current view, and the 4-column sessions
+-- shape still work. This file is a rehearsal mirror, not a replacement for the
+-- migration runner.
 -- ============================================================================
 
 BEGIN;
@@ -565,7 +570,7 @@ END
 $guard$;
 
 -- ---------------------------------------------------------------------------
--- Migration 032: training message authors and scripted client turn metadata
+-- Migration 032: training message authors and model-backed client turn metadata
 -- Replaces coach_current so the view serves trainee turns only.
 -- ---------------------------------------------------------------------------
 ALTER TABLE training_session_messages
@@ -773,6 +778,553 @@ BEGIN
       ON training_cohort_session_facts, training_cohort_daily FROM pixelated_ehr_app;
     GRANT SELECT, INSERT ON training_journey_events TO pixelated_ehr_app;
     GRANT SELECT ON training_cohort_session_facts, training_cohort_daily TO pixelated_ehr_app;
+  END IF;
+END
+$guard$;
+
+-- ---------------------------------------------------------------------------
+-- Migration 035: legacy session progress tables and sessions progress columns
+-- Guarded by sessions.workspace_id and sessions.started_at so the minimal
+-- coach rehearsal schema keeps its 4-column sessions shape.
+-- ---------------------------------------------------------------------------
+DO $guard$
+DECLARE
+  seq text;
+BEGIN
+  IF to_regclass('sessions') IS NULL
+     OR to_regclass('users') IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_attribute
+        WHERE attrelid = 'sessions'::regclass
+          AND attname = 'workspace_id'
+          AND NOT attisdropped
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_attribute
+        WHERE attrelid = 'sessions'::regclass
+          AND attname = 'started_at'
+          AND NOT attisdropped
+     )
+  THEN
+    RETURN;
+  END IF;
+
+  ALTER TABLE sessions
+    ADD COLUMN IF NOT EXISTS progress_metrics JSONB,
+    ADD COLUMN IF NOT EXISTS progress_snapshots JSONB,
+    ADD COLUMN IF NOT EXISTS skill_scores JSONB;
+
+  CREATE INDEX IF NOT EXISTS idx_sessions_therapist_progress
+    ON sessions (therapist_id, started_at)
+    WHERE progress_metrics IS NOT NULL;
+
+  IF to_regclass('evaluations') IS NULL THEN
+    CREATE TABLE IF NOT EXISTS evaluations (
+      id SERIAL PRIMARY KEY,
+      session_id UUID REFERENCES sessions(id) ON DELETE CASCADE,
+      therapist_id UUID REFERENCES users(id) ON DELETE CASCADE,
+      feedback TEXT NOT NULL,
+      rating INTEGER CHECK (rating >= 1 AND rating <= 5),
+      feedback_type VARCHAR(50) DEFAULT 'general',
+      is_anonymous BOOLEAN DEFAULT false,
+      created_at TIMESTAMP DEFAULT NOW()
+    );
+    COMMENT ON TABLE evaluations IS 'pixelated:migration-035:legacy_session_progress';
+  END IF;
+
+  CREATE TABLE IF NOT EXISTS session_analytics (
+    id SERIAL PRIMARY KEY,
+    session_id UUID REFERENCES sessions(id) ON DELETE CASCADE,
+    metric_name VARCHAR(100) NOT NULL,
+    metric_value NUMERIC,
+    metric_category VARCHAR(50),
+    recorded_at TIMESTAMP DEFAULT NOW(),
+    metadata JSONB
+  );
+  CREATE INDEX IF NOT EXISTS idx_session_analytics_session
+    ON session_analytics (session_id, recorded_at);
+  CREATE INDEX IF NOT EXISTS idx_session_analytics_metric
+    ON session_analytics (metric_name, recorded_at);
+
+  CREATE TABLE IF NOT EXISTS skill_development (
+    id SERIAL PRIMARY KEY,
+    therapist_id UUID NOT NULL,
+    skill_name TEXT NOT NULL,
+    skill_category VARCHAR(50),
+    current_score NUMERIC,
+    target_score NUMERIC,
+    practice_sessions INTEGER DEFAULT 0,
+    last_practiced TIMESTAMP,
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+  );
+
+  IF EXISTS (
+    SELECT 1
+      FROM information_schema.columns
+     WHERE table_schema = current_schema()
+       AND table_name = 'skill_development'
+       AND column_name = 'skill_name'
+       AND data_type != 'text'
+  ) THEN
+    ALTER TABLE skill_development
+      ALTER COLUMN skill_name TYPE TEXT;
+  END IF;
+
+  WITH duplicates AS (
+    SELECT
+      ctid,
+      ROW_NUMBER() OVER (
+        PARTITION BY therapist_id, skill_name
+        ORDER BY updated_at DESC, created_at DESC, ctid
+      ) AS rn
+    FROM skill_development
+  )
+  DELETE FROM skill_development
+  WHERE ctid IN (SELECT ctid FROM duplicates WHERE rn > 1);
+
+  IF NOT EXISTS (
+    SELECT 1
+      FROM information_schema.table_constraints
+     WHERE table_schema = current_schema()
+       AND table_name = 'skill_development'
+       AND constraint_type = 'UNIQUE'
+       AND constraint_name = 'ux_skill_development_therapist_skill'
+  ) THEN
+    ALTER TABLE skill_development
+      ADD CONSTRAINT ux_skill_development_therapist_skill
+      UNIQUE (therapist_id, skill_name);
+  END IF;
+
+  CREATE TABLE IF NOT EXISTS session_milestones (
+    id SERIAL PRIMARY KEY,
+    session_id UUID REFERENCES sessions(id) ON DELETE CASCADE,
+    milestone_name VARCHAR(100) NOT NULL,
+    milestone_value NUMERIC,
+    achieved_at TIMESTAMP DEFAULT NOW(),
+    metadata JSONB
+  );
+  CREATE INDEX IF NOT EXISTS idx_session_milestones_session
+    ON session_milestones (session_id, achieved_at);
+
+  CREATE TABLE IF NOT EXISTS session_comparisons (
+    id SERIAL PRIMARY KEY,
+    therapist_id UUID NOT NULL,
+    current_session_id UUID REFERENCES sessions(id),
+    previous_session_id UUID REFERENCES sessions(id),
+    improvement_score NUMERIC,
+    comparison_metrics JSONB,
+    analyzed_at TIMESTAMP DEFAULT NOW()
+  );
+  CREATE INDEX IF NOT EXISTS idx_session_comparisons_therapist
+    ON session_comparisons (therapist_id, analyzed_at);
+
+  COMMENT ON TABLE session_analytics IS 'Detailed analytics data for therapist training sessions';
+  COMMENT ON TABLE skill_development IS 'Skill development tracking for therapists';
+  COMMENT ON TABLE session_milestones IS 'Milestone tracking for individual sessions';
+  COMMENT ON TABLE session_comparisons IS 'Comparative analysis between sessions';
+
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pixelated_ehr_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE
+      ON evaluations,
+         session_analytics,
+         skill_development,
+         session_milestones,
+         session_comparisons
+      TO pixelated_ehr_app;
+
+    FOREACH seq IN ARRAY ARRAY[
+      'evaluations_id_seq',
+      'session_analytics_id_seq',
+      'skill_development_id_seq',
+      'session_milestones_id_seq',
+      'session_comparisons_id_seq'
+    ] LOOP
+      IF to_regclass(seq) IS NOT NULL THEN
+        EXECUTE format(
+          'GRANT USAGE, SELECT ON SEQUENCE %I TO pixelated_ehr_app',
+          seq
+        );
+      END IF;
+    END LOOP;
+  END IF;
+END
+$guard$;
+
+-- ---------------------------------------------------------------------------
+-- Migration 036: clinical validity runs and run items
+-- Guarded by workspaces/users/sessions.workspace_id.
+-- ---------------------------------------------------------------------------
+DO $guard$
+BEGIN
+  IF to_regclass('workspaces') IS NULL
+     OR to_regclass('users') IS NULL
+     OR to_regclass('sessions') IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_attribute
+        WHERE attrelid = 'sessions'::regclass
+          AND attname = 'workspace_id'
+          AND NOT attisdropped
+     )
+  THEN
+    RETURN;
+  END IF;
+
+  CREATE TABLE IF NOT EXISTS clinical_validity_runs (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    workspace_id UUID NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+    requested_by UUID REFERENCES users(id) ON DELETE SET NULL,
+    scope VARCHAR(32) NOT NULL DEFAULT 'workspace'
+      CHECK (scope IN ('workspace')),
+    status VARCHAR(16) NOT NULL DEFAULT 'queued'
+      CHECK (status IN ('queued', 'running', 'succeeded', 'failed')),
+    session_count INTEGER NOT NULL DEFAULT 0 CHECK (session_count >= 0),
+    scored_count INTEGER NOT NULL DEFAULT 0 CHECK (scored_count >= 0),
+    failed_count INTEGER NOT NULL DEFAULT 0 CHECK (failed_count >= 0),
+    aggregate JSONB,
+    error_code TEXT,
+    error_message TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    started_at TIMESTAMPTZ,
+    completed_at TIMESTAMPTZ,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  );
+  CREATE INDEX IF NOT EXISTS idx_clinical_validity_runs_workspace_created
+    ON clinical_validity_runs (workspace_id, created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_clinical_validity_runs_status
+    ON clinical_validity_runs (status, created_at);
+  CREATE UNIQUE INDEX IF NOT EXISTS ux_clinical_validity_runs_active_workspace
+    ON clinical_validity_runs (workspace_id)
+    WHERE status IN ('queued', 'running');
+
+  CREATE TABLE IF NOT EXISTS clinical_validity_run_items (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    run_id UUID NOT NULL
+      REFERENCES clinical_validity_runs(id) ON DELETE CASCADE,
+    workspace_id UUID NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+    session_id UUID NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    transcript_sha256 CHAR(64) NOT NULL
+      CHECK (transcript_sha256 ~ '^[0-9a-f]{64}$'),
+    message_count INTEGER NOT NULL DEFAULT 0 CHECK (message_count >= 0),
+    status VARCHAR(16) NOT NULL DEFAULT 'scored'
+      CHECK (status IN ('scored', 'failed')),
+    validity_score DOUBLE PRECISION
+      CHECK (
+        validity_score IS NULL
+        OR (validity_score >= 0 AND validity_score <= 1)
+      ),
+    classification VARCHAR(32)
+      CHECK (
+        classification IS NULL
+        OR classification IN ('excluded', 'annotation_needed', 'accepted')
+      ),
+    category VARCHAR(32),
+    flags JSONB NOT NULL DEFAULT '[]'::jsonb,
+    detail JSONB,
+    error_code TEXT,
+    error_message TEXT,
+    scored_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (run_id, session_id)
+  );
+  CREATE INDEX IF NOT EXISTS idx_clinical_validity_run_items_run
+    ON clinical_validity_run_items (run_id, created_at);
+  CREATE INDEX IF NOT EXISTS idx_clinical_validity_run_items_session
+    ON clinical_validity_run_items (session_id);
+  CREATE INDEX IF NOT EXISTS idx_clinical_validity_run_items_workspace
+    ON clinical_validity_run_items (workspace_id, created_at DESC);
+
+  COMMENT ON TABLE clinical_validity_runs IS
+    'Workspace-scoped clinical validity scoring runs processed by scripts/clinical-validity/run-scorer.mjs';
+  COMMENT ON TABLE clinical_validity_run_items IS
+    'Per-session clinical validity scorer output for a run, including the transcript hash that was scored';
+
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pixelated_ehr_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE
+      ON clinical_validity_runs, clinical_validity_run_items
+      TO pixelated_ehr_app;
+  END IF;
+END
+$guard$;
+
+-- ---------------------------------------------------------------------------
+-- Migration 037: encrypted backup runs
+-- ---------------------------------------------------------------------------
+DO $guard$
+BEGIN
+  IF to_regclass('workspaces') IS NULL OR to_regclass('users') IS NULL THEN
+    RETURN;
+  END IF;
+
+  CREATE TABLE IF NOT EXISTS backup_runs (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    workspace_id UUID NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+    requested_by UUID REFERENCES users(id) ON DELETE SET NULL,
+    kind VARCHAR(32) NOT NULL DEFAULT 'database'
+      CHECK (kind IN ('database')),
+    status VARCHAR(16) NOT NULL DEFAULT 'queued'
+      CHECK (status IN ('queued', 'running', 'succeeded', 'failed', 'verified')),
+    storage_provider VARCHAR(16)
+      CHECK (
+        storage_provider IS NULL
+        OR storage_provider IN ('local', 's3', 'gcs', 'azure')
+      ),
+    storage_key TEXT,
+    encryption_key_id TEXT,
+    encryption_algorithm VARCHAR(32) NOT NULL DEFAULT 'aes-256-gcm',
+    encryption_iv TEXT,
+    size_bytes BIGINT CHECK (size_bytes IS NULL OR size_bytes >= 0),
+    plaintext_size_bytes BIGINT
+      CHECK (plaintext_size_bytes IS NULL OR plaintext_size_bytes >= 0),
+    sha256 CHAR(64) CHECK (sha256 IS NULL OR sha256 ~ '^[0-9a-f]{64}$'),
+    verification VARCHAR(16) NOT NULL DEFAULT 'pending'
+      CHECK (verification IN ('pending', 'passed', 'failed')),
+    verification_detail JSONB,
+    verified_at TIMESTAMPTZ,
+    error_code TEXT,
+    error_message TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    started_at TIMESTAMPTZ,
+    completed_at TIMESTAMPTZ,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  );
+  CREATE INDEX IF NOT EXISTS idx_backup_runs_workspace_created
+    ON backup_runs (workspace_id, created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_backup_runs_status_created
+    ON backup_runs (status, created_at);
+  CREATE INDEX IF NOT EXISTS idx_backup_runs_created
+    ON backup_runs (created_at DESC);
+
+  COMMENT ON TABLE backup_runs IS
+    'Encrypted database backup runs produced by scripts/backup/db-backup.mjs and verified by scripts/backup/verify-backup.mjs';
+
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pixelated_ehr_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE ON backup_runs TO pixelated_ehr_app;
+  END IF;
+END
+$guard$;
+
+-- ---------------------------------------------------------------------------
+-- Migration 038: recovery test runs
+-- ---------------------------------------------------------------------------
+DO $guard$
+BEGIN
+  IF to_regclass('workspaces') IS NULL
+     OR to_regclass('users') IS NULL
+     OR to_regclass('backup_runs') IS NULL
+  THEN
+    RETURN;
+  END IF;
+
+  CREATE TABLE IF NOT EXISTS recovery_test_runs (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    workspace_id UUID NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+    requested_by UUID REFERENCES users(id) ON DELETE SET NULL,
+    kind VARCHAR(32) NOT NULL DEFAULT 'database'
+      CHECK (kind IN ('database', 'auth0_config')),
+    backup_run_id UUID REFERENCES backup_runs(id) ON DELETE SET NULL,
+    status VARCHAR(16) NOT NULL DEFAULT 'queued'
+      CHECK (status IN ('queued', 'running', 'passed', 'failed')),
+    checks JSONB,
+    error_code TEXT,
+    error_message TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    started_at TIMESTAMPTZ,
+    completed_at TIMESTAMPTZ,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  );
+  CREATE INDEX IF NOT EXISTS idx_recovery_test_runs_workspace_created
+    ON recovery_test_runs (workspace_id, created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_recovery_test_runs_status_created
+    ON recovery_test_runs (status, created_at);
+  CREATE INDEX IF NOT EXISTS idx_recovery_test_runs_backup_run
+    ON recovery_test_runs (backup_run_id);
+
+  COMMENT ON TABLE recovery_test_runs IS
+    'Backup recovery test runs executed by scripts/backup/recovery-test.mjs against a scratch restore database or Auth0 recovery configuration';
+
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pixelated_ehr_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE ON recovery_test_runs TO pixelated_ehr_app;
+  END IF;
+END
+$guard$;
+
+-- ---------------------------------------------------------------------------
+-- Migration 039: multimodal HTTP flow columns and workspace scope
+-- Guarded by the 006 multimodal tables plus workspaces/users/sessions scope.
+-- ---------------------------------------------------------------------------
+DO $guard$
+BEGIN
+  IF to_regclass('audio_recordings') IS NULL
+     OR to_regclass('transcriptions') IS NULL
+     OR to_regclass('multimodal_fusion_results') IS NULL
+     OR to_regclass('workspaces') IS NULL
+     OR to_regclass('users') IS NULL
+     OR to_regclass('sessions') IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_attribute
+        WHERE attrelid = 'sessions'::regclass
+          AND attname = 'workspace_id'
+          AND NOT attisdropped
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_attribute
+        WHERE attrelid = 'users'::regclass
+          AND attname = 'workspace_id'
+          AND NOT attisdropped
+     )
+  THEN
+    RETURN;
+  END IF;
+
+  ALTER TABLE audio_recordings
+    ADD COLUMN IF NOT EXISTS workspace_id UUID
+      REFERENCES workspaces(id) ON DELETE CASCADE,
+    ADD COLUMN IF NOT EXISTS uploaded_by UUID
+      REFERENCES users(id) ON DELETE SET NULL,
+    ADD COLUMN IF NOT EXISTS status VARCHAR(16) NOT NULL DEFAULT 'uploaded'
+      CHECK (status IN ('uploaded', 'processing', 'completed', 'failed')),
+    ADD COLUMN IF NOT EXISTS sha256 CHAR(64)
+      CHECK (sha256 IS NULL OR sha256 ~ '^[0-9a-f]{64}$'),
+    ADD COLUMN IF NOT EXISTS error_code TEXT;
+
+  ALTER TABLE transcriptions
+    ADD COLUMN IF NOT EXISTS status VARCHAR(16) NOT NULL DEFAULT 'completed'
+      CHECK (status IN ('pending', 'processing', 'completed', 'failed')),
+    ADD COLUMN IF NOT EXISTS error_code TEXT,
+    ADD COLUMN IF NOT EXISTS error_message TEXT,
+    ADD COLUMN IF NOT EXISTS request_id TEXT;
+
+  ALTER TABLE multimodal_fusion_results
+    ADD COLUMN IF NOT EXISTS workspace_id UUID
+      REFERENCES workspaces(id) ON DELETE CASCADE;
+
+  UPDATE audio_recordings ar
+  SET workspace_id = s.workspace_id
+  FROM sessions s
+  WHERE ar.workspace_id IS NULL
+    AND ar.session_id = s.id
+    AND s.workspace_id IS NOT NULL;
+
+  UPDATE audio_recordings ar
+  SET workspace_id = u.workspace_id
+  FROM users u
+  WHERE ar.workspace_id IS NULL
+    AND ar.user_id = u.id
+    AND u.workspace_id IS NOT NULL;
+
+  UPDATE multimodal_fusion_results mfr
+  SET workspace_id = ar.workspace_id
+  FROM audio_recordings ar
+  WHERE mfr.workspace_id IS NULL
+    AND mfr.audio_recording_id = ar.id
+    AND ar.workspace_id IS NOT NULL;
+
+  UPDATE multimodal_fusion_results mfr
+  SET workspace_id = s.workspace_id
+  FROM sessions s
+  WHERE mfr.workspace_id IS NULL
+    AND mfr.session_id = s.id
+    AND s.workspace_id IS NOT NULL;
+
+  CREATE INDEX IF NOT EXISTS idx_audio_recordings_workspace_created
+    ON audio_recordings (workspace_id, created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_audio_recordings_workspace_session
+    ON audio_recordings (workspace_id, session_id);
+  CREATE INDEX IF NOT EXISTS idx_audio_recordings_sha256
+    ON audio_recordings (sha256);
+  CREATE INDEX IF NOT EXISTS idx_transcriptions_recording_created
+    ON transcriptions (audio_recording_id, created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_transcriptions_status
+    ON transcriptions (status, created_at);
+  CREATE INDEX IF NOT EXISTS idx_fusion_workspace_created
+    ON multimodal_fusion_results (workspace_id, created_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_fusion_recording_created
+    ON multimodal_fusion_results (audio_recording_id, created_at DESC);
+
+  COMMENT ON COLUMN audio_recordings.workspace_id IS
+    'Workspace that owns the recording; every API read filters on this column';
+  COMMENT ON COLUMN audio_recordings.status IS
+    'Upload/processing state: uploaded, processing, completed, failed';
+  COMMENT ON COLUMN audio_recordings.sha256 IS
+    'SHA-256 of the uploaded audio bytes used to verify the stored object';
+  COMMENT ON COLUMN transcriptions.status IS
+    'Transcription state: pending, processing, completed, failed';
+  COMMENT ON COLUMN multimodal_fusion_results.workspace_id IS
+    'Workspace that owns the fusion result; mirrors audio_recordings.workspace_id';
+
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pixelated_ehr_app') THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE
+      ON audio_recordings, transcriptions, multimodal_fusion_results
+      TO pixelated_ehr_app;
+  END IF;
+END
+$guard$;
+
+-- ---------------------------------------------------------------------------
+-- Migration 040: append-only model provenance for generated training artifacts
+-- Guarded by sessions.workspace_id, messages, and feedback (031-033).
+-- ---------------------------------------------------------------------------
+DO $guard$
+BEGIN
+  IF to_regclass('sessions') IS NULL
+     OR to_regclass('training_session_messages') IS NULL
+     OR to_regclass('training_session_feedback') IS NULL
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_attribute
+        WHERE attrelid = 'sessions'::regclass
+          AND attname = 'workspace_id'
+          AND NOT attisdropped
+     )
+  THEN
+    RETURN;
+  END IF;
+
+  CREATE TABLE IF NOT EXISTS training_generation_provenance (
+    id UUID PRIMARY KEY,
+    session_id UUID NOT NULL,
+    workspace_id UUID NOT NULL,
+    kind TEXT NOT NULL
+      CONSTRAINT training_generation_provenance_kind_check
+      CHECK (kind IN ('client_reply', 'rubric')),
+    message_id UUID,
+    feedback_id UUID,
+    model TEXT NOT NULL
+      CONSTRAINT training_generation_provenance_model_check
+      CHECK (char_length(model) BETWEEN 1 AND 200),
+    attempts INTEGER NOT NULL DEFAULT 1
+      CONSTRAINT training_generation_provenance_attempts_check
+      CHECK (attempts >= 1),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT training_generation_provenance_session_workspace_fkey
+      FOREIGN KEY (session_id, workspace_id)
+      REFERENCES sessions (id, workspace_id) ON DELETE CASCADE,
+    CONSTRAINT training_generation_provenance_message_fkey
+      FOREIGN KEY (message_id)
+      REFERENCES training_session_messages (id) ON DELETE CASCADE,
+    CONSTRAINT training_generation_provenance_feedback_fkey
+      FOREIGN KEY (feedback_id)
+      REFERENCES training_session_feedback (id) ON DELETE CASCADE,
+    CONSTRAINT training_generation_provenance_target_check CHECK (
+      (kind = 'client_reply' AND message_id IS NOT NULL AND feedback_id IS NULL)
+      OR (kind = 'rubric' AND feedback_id IS NOT NULL AND message_id IS NULL)
+    )
+  );
+
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_training_generation_provenance_message
+    ON training_generation_provenance (message_id)
+    WHERE message_id IS NOT NULL;
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_training_generation_provenance_feedback
+    ON training_generation_provenance (feedback_id)
+    WHERE feedback_id IS NOT NULL;
+  CREATE INDEX IF NOT EXISTS idx_training_generation_provenance_session_created
+    ON training_generation_provenance (session_id, created_at);
+  CREATE INDEX IF NOT EXISTS idx_training_generation_provenance_workspace_kind_created
+    ON training_generation_provenance (workspace_id, kind, created_at);
+
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pixelated_ehr_app') THEN
+    REVOKE UPDATE, DELETE ON training_generation_provenance FROM pixelated_ehr_app;
+    GRANT SELECT, INSERT ON training_generation_provenance TO pixelated_ehr_app;
   END IF;
 END
 $guard$;
