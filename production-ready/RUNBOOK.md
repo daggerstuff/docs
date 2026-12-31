@@ -166,10 +166,10 @@ result updates; that predicate does not cancel a PostgreSQL operation.
 The deployed production Worker serves the coach route (gated on
 `COACH_CANARY=1`) by calling `COACH_UPSTREAM_URL`
 (`https://coach-pilot.pixelatedempathy.com`, named Cloudflare tunnel
-`4c897208-8e47-49e3-be83-5021a9878cce`) which terminates at the pinned v33
-listener on a Thunder Compute L40 running the frozen v33 free-form bundle
-`interactive-v33-freeform` (release
-`7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd`).
+`4c897208-8e47-49e3-be83-5021a9878cce`) which terminates at the pinned v34
+listener on a Thunder Compute L40 running the frozen v34 feedback bundle
+`interactive-v34-feedback` (release
+`d63dd0a1ad716382eafba3be01a965c0a366ab18cba9208f5aa31266b0435b2b`).
 
 To bring the upstream up: provision the L40 per
 `scripts/testing/run-coach-canary-upstream-thunder.sh` (bundle upload, uv
@@ -190,7 +190,7 @@ curl -sS -m 15 -o /dev/null -w '%{http_code}\n' \
 ```
 
 To take it down: stop cloudflared, run `stop_coach.sh`, delete the Thunder
-instance (`python3 "$STATE_DIR/delete.py"`, verify `tnr status --json` is
+instance (`D="$STATE_DIR" python3 "$STATE_DIR/delete.py"`, verify `tnr status --json` is
 `[]`). With no connector the hostname answers 530, and the coach route
 returns 503 to the trainee while saved messages stay readable.
 
@@ -228,7 +228,7 @@ production coach route gated by `COACH_CANARY=1` on version
 `COACH_RELEASE=63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3`.
 The upstream was a real pinned v32b listener on an isolated Thunder Compute
 L40 instance reached through a dedicated Cloudflare named tunnel. This
-canary evidence is v32b-era and does not verify the v33 release. See
+canary evidence is v32b-era and does not verify the v34 release. See
 [evidence/privacy-deployed-coach-2026-12-27.json](evidence/privacy-deployed-coach-2026-12-27.json).
 
 Run the deployed journey phases (trainee/faculty/unrelated Auth0 users are in
@@ -286,7 +286,7 @@ delete the Thunder instance and verify `tnr status --json` returns `[]`, then
 roll the Worker back to the disabled version and confirm the saved message is
 still readable while coach GET/POST return 404.
 
-This v32b-era evidence does not verify v33. The gate was closed on 2026-12-29 by
+This v32b-era evidence does not verify v34. The gate was closed on 2026-12-29 by
 founder records `retention-approval-2026-12-29` (self-attested
 `accept_6h_pitr_no_scheduled_backups`) and `operations-owners-2026-12-29`
 (named alert recipient, incident owner and backup).

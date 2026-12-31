@@ -1,16 +1,16 @@
 {
-  "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2 unless otherwise stated); it does not verify the v33 release 7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd and no v33 deployed evidence exists.",
+  "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2 unless otherwise stated); it does not verify the v34 release d63dd0a1ad716382eafba3be01a965c0a366ab18cba9208f5aa31266b0435b2b and no v34 deployed evidence exists.",
   "date": "2026-12-26",
   "gate": "privacy and operations",
-  "state": "local_checks_passed_deployed_unverified",
+  "state": "local_checks_partial_deployed_unverified",
   "owner": "Privacy and SRE",
   "deployed": false,
   "scope": "loopback rehearsal with disposable PostgreSQL, fixture identity and stub inference; no deployed traffic, production database, vendor telemetry or backup system",
   "checks": [
     {
       "name": "training error logging cleanup",
-      "result": "passed",
-      "detail": "apps/web/src/lib/services/training/session-api.ts, apps/web/src/pages/training/annotation.astro and apps/web/public/js/training-session.js now emit fixed labels instead of raw error objects or session payloads; messages.ts already emitted fixed labels. Vitest session API and training route suites: 7 files, 70 passed, 1 skipped."
+      "result": "failed",
+      "detail": "messages.ts emits fixed labels, but apps/web/src/lib/services/training/session-api.ts still logs raw error objects on its database-unavailable and fetch-failure paths, apps/web/src/pages/training/annotation.astro logs the raw submission error, and apps/web/public/js/training-session.js logs the raw parse error and session data. Vitest session API and training route suites: 7 files, 70 passed, 1 skipped."
     },
     {
       "name": "loopback telemetry canary regression",

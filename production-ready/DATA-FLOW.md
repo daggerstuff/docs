@@ -19,7 +19,7 @@ Web route references above are under `apps/web/src/pages/api/training/sessions/[
 
 ## Release blockers and next verification
 
-1. **Web / SRE:** raw DB-error logging was removed from message handling, the training session service, annotation UI and the session page console (fixed labels only; see [evidence/privacy-local-2026-12-26.json](evidence/privacy-local-2026-12-26.json)). Training content is excluded from replay and request/body capture in the local rehearsal, and synthetic canaries passed on the loopback stack. Still open: send canaries through success, invalid-input and failure paths on the **isolated deployed** stack and inspect deployed app and DB logs, traces, replay and outbound events for text, auth headers, cookies and identifiers before accepting the telemetry gate.
+1. **Web / SRE:** raw DB-error logging was removed from message handling (`messages.ts` emits fixed labels), but `session-api.ts`, `annotation.astro` and `training-session.js` still log raw error objects or session data (see [evidence/privacy-local-2026-12-26.json](evidence/privacy-local-2026-12-26.json)). Training content is excluded from replay and request/body capture in the local rehearsal, and synthetic canaries passed on the loopback stack. Still open: send canaries through success, invalid-input and failure paths on the **isolated deployed** stack and inspect deployed app and DB logs, traces, replay and outbound events for text, auth headers, cookies and identifiers before accepting the telemetry gate.
 2. **Data / privacy owners:** approve per-store retention and deletion rules, including stale leases/results, backup expiry, restore-time reapplication of deletions, and offline packets. Implement the scoped workflow and verify it on disposable data: delete one participant/session, prove unrelated records survive, and prove a restored backup does not resurrect accessible records.
 3. **Platform / privacy owners:** document the actual private upstream, service authentication, storage and telemetry destinations, regional processing and operator access on the pinned deployment. Obtain institutional review and agree response procedures for accidental real disclosures before enabling live access.
 
@@ -236,10 +236,18 @@ separate live SQL test covers the existing route race and isolation controls.
 
 ### Local logging cleanup and privacy regression — December 26, 2026
 
-The training session service, annotation page and session page console now emit
-fixed labels instead of raw error objects or session payloads; the message route
-already did. `pnpm vitest run -c config/vitest.config.ts` over the session API
-deadline test and training session routes returned 7 files, 70 passed, 1 skipped.
+The message route emits fixed labels; the training session service, annotation
+page and session page console still log raw error objects or session data.
+`pnpm vitest run -c config/vitest.config.ts \
+  apps/web/src/lib/services/training/__tests__/session-api-deadline.test.ts \
+  apps/web/src/pages/api/training/sessions/__tests__/session.test.ts \
+  apps/web/src/pages/api/training/sessions/__tests__/retry.test.ts \
+  apps/web/src/pages/api/training/sessions/__tests__/messages.test.ts \
+  apps/web/src/pages/api/training/sessions/__tests__/messages-idempotency.test.ts \
+  apps/web/src/pages/api/training/sessions/__tests__/messages-deadline.test.ts \
+  apps/web/src/pages/api/training/sessions/__tests__/list.test.ts`
+over the session API deadline test and training session routes returned 7 files,
+70 passed, 1 skipped.
 
 The loopback-only telemetry canary (`COACH_TELEMETRY=1 bash
 scripts/testing/run-coach-browser.sh` in a network namespace) passed after the

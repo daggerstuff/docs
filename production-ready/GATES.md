@@ -1,6 +1,6 @@
 # Human gate records — requests, templates and validators
 
-**Status: all three human gates closed December 29, 2026; `external_interactive` is GO for the allowlisted pilot cohort stage only (window 2026-12-28 to 2027-01-25 UTC per the founder's recorded decision); not expansion, not public traffic.**
+**Status: all four human gates closed December 29, 2026; `external_interactive` is GO for the allowlisted pilot cohort stage only (window 2026-12-28 to 2027-01-25 UTC per the founder's recorded decision); not expansion, not public traffic.**
 The technical evidence is recorded in [release.json](release.json) and
 [STATUS.md](STATUS.md). Each gate closes on a named person's written decision
 recorded against the blank template in this directory and the validator in
@@ -16,8 +16,8 @@ updated separately only after the human evidence exists.
 | Stage-specific authorization | Founder | `authorization-decision.template.json` | `scripts/testing/coach-authorization.py` | 19 |
 
 Every template is pre-pinned to release
-`7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd` and
-candidate `interactive-v33-freeform`. Copy a template to a private location
+`d63dd0a1ad716382eafba3be01a965c0a366ab18cba9208f5aa31266b0435b2b` and
+candidate `interactive-v34-feedback`. Copy a template to a private location
 outside Git before filling it. Do not commit signed decisions, personal contact
 details, or signatures; record only the aggregate reference and date in the
 release ledger.
@@ -32,11 +32,13 @@ written decision. The record must name the reviewer and institution, choose
 `accept_6h_pitr_no_scheduled_backups`, `require_plan_upgrade`, or `other`.
 `approve` requires the measured 6-hour PITR/no-snapshot posture; `conditional`
 requires at least one condition; `scope` must stay limited to the pilot and
-synthetic transcripts; `acknowledged_evidence` must list both
+training transcripts; no patient records; `acknowledged_evidence` must list both
 `docs/production-ready/evidence/neon-retention-2026-12-27.json` and
 `docs/production-ready/evidence/privacy-deployed-coach-2026-12-27.json`.
 
 ```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 python scripts/testing/coach-retention-approval.py \
   --decision "$PRIVATE_RETENTION_APPROVAL_JSON"
 ```
@@ -51,6 +53,8 @@ contact route, plus the escalation path, the assigning person, date, scope
 limited to the pilot and synthetic transcripts, written decision and signature.
 
 ```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 python scripts/testing/coach-operations-owners.py \
   --record "$PRIVATE_OPERATIONS_OWNERS_JSON"
 ```
@@ -71,8 +75,10 @@ The protocol machinery (`confirmation-protocol.template.json`,
 available and unchanged for any future release that returns to independent
 confirmation. The self-attestation record validates with
 `scripts/testing/coach-confirmation-self-attestation.py`, and
-`scripts/testing/coach-open-gates.py --attestation` closes the gate on a
-valid self-attestation (the independent-protocol record is still accepted).
+`scripts/testing/coach-open-gates.py --attestation` reports the gate closed
+only when a valid self-attestation exists and `gates.confirmation.state` is
+already `pass`; it does not update the ledger (the independent-protocol record
+is still accepted).
 
 ```bash
 # ledger update is manual, as designed: set gates.confirmation.state to pass
@@ -89,6 +95,8 @@ UTC, disable authorities named). For any future release, see
 fields; validate with:
 
 ```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 python scripts/testing/coach-authorization.py \
   --decision "$PRIVATE_DECISION_JSON" \
   --ledger docs/production-ready/release.json
@@ -101,6 +109,8 @@ the current ledger and what remains for each gate. Omit an argument when that
 record does not exist yet:
 
 ```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 python scripts/testing/coach-open-gates.py \
   --ledger docs/production-ready/release.json \
   --retention "$PRIVATE_RETENTION_APPROVAL_JSON" \

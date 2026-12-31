@@ -1,4 +1,4 @@
-# Human actions needed — v33 coach gates
+# Human actions needed — v34 coach gates
 
 Rewritten 2026-12-29 after re-reading the repo and the private gate-records
 directory. The ready-to-send prompt is first; the detailed field rules and
@@ -8,12 +8,12 @@ validation commands follow.
 
 ## Ready-to-send prompt
 
-> **Pixelated Empathy — v33 coach pilot: confirm records and authorize the deployed rehearsal**
+> **Pixelated Empathy — v34 coach pilot: confirm records and authorize the deployed rehearsal**
 >
-> Release under review: `interactive-v33-freeform`, release SHA-256
-> `7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd`.
-> Scope: one faculty-led training program, 5–10 trainees, 3–5 fictional
-> scenarios over 2–4 weeks, synthetic transcripts only. The release ledger
+> Release under review: `interactive-v34-feedback`, release SHA-256
+> `d63dd0a1ad716382eafba3be01a965c0a366ab18cba9208f5aa31266b0435b2b`.
+> Scope: one faculty-led training program, 5–10 trainees, 3–5 practice
+> scenarios over 2–4 weeks, training transcripts only; no patient records. The release ledger
 > records GO for the **allowlisted pilot cohort** stage only (exposure window
 > 2026-12-28 to 2027-01-25 UTC). No expansion, public traffic, clinical use,
 > outreach or enrollment is authorized.
@@ -51,7 +51,7 @@ validation commands follow.
 >    - `authorization-decision.json` → `acknowledged_open_gates` still lists
 >      the three gates as open, though the same-day records close them.
 >      Reword or clear it.
-> 5. **Authorize the v33 deployed-coach rehearsal** (fresh v33 canary Worker
+> 5. **Authorize the v34 deployed-coach rehearsal** (fresh v34 canary Worker
 >    serving the coach route, GPU-backed upstream, rollback and timed-disable,
 >    deployed PostgreSQL server-log capture, deployed browser Replay check).
 >    This spends Thunder GPU credits and changes Cloudflare and Neon
@@ -105,7 +105,7 @@ validation commands follow.
 - **Deployed evidence is still v32b-era.** All seven JSON files under
   `docs/production-ready/evidence/` carry `evidence_scope` naming release
   `63ab84a9…` / candidate `interactive-thunder-cuda-v2` and say they do not
-  verify v33. No v33 deployed evidence exists, despite
+  verify v34. No v34 deployed evidence exists, despite
   `deployed_verified: true` in the ledger.
 - The self-attestation `basis` cites loopback journey, identity, isolation,
   rollback and timed-disable rehearsals that are v32b-era.
@@ -133,15 +133,15 @@ Fields (exact set): `schema`, `decision_id`, `date`, `reviewer_name`,
 Rules enforced by `scripts/testing/coach-retention-approval.py`:
 
 - `schema` = `pixelated-coach-retention-approval-v1`.
-- `release` = `7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd`;
-  `candidate` = `interactive-v33-freeform`.
+- `release` = `d63dd0a1ad716382eafba3be01a965c0a366ab18cba9208f5aa31266b0435b2b`;
+  `candidate` = `interactive-v34-feedback`.
 - `decision` ∈ {`approve`, `conditional`, `reject`}.
 - `retention_posture` ∈ {`accept_6h_pitr_no_scheduled_backups`,
   `require_plan_upgrade`, `other`}. `approve` requires
   `accept_6h_pitr_no_scheduled_backups`; `conditional` requires at least one
   non-empty `conditions` entry.
-- `scope` must read exactly: `allowlisted pilot cohort: synthetic transcripts
-  only, 5-10 trainees, 3-5 fictional scenarios over 2-4 weeks`.
+- `scope` must read exactly: `allowlisted pilot cohort: training transcripts
+  only, 5-10 trainees, 3-5 practice scenarios over 2-4 weeks; no patient records`.
 - `acknowledged_evidence` must include both
   `docs/production-ready/evidence/neon-retention-2026-12-27.json` and
   `docs/production-ready/evidence/privacy-deployed-coach-2026-12-27.json`.
@@ -150,6 +150,8 @@ Rules enforced by `scripts/testing/coach-retention-approval.py`:
 Validate:
 
 ```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 python scripts/testing/coach-retention-approval.py \
   --decision "$PRIVATE_RETENTION_APPROVAL_JSON"
 ```
@@ -178,6 +180,8 @@ Rules enforced by `scripts/testing/coach-operations-owners.py`:
 Validate:
 
 ```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 python scripts/testing/coach-operations-owners.py \
   --record "$PRIVATE_OPERATIONS_OWNERS_JSON"
 ```
@@ -202,6 +206,8 @@ Rules enforced by `scripts/testing/coach-confirmation-self-attestation.py`:
 Validate:
 
 ```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 python scripts/testing/coach-confirmation-self-attestation.py \
   --attestation "$PRIVATE_CONFIRMATION_SELF_ATTESTATION_JSON"
 ```
@@ -246,6 +252,8 @@ Rules enforced by `scripts/testing/coach-authorization.py`:
 Validate:
 
 ```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 python scripts/testing/coach-authorization.py \
   --decision "$PRIVATE_DECISION_JSON" \
   --ledger docs/production-ready/release.json
@@ -256,6 +264,8 @@ python scripts/testing/coach-authorization.py \
 Run the aggregator with all four paths:
 
 ```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 python scripts/testing/coach-open-gates.py \
   --ledger docs/production-ready/release.json \
   --retention "$PRIVATE_RETENTION_APPROVAL_JSON" \
@@ -279,7 +289,7 @@ README.
   owner).
 - **Acceptance by the named operations people** — Brian Martin, Kayla Jones,
   Bailee Crawford — with real contact routes and an escalation path.
-- **v33 deployed-coach rehearsal authorization** — fresh v33 canary Worker
+- **v34 deployed-coach rehearsal authorization** — fresh v34 canary Worker
   serving the coach route, GPU-backed upstream, rollback and timed-disable,
   deployed PostgreSQL server-log capture, deployed browser Replay check.
   Requires explicit go-ahead because it spends Thunder GPU credits and changes
