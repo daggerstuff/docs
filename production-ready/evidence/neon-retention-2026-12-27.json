@@ -1,0 +1,57 @@
+{
+  "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2 unless otherwise stated); it does not verify the v33 release 7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd and no v33 deployed evidence exists.",
+  "date": "2026-12-27",
+  "gate": "privacy and operations",
+  "state": "pitr_restore_within_6h_passed_no_scheduled_backups",
+  "owner": "Privacy and SRE",
+  "scope": "Neon control-plane inspection and point-in-time restore probes for the isolated canary database only; no production database or production data",
+  "project": {
+    "id": "royal-scene-14709763",
+    "name": "pixelated-empathy",
+    "region_id": "aws-us-east-2",
+    "pg_version": 18,
+    "org_id": "org-twilight-lab-50997694",
+    "org_name": "Steiner",
+    "org_plan": "free",
+    "owner_subscription_type": "free_v3",
+    "history_retention_seconds": 21600,
+    "history_retention_hours": 6,
+    "branches": [
+      {
+        "id": "br-holy-sound-a5ej9nok",
+        "name": "main",
+        "primary": true
+      }
+    ],
+    "snapshots": [],
+    "backup_schedule": []
+  },
+  "checks": [
+    {
+      "name": "point-in-time restore of canary message within history window",
+      "result": "passed",
+      "detail": "Created a temporary branch from main at requested parent timestamp 2026-12-26T20:45:00Z; Neon resolved it to parent timestamp 2026-12-26T20:44:31Z and LSN 0/4C6C7F8. The branch became ready and the isolated database coach_privacy_1798316500_48001 contained exactly one training_session_messages row for session 00000000-0000-4000-8000-000000000001: message id 47101c81-f9dc-882d-accb-07e860aa3a5e, therapist id 8d3ae721-d64b-4d77-8ed3-605826ce3618, created at 2026-12-26T20:41:36.207972Z, content SHA-256 5e0e82b1bc43c59649beca84bf19dab5e750e841eb2f8b56db2cf9033edec6f1. The temporary branch was deleted and only main remains."
+    },
+    {
+      "name": "deletion coverage across point-in-time history",
+      "result": "finding",
+      "detail": "Inserted a synthetic probe row id a4e8ebb0-24a1-42aa-8f34-418d1052f160 at 2026-12-27T01:08:50.403812Z, captured cutoff 2026-12-27T01:08:52Z, then deleted the row from main. Main had zero rows for the probe and still had one canary row. A temporary point-in-time branch at the cutoff (LSN 0/4CDCDC8) contained the deleted probe row and the canary row. The temporary branch was deleted. Deletion from the main branch therefore does not purge the row from Neon point-in-time history during the 6-hour window."
+    },
+    {
+      "name": "scheduled snapshots and backup schedule",
+      "result": "not_configured",
+      "detail": "The project snapshots list is empty and the main branch backup_schedule is empty. The organization is on the free plan with free_v3 subscription. No scheduled snapshot or backup retention exists beyond the 6-hour point-in-time history window."
+    }
+  ],
+  "limitations": [
+    "Only the isolated canary database was tested. Production database retention and restore remain unverified if production uses a different project, branch or plan.",
+    "The free plan provides 6-hour point-in-time history and no scheduled snapshots or backup schedule. Deleted rows remain recoverable from point-in-time history until the history window expires.",
+    "No institutional retention or deletion approval was obtained. A 6-hour PITR window with no scheduled backups may be insufficient for pilot or production obligations.",
+    "No long-term backup restore beyond the 6-hour history window was tested; none is available on this plan configuration."
+  ],
+  "missing_evidence": [
+    "Institutional approval of the 6-hour PITR window and absence of scheduled snapshots/backups, or an upgrade to a plan with longer retention and scheduled backups.",
+    "Documented deletion handling across the PITR window, including whether restored history must be purged or access-restricted after a deletion request.",
+    "Production database retention and restore evidence if production data is stored separately."
+  ]
+}

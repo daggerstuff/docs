@@ -1,0 +1,21 @@
+{
+  "schema": "pixelated-coach-retention-approval-v1",
+  "decision_id": "",
+  "date": "",
+  "reviewer_name": "",
+  "reviewer_role": "",
+  "institution": "",
+  "release": "d63dd0a1ad716382eafba3be01a965c0a366ab18cba9208f5aa31266b0435b2b",
+  "candidate": "interactive-v34-feedback",
+  "decision": "",
+  "retention_posture": "",
+  "scope": "allowlisted pilot cohort: training transcripts only, 5-10 trainees, 3-5 practice scenarios over 2-4 weeks; no patient records",
+  "conditions": [],
+  "deletion_handling": "",
+  "acknowledged_evidence": [
+    "docs/production-ready/evidence/neon-retention-2026-12-27.json",
+    "docs/production-ready/evidence/privacy-deployed-coach-2026-12-27.json"
+  ],
+  "written_decision": "",
+  "signature": ""
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "pixelated-coach-confirmation-protocol-v1",
+  "protocol_id": "",
+  "date": "",
+  "release": "d63dd0a1ad716382eafba3be01a965c0a366ab18cba9208f5aa31266b0435b2b",
+  "candidate": "interactive-v34-feedback",
+  "clinical_lead": {
+    "name": "",
+    "role": "",
+    "signature": ""
+  },
+  "methodologist": {
+    "name": "",
+    "role": "",
+    "signature": ""
+  },
+  "population": "",
+  "comparator": "",
+  "primary_endpoints": [],
+  "serious_error_definitions": [],
+  "subgroup_coverage": "",
+  "confidence_bounds": "",
+  "margins": "",
+  "multiplicity": "",
+  "missingness": "",
+  "stopping_rules": "",
+  "quality_floors": [],
+  "power_simulation": "",
+  "custody_plan": "",
+  "unblinding_procedure": "",
+  "reviewer_requirements": "",
+  "written_protocol": ""
+}

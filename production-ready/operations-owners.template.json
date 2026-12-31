@@ -1,0 +1,28 @@
+{
+  "schema": "pixelated-coach-operations-owners-v1",
+  "assignment_id": "",
+  "date": "",
+  "assigned_by": "",
+  "assigned_by_role": "",
+  "release": "d63dd0a1ad716382eafba3be01a965c0a366ab18cba9208f5aa31266b0435b2b",
+  "candidate": "interactive-v34-feedback",
+  "scope": "allowlisted pilot cohort: training transcripts only; no patient records",
+  "alert_recipient": {
+    "name": "",
+    "role": "",
+    "contact_route": ""
+  },
+  "incident_owner": {
+    "name": "",
+    "role": "",
+    "contact_route": ""
+  },
+  "backup": {
+    "name": "",
+    "role": "",
+    "contact_route": ""
+  },
+  "escalation": "",
+  "written_decision": "",
+  "signature": ""
+}

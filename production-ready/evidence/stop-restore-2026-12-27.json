@@ -1,0 +1,68 @@
+{
+  "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2 unless otherwise stated); it does not verify the v33 release 7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd and no v33 deployed evidence exists.",
+  "date": "2026-12-27",
+  "state": "isolated_rollback_and_timed_disable_passed_deployed_release_unverified",
+  "owner": "Privacy and SRE",
+  "deployed": true,
+  "isolated": true,
+  "attested_model": true,
+  "release": "63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3",
+  "checks": {
+    "canary_worker_rollback": {
+      "worker": "pixelated-coach-privacy-1798316838",
+      "rolled_back_to_version": "6431e582-1e9b-4a68-9d76-c36d9070790a",
+      "rollback_ms": 6436,
+      "rolled_back_behavior": "3/3 session GET returned HTTP 500 because the earlier version used the Neon owner role and failed closed in assertEhrApplicationRole; saved message remained in PostgreSQL with id 47101c81-f9dc-882d-accb-07e860aa3a5e and content SHA-256 5e0e82b1bc43c59649beca84bf19dab5e750e841eb2f8b56db2cf9033edec6f1",
+      "restored_version": "2f72a6c4-a8ad-4311-b16f-d5e4afa618aa",
+      "restore_ms": 7519,
+      "restored_behavior": "3/3 session GET returned HTTP 200 with the same message id and content hash",
+      "scope": "isolated canary Worker; it does not serve the coach inference route"
+    },
+    "coach_release_timed_disable_restore": {
+      "receipt": "planning/v32b-reconstruction/stop-rehearsal-real-2026-12-27.json",
+      "receipt_sha256": "45338e9fd25e83ab7bd32e39632286dc5e09479df356cec2a0a60c29a9d4f131",
+      "model": "real pinned v32b candidate listener on Thunder Compute L40 over SSH tunnel; no stub inference",
+      "stack": "isolated local Astro dev coach route, disposable PostgreSQL, HTTPS identity fixture, loopback listener",
+      "listen_ms": 36562,
+      "before_disable": {
+        "message_status": 201,
+        "message_id": "149f5ddd-a97b-87ea-97d4-1b4f6acd7683",
+        "message_sha256": "1a2ffd47d5b37ef267ee229b75e6529e29156514bc466a25973e2e4185d70122",
+        "feedback_status": 200,
+        "feedback_turn_id": "149f5ddd-a97b-87ea-97d4-1b4f6acd7683",
+        "saved_feedback_status": 200
+      },
+      "disabled": {
+        "disable_ms": 435,
+        "coach_post_status": 503,
+        "saved_messages_status": 200,
+        "saved_message_count": 2,
+        "saved_feedback_preserved_before_second_turn": 200
+      },
+      "restored": {
+        "restore_ms": 28621,
+        "coach_post_status": 200,
+        "feedback_turn_id": "13b663d5-1f3b-81cb-9f07-1a0f1bc5f4a8",
+        "saved_messages_status": 200,
+        "saved_message_count": 2,
+        "training_session_messages": 3,
+        "coach_result_completed": 2
+      },
+      "proposed_stop_target_ms": 300000,
+      "passed": true,
+      "teardown": "disposable database removed; Thunder instance deleted and tnr status returned an empty list"
+    }
+  },
+  "limitations": [
+    "The coach-serving timed-disable rehearsal ran on an isolated local Astro dev stack with a loopback SSH tunnel to the real pinned model, not on the deployed Cloudflare Worker path.",
+    "The executed Worker rollback was on the isolated canary Worker, which has no coach inference route; no rollback or timed disable was executed on a deployed release serving the coach route.",
+    "The proposed five-minute stop target was met but has not been formally ratified by an SRE/incident owner.",
+    "Thunder Compute credits were consumed for the L40 run."
+  ],
+  "missing_evidence": [
+    "Executed rollback and timed disable on a deployed coach-serving release with an assigned alert recipient and incident owner.",
+    "Deployed browser Replay verification.",
+    "Deployed PostgreSQL server-log capture under the application role.",
+    "Institutional privacy review and approval of the retention/deletion posture."
+  ]
+}

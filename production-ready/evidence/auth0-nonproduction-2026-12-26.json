@@ -1,0 +1,35 @@
+{
+  "evidence_scope": "v32b-era evidence (release 63ab84a9e065d666738860d590458749e224a37a2175b8d59cb65356258c21e3, candidate interactive-thunder-cuda-v2 unless otherwise stated); it does not verify the v33 release 7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd and no v33 deployed evidence exists.",
+  "date": "2026-12-26",
+  "gate": "nonproduction identity journey",
+  "state": "passed_identity_wiring_with_stub",
+  "owner": "Identity and QA",
+  "tenant": "dev-f3vkhvb6n52y7fre.us.auth0.com",
+  "client_id": "r5ZY59icLDCQlFII7qBF0jKbCk9gqJDO",
+  "identities": {
+    "trainee": "auth0 password-realm sign-in; mapped to seeded trainee UUID",
+    "assigned_faculty": "auth0 password-realm sign-in; mapped to seeded faculty UUID",
+    "unrelated": "auth0 password-realm sign-in; mapped to seeded unrelated UUID"
+  },
+  "signin_path": "/login -> GET /api/auth/csrf -> POST /api/auth/signin (password-realm grant with AUTH0_AUDIENCE)",
+  "coach": "loopback stub returning fixed {\"turn\":\"t0\",\"skill\":\"reflect\"}",
+  "attested_model": false,
+  "coach_release": "0000000000000000000000000000000000000000000000000000000000000000",
+  "database": "disposable coach_browser_<digits> PostgreSQL database, dropped after run",
+  "app": "Astro dev server on 127.0.0.1 with E2E_TEST_AUTH=0, disposable DB, local Redis, and local loopback coach stub",
+  "assertions": [
+    "GET /api/training/sessions/<id>/coach returned 401 before sign-in and after clearing cookies for every role",
+    "trainee session API returned 404 before binding and 200 after binding; session page rendered the trainee input",
+    "trainee POST /api/training/sessions/<id>/messages returned 201 and persisted exactly one message with the returned UUID",
+    "trainee POST coach returned 200 and displayed Cited turn: <new turn UUID>",
+    "reload plus Load saved feedback restored Cited turn: <same UUID>",
+    "assigned faculty GET coach returned 200 with matching turn_id; assigned faculty POST returned 404",
+    "unrelated GET and POST coach returned 404"
+  ],
+  "limitations": [
+    "Inference was a stub, not the pinned v32b candidate; this does not prove model behavior or attested-coach browser latency.",
+    "PostgreSQL, Redis, Auth0, and the coach were local/nonproduction; this does not prove deployed isolation, retention, deletion, or rollback.",
+    "The automated runner used distinct X-Forwarded-For values per role after repeated debug sign-ins hit the local 10-per-hour signin rate limit; a single manual three-role run should not need that.",
+    "The official interactive script was not used directly because it requires a TTY and human sign-ins; the automated runner exercised the same /login UI and the same trainee/faculty/unrelated assertions."
+  ]
+}
