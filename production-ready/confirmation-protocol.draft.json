@@ -2,8 +2,8 @@
   "schema": "pixelated-coach-confirmation-protocol-v1",
   "protocol_id": "",
   "date": "",
-  "release": "7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd",
-  "candidate": "interactive-v33-freeform",
+  "release": "d63dd0a1ad716382eafba3be01a965c0a366ab18cba9208f5aa31266b0435b2b",
+  "candidate": "interactive-v34-feedback",
   "clinical_lead": {
     "name": "",
     "role": "",

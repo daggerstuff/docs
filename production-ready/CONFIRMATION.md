@@ -45,7 +45,10 @@ skill values.
   two `fresh_unseen` families and forbids `seeded_from`.
 - `outputs.json`: exact keys `mode`, `release`, and `outputs`. Each output has
   `family_id`, `arm`, and `output` (string or JSON object). Every family must
-  have at least one output; `(family_id, arm)` pairs must be unique. If an
+  have at least one output; `(family_id, arm)` pairs must be unique. The builder
+  enforces at least one output per family; the signed protocol's missingness rule
+  requires both arms for every frozen family, so a family missing either arm
+  fails the protocol. If an
   output object contains `turn` or `skill`, the turn must equal the family's
   trainee turn ID and the skill must be `reflect` or `clarify`.
 
@@ -83,7 +86,8 @@ or invalid evidence blocks this intake and must be accounted for separately
 under the signed protocol, not replaced with inferred ratings.
 
 ```bash
-cd ai
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT/ai"
 PYTHONPATH=. .venv/bin/python -m inference.api.coach_confirmation_packet build \
   --families "$FAMILIES" --outputs "$OUTPUTS" --out "$PACKET_DIR"
 

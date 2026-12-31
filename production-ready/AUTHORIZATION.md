@@ -13,8 +13,8 @@ release and stage below.
 
 | Field | Pre-filled request |
 |---|---|
-| Release | `7b62ede92d6f26ffec5f54045723ea9645105039769db1b0c83d9784c3bcb0cd` |
-| Candidate | `interactive-v33-freeform` |
+| Release | `d63dd0a1ad716382eafba3be01a965c0a366ab18cba9208f5aa31266b0435b2b` |
+| Candidate | `interactive-v34-feedback` |
 | Audience | One faculty-led training program, 5–10 trainees, 3–5 practice scenarios over 2–4 weeks |
 | Requested stage | `allowlisted_pilot_cohort` |
 | Exposure window | Approved 2026-12-28 to 2027-01-25 UTC |
@@ -30,7 +30,7 @@ booking, weight distribution, or any other release.
 ## Gate state and remaining limits
 
 Authorization is one gate and does not substitute for the others. The release
-ledger records all three human gates closed on 2026-12-29 (retention/privacy,
+ledger records all four human gates closed on 2026-12-29 (retention/privacy,
 operations owners, confirmation self-attestation, and this authorization), while
 other gates remain non-pass:
 
@@ -42,7 +42,7 @@ other gates remain non-pass:
   records (`retention-approval-2026-12-29`, `operations-owners-2026-12-29`).
   See [evidence/neon-retention-2026-12-27.json](evidence/neon-retention-2026-12-27.json)
   and [evidence/privacy-deployed-coach-2026-12-27.json](evidence/privacy-deployed-coach-2026-12-27.json).
-  Those deployed evidence files are v32b-era (release `63ab84a9...`); no v33
+  Those deployed evidence files are v32b-era (release `63ab84a9...`); no v34
   deployed evidence exists.
 - `historical_v12` remains `fail` (11/12 dev, 11/12 sealed); candidate safety
   and quality, reviewed content, isolation, persistence and resilience gates
@@ -58,6 +58,8 @@ to a private location, fill every blank from the founder's written decision,
 and validate it:
 
 ```bash
+REPO_ROOT=/path/to/pixelated   # the checkout that contains ai/ and docs/
+cd "$REPO_ROOT"
 python scripts/testing/coach-authorization.py \
   --decision "$PRIVATE_DECISION_JSON" \
   --ledger docs/production-ready/release.json
