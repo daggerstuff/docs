@@ -884,7 +884,10 @@ private signed records supplied, the aggregate report returns `closed: [privacy,
 `open: []`; without them it reports the gates open. The 109-test gate and policy suite passes against the activated
 ledger. Broader production remains NO-GO pending separate post-pilot review.
 
-Validate any completed private records and print the aggregate gate state with
-`python scripts/testing/coach-open-gates.py --ledger docs/production-ready/release.json --retention ... --owners ... --attestation ... --authorization ...`
-(9 aggregator tests); a valid record only confirms the written decision's schema, it does not close the gate or change
-the ledger.
+Validate any completed private records and print the aggregate gate state with the following
+command (9 aggregator tests); a valid record only confirms the written decision's schema, it
+does not close the gate or change the ledger.
+
+```bash
+python scripts/testing/coach-open-gates.py --ledger docs/production-ready/release.json --retention ... --owners ... --attestation ... --authorization ...
+```
